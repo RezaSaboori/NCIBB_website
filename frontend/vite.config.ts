@@ -8,7 +8,21 @@ export default defineConfig({
   resolve: {
     dedupe: ["react", "react-dom"],
   },
+  optimizeDeps: {
+    entries: ["index.html"],
+    include: [
+      "@react-three/drei",
+      "@react-three/fiber",
+      "@react-three/postprocessing",
+      "three",
+      "three-stdlib",
+    ],
+  },
   server: {
+    watch: {
+      // The publisher stages independent builds inside this directory.
+      ignored: ["**/.publish/**"],
+    },
     proxy: {
       "/api": {
         target: process.env.NCIBB_API_ORIGIN || "http://127.0.0.1:8317",

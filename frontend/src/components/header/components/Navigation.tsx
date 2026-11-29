@@ -8,12 +8,12 @@ import { NavigationLinks } from "./NavigationLinks"
 export const Navigation = ({ items, className, onItemChange, onProfileSignIn }: NavigationProps) => {
   const { pathname, key } = useLocation()
   const menu = useRef<HTMLDivElement>(null)
-  useActiveIndicator(menu, pathname)
+  useActiveIndicator(menu)
 
   return (
     <>
-      <nav aria-label="پیمایش اصلی" className="header-nav header-nav--main glass-navigation glass-transparent">
-        <div ref={menu} className={`header-nav__menu glass-navigation__indicator ${className || ""}`}>
+      <nav aria-label="پیمایش اصلی" className="header-nav header-nav--main glass-navigation glass-tab-viewport glass-transparent">
+        <div ref={menu} className={`header-nav__menu glass-tab-rail glass-navigation__indicator ${className || ""}`}>
           <NavigationLinks items={items} pathname={pathname} onSelect={onItemChange} />
         </div>
       </nav>

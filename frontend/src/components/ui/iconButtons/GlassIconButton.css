@@ -1,6 +1,8 @@
 .ui-glass-icon-button {
   --glass-icon-button-diameter: var(--glass-icon-button-size);
   --glass-icon-button-surface-size: var(--glass-icon-button-diameter);
+  --glass-icon-button-glyph-reference-size: var(--glass-icon-button-surface-size);
+  --glass-icon-button-glyph-size: var(--button-icon-size);
   display: inline-grid;
   place-items: center;
   flex: none;
@@ -34,14 +36,14 @@
 
 .ui-glass-icon-button svg {
   display: block;
-  inline-size: calc(var(--glass-icon-button-surface-size) * 0.6);
-  block-size: calc(var(--glass-icon-button-surface-size) * 0.6);
+  inline-size: var(--glass-icon-button-glyph-size);
+  block-size: var(--glass-icon-button-glyph-size);
   pointer-events: none;
 }
 
 .ui-glass-icon-button svg > path {
   vector-effect: non-scaling-stroke;
-  stroke-width: calc(var(--glass-icon-button-surface-size) * 0.06);
+  stroke-width: calc(var(--glass-icon-button-glyph-reference-size) * 0.06);
 }
 
 .ui-glass-icon-button:focus-visible {
@@ -56,7 +58,7 @@
   .ui-glass-icon-button:not(:disabled):hover { opacity: 0.88; }
 }
 
-@media (max-width: 768px), (pointer: coarse) {
+@media (max-width: 960px), (pointer: coarse) {
   .ui-glass-icon-button--touch {
     --glass-icon-button-diameter: max(var(--glass-icon-button-size), var(--control-touch-target));
   }

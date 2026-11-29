@@ -18,7 +18,7 @@ export function MobileProfileItem({
     (state: RootState) => state.auth.isAuthenticated,
   );
   const isCurrent = pathname === "/profile";
-  const className = "header-nav__item glass-navigation__item";
+  const className = "header-nav__item glass-tab-rail__button glass-navigation__item";
 
   if (isAuthenticated) {
     return (

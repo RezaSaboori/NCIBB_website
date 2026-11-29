@@ -31,7 +31,7 @@ export const ForgotPasswordModal = ({
           <>
             <ModalHeader className="justify-between items-center">
               Forgot Password
-              <CloseButton size="var(--spacing-xl)" className="ui-glass-icon-button--touch" aria-label="Close" onClick={onClose} />
+              <CloseButton size="var(--control-height)" inset aria-label="Close" onClick={onClose} />
             </ModalHeader>
             <ModalBody>
               <p>
@@ -53,11 +53,11 @@ export const ForgotPasswordModal = ({
                 }}
               />
             </ModalBody>
-            <ModalFooter>
+            <ModalFooter className="ui-button-row">
               <Button className="ui-control-button" variant="light" onPress={onClose}>
                 Cancel
               </Button>
-              <Button className="ui-control-button" color="primary" onPress={onClose}>
+              <Button className="ui-control-button" data-control-emphasis="primary" color="primary" onPress={onClose}>
                 Send Reset Link
               </Button>
             </ModalFooter>

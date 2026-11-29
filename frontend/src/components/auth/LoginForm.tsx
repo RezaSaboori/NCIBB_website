@@ -127,7 +127,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess }) => {
             رمز عبور خود را فراموش کرده اید؟
           </Link>
         </div>
-        <GlassButton color="primary" type="submit" isLoading={isSubmitting} aria-busy={isSubmitting || undefined}>
+        <GlassButton emphasis="primary" color="primary" type="submit" isLoading={isSubmitting} aria-busy={isSubmitting || undefined}>
           {isSubmitting ? "در حال ورود…" : "ورود"}
         </GlassButton>
         <div className="flex items-center gap-4">

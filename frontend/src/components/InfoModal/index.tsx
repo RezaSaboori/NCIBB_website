@@ -275,6 +275,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
             radius="full"
             size="lg"
             className="ui-control-button cursor-pointer w-full"
+            data-control-emphasis="primary"
           >
             درخواست داده
           </Button>

@@ -23,7 +23,7 @@
   max-height: calc(100dvh - var(--spacing-5xl));
 }
 
-@media (max-width: 620px) {
+@media (max-width: 960px) {
   :is(.auth-page-card, .auth-page-card-scroll) { padding: var(--spacing-md); }
 }
 

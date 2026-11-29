@@ -1,6 +1,6 @@
 .ui-glass-switch {
   --switch-inset: var(--spacing-xs);
-  --switch-thumb-size: 1.25rem;
+  --switch-thumb-size: calc(var(--switch-track-height) - 2 * var(--switch-inset));
   --switch-thumb-light: var(--color-gray1);
   --switch-thumb-shade: var(--color-gray3);
   position: relative;
@@ -11,9 +11,9 @@
   min-inline-size: 0;
   border-radius: var(--border-radius-pill);
   color: var(--color-gray12);
-  font-family: var(--font-family-persian);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-label);
   cursor: pointer;
 }
 
@@ -37,7 +37,7 @@
   position: relative;
   flex: none;
   inline-size: 3rem;
-  block-size: calc(var(--switch-thumb-size) + 2 * var(--switch-inset));
+  block-size: var(--switch-track-height);
   border-radius: var(--border-radius-pill);
 }
 
@@ -47,12 +47,12 @@
   border-radius: inherit;
 }
 
-.ui-glass-switch__track > .blue-glass,
+.ui-glass-switch__track > .ui-glass-switch__surface--accent,
 .ui-glass-switch__thumb > .glass,
 .ui-glass-switch__input:checked + .ui-glass-switch__track > .glass,
-.ui-glass-switch__input:checked + .ui-glass-switch__track .ui-glass-switch__thumb > .blue-glass { display: none; }
+.ui-glass-switch__input:checked + .ui-glass-switch__track .ui-glass-switch__thumb > .ui-glass-switch__surface--accent { display: none; }
 
-.ui-glass-switch__input:checked + .ui-glass-switch__track > .blue-glass,
+.ui-glass-switch__input:checked + .ui-glass-switch__track > .ui-glass-switch__surface--accent,
 .ui-glass-switch__input:checked + .ui-glass-switch__track .ui-glass-switch__thumb > .glass { display: block; }
 
 .ui-glass-switch__track > .ui-glass-switch__thumb {

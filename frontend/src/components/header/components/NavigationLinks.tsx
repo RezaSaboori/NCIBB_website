@@ -23,7 +23,7 @@ export function NavigationLinks({
       <Link
         key={value}
         aria-current={isCurrent ? "page" : undefined}
-        className={`header-nav__item glass-navigation__item${isCurrent && showActivePill ? " blue-glass-transparent" : ""}`}
+        className={`header-nav__item glass-tab-rail__button glass-navigation__item${isCurrent && showActivePill ? " blue-glass-transparent" : ""}`}
         to={path}
         onClick={() => onSelect?.(value)}
       >

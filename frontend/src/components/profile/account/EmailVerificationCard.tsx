@@ -19,7 +19,7 @@ export function EmailVerificationCard({ email, verified }: { email: string; veri
   }
   return (
     <GlassCard size="sm" heading={<h2>تأیید ایمیل</h2>}
-      footer={!verified && <GlassButton color="primary" isLoading={state === "sending"}
+      footer={!verified && <GlassButton emphasis="primary" color="primary" isLoading={state === "sending"}
         isDisabled={state === "sent"} onPress={() => void send()}>ارسال پیوند تأیید</GlassButton>}>
       <p><bdi>{email}</bdi> · {verified ? "تأیید شده" : "در انتظار تأیید"}</p>
       {state === "sent" && <p role="status">پیوند تأیید به ایمیل شما ارسال شد.</p>}

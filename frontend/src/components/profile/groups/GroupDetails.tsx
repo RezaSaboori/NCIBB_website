@@ -83,7 +83,7 @@ export function GroupDetails({ group, admin }: { group: Group; admin: boolean })
                   setSearch(value)
                   setPage(1)
                 }} /></label>
-                {admin && <GlassButton color="primary" isDisabled={!roles.data} onPress={() => setEditedMember(null)}>افزودن عضو</GlassButton>}
+                {admin && <GlassButton emphasis="primary" color="primary" isDisabled={!roles.data} onPress={() => setEditedMember(null)}>افزودن عضو</GlassButton>}
               </div>
               <AccountStatus loading={members.loading || roles.loading} error={error || members.error || roles.error}
                 retry={() => { void members.refresh(); if (admin) void roles.refresh() }} />

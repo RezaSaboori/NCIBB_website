@@ -40,13 +40,9 @@
 .ui-toast__icon { inline-size: 1.25rem; block-size: 1.25rem; flex: none; color: var(--color-green); }
 .ui-toast__surface[data-tone="error"] .ui-toast__icon { color: var(--color-red); }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .ui-toasts {
-    --toast-header-fallback: 4.5rem;
+    --toast-header-fallback: 5.25rem;
     --toast-header-gap: var(--spacing-md);
   }
-}
-
-@media (max-width: 620px) {
-  .ui-toasts { --toast-header-fallback: 5.25rem; }
 }

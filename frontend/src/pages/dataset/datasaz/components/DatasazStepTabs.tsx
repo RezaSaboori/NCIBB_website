@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef } from "react";
+import { observeGlassTabIndicator } from "@/components/ui/observeGlassTabIndicator";
 import type { DatasazStep, DatasazStepConfig } from "../types";
 import "../styles.css";
 
@@ -22,22 +23,15 @@ export const DatasazStepTabs: React.FC<DatasazStepTabsProps> = ({
 }) => {
   const viewportRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
-  const activeTabRef = useRef<HTMLButtonElement>(null);
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
     const rail = railRef.current;
-    const activeTab = activeTabRef.current;
-    if (!viewport || !rail || !activeTab) return;
+    if (!viewport || !rail) return;
 
-    const alignActiveStep = () => {
-      const railRect = rail.getBoundingClientRect();
+    const alignActiveStep = (activeTab: HTMLElement) => {
       const tabRect = activeTab.getBoundingClientRect();
       const viewportRect = viewport.getBoundingClientRect();
-
-      rail.style.setProperty("--active-indicator-width", `${tabRect.width}px`);
-      rail.style.setProperty("--active-indicator-left", `${tabRect.left - railRect.left}px`);
-      rail.style.setProperty("--active-indicator-opacity", "1");
 
       if (tabRect.left < viewportRect.left) {
         viewport.scrollLeft += tabRect.left - viewportRect.left;
@@ -46,24 +40,18 @@ export const DatasazStepTabs: React.FC<DatasazStepTabsProps> = ({
       }
     };
 
-    alignActiveStep();
-    const observer = new ResizeObserver(alignActiveStep);
-    observer.observe(viewport);
-    observer.observe(rail);
-    for (const tab of rail.children) observer.observe(tab);
-    return () => observer.disconnect();
-  }, [activeStep]);
+    return observeGlassTabIndicator(rail, '[aria-current="step"]', alignActiveStep, viewport);
+  }, []);
 
   return (
-    <nav ref={viewportRef} className="datasaz-step-viewport glass-navigation glass-transparent glass-transparent--scroll" aria-label="مراحل دیتابیس">
-      <div ref={railRef} className="datasaz-step-tabs glass-navigation__indicator">
+    <nav ref={viewportRef} className="datasaz-step-viewport glass-navigation glass-tab-viewport glass-transparent glass-transparent--scroll" aria-label="مراحل دیتابیس">
+      <div ref={railRef} className="datasaz-step-tabs glass-tab-rail glass-navigation__indicator">
         {STEPS.map((step) => {
           const current = activeStep === step.id;
           return (
             <button
               key={step.id}
-              ref={current ? activeTabRef : undefined}
-              className="datasaz-step-tab glass-navigation__item"
+              className="datasaz-step-tab glass-tab-rail__button glass-navigation__item"
               type="button"
               onClick={() => onStepChange(step.id)}
               disabled={isStepDisabled?.(step.id)}

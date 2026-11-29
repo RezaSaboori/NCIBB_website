@@ -33,7 +33,7 @@ export function WalletTab() {
           <div className="account-workspace__metrics">
             {wallet.groups.map((group) => (
               <GlassCard key={group.id} size="sm" heading={<h3>{group.name}</h3>}>
-                <strong>{formatCoins(group.balance)}</strong>
+                <strong className="account-workspace__balance">{formatCoins(group.balance)}</strong>
               </GlassCard>
             ))}
           </div>

@@ -16,10 +16,29 @@
 .account-workspace__page-heading { gap: var(--spacing-xs); }
 
 .account-workspace h1 { font-size: var(--font-size-2xl); line-height: var(--line-height-normal); font-weight: var(--font-weight-bold); }
-.account-workspace h2 { font-size: var(--font-size-lg); line-height: var(--line-height-normal); font-weight: var(--font-weight-semibold); }
-.account-workspace h3 { font-size: var(--font-size-base); font-weight: var(--font-weight-semibold); }
+.account-workspace :where(h2, h3) {
+  font-family: var(--font-family-control);
+  font-weight: var(--font-weight-control-emphasis);
+}
+.account-workspace :where(h2) { font-size: var(--font-size-lg); line-height: var(--line-height-normal); }
+.account-workspace :where(h3) { font-size: var(--font-size-base); }
 .account-workspace__muted { color: var(--color-gray9); }
 .account-workspace__error { color: var(--color-error); }
+
+.account-workspace__status,
+.account-workspace__status-label,
+.account-workspace__page-number,
+.account-workspace__error,
+:is(.account-workspace, .profile-modal) :where(p[role="alert"], p[role="status"]) {
+  font-family: var(--font-family-control);
+  font-weight: var(--font-weight-control-value);
+}
+
+.account-workspace__status-label,
+small.account-workspace__error,
+.account-workspace__page-number {
+  font-size: var(--font-size-control-sm);
+}
 
 .account-workspace__toolbar, .account-workspace__heading, .account-workspace__actions, .account-workspace__status,
 .account-workspace__identity-body {
@@ -39,12 +58,16 @@
 }
 
 .account-workspace__metric strong, .account-workspace__balance {
+  font-family: var(--font-family-control);
   font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-control-emphasis);
   font-variant-numeric: tabular-nums;
 }
 
-.account-workspace__balance bdi { font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+.account-workspace__balance bdi {
+  font-size: var(--font-size-control-sm);
+  font-weight: var(--font-weight-control-label);
+}
 .account-workspace__identity-body { gap: var(--spacing-md); }
 .account-workspace__avatar-trigger {
   flex-shrink: 0;
@@ -57,11 +80,20 @@
 
 .account-workspace__picture { max-block-size: min(56vh, 22rem); object-fit: contain; }
 
-.account-workspace__form label:not(:where(.ui-glass-choice, .ui-glass-switch)) {
+:is(label.account-workspace__form, .account-workspace__form label):not(:where(.ui-glass-choice, .ui-glass-switch)) {
   display: flex;
   flex-direction: column;
   min-inline-size: 0;
   gap: var(--spacing-xs);
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-label);
+}
+
+:is(.account-workspace__scope, .account-workspace__options) > legend {
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-label);
 }
 
 .account-workspace__options {
@@ -86,7 +118,7 @@
   outline-offset: var(--spacing-xs);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .account-workspace :focus-visible:not(:where(.ui-input-shell, .ui-input-field, .ui-dropdown__list)) {
     outline-width: var(--border-width-normal);
     outline-offset: var(--border-width-normal);

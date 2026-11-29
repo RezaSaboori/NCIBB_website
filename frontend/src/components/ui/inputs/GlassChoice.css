@@ -9,9 +9,9 @@
   gap: var(--spacing-sm);
   border-radius: var(--border-radius-pill);
   color: var(--color-gray12);
-  font-family: var(--font-family-persian);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-label);
   cursor: pointer;
 }
 
@@ -84,7 +84,7 @@
   cursor: not-allowed;
 }
 
-@media (max-width: 768px), (pointer: coarse) {
+@media (max-width: 960px), (pointer: coarse) {
   .ui-glass-choice { min-inline-size: var(--control-touch-target); }
 }
 

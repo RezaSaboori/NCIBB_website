@@ -1,22 +1,9 @@
 import { useLayoutEffect, type RefObject } from "react"
+import { observeGlassTabIndicator } from "@/components/ui/observeGlassTabIndicator"
 
-export function useActiveIndicator(menu: RefObject<HTMLDivElement>, pathname: string) {
+export function useActiveIndicator(menu: RefObject<HTMLDivElement>) {
   useLayoutEffect(() => {
     const rail = menu.current
-    if (!rail) return
-    const activeItem = rail.querySelector<HTMLElement>("[aria-current='page']")
-    rail.style.setProperty("--active-indicator-opacity", activeItem ? "1" : "0")
-    if (!activeItem) return
-
-    const updateIndicator = () => {
-      rail.style.setProperty("--active-indicator-width", `${activeItem.offsetWidth}px`)
-      rail.style.setProperty("--active-indicator-left", `${activeItem.offsetLeft}px`)
-    }
-
-    updateIndicator()
-    const observer = new ResizeObserver(updateIndicator)
-    observer.observe(rail)
-    observer.observe(activeItem)
-    return () => observer.disconnect()
-  }, [menu, pathname])
+    if (rail) return observeGlassTabIndicator(rail, "[aria-current='page']")
+  }, [menu])
 }

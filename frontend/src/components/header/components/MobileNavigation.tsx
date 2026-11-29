@@ -2,6 +2,8 @@ import type { NavigationItem } from "../types";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
+import { MOBILE_MEDIA_QUERY } from "@/config/responsive";
+
 import { MobileMenuToggle } from "./MobileMenuToggle";
 import { MobileProfileItem } from "./MobileProfileItem";
 import { MobileThemeSwitch } from "./MobileThemeSwitch";
@@ -53,7 +55,7 @@ export function MobileNavigation({
       setOpen(false);
       trigger.current?.focus({ preventScroll: true });
     };
-    const mobile = window.matchMedia("(max-width: 620px)");
+    const mobile = window.matchMedia(MOBILE_MEDIA_QUERY);
     const closeOnDesktop = (event: MediaQueryListEvent) => {
       if (!event.matches) setOpen(false);
     };

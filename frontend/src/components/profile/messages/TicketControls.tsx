@@ -75,7 +75,7 @@ export function TicketControls({ thread, userId, onUpdated, onConflict }: {
               <GlassButton variant="flat" isDisabled={busy}
                 onPress={() => void update({ assignee_id: null, expected_assignee_id: assigneeId })}>برداشتن مسئول</GlassButton>
             ) : (
-              <GlassButton color="primary" isDisabled={busy}
+              <GlassButton emphasis="primary" color="primary" isDisabled={busy}
                 onPress={() => void update({ assignee_id: userId, expected_assignee_id: null })}>به عهده می‌گیرم</GlassButton>
             )}
           </div>
@@ -90,7 +90,7 @@ export function TicketControls({ thread, userId, onUpdated, onConflict }: {
               onChange={(value) => setEditor({ ...editor, choice: assignees.options.find(({ id }) => id === Number(value)) })} />
           </label>
           <div className="account-workspace__actions">
-            <StatefulGlassButton type="button" color={busy ? "pending" : "primary"} state={busy ? "saving" : "ready"}
+            <StatefulGlassButton emphasis="primary" type="button" color={busy ? "pending" : "primary"} state={busy ? "saving" : "ready"}
               label={busy ? "در حال ذخیره…" : "تعیین مسئول"} busy={busy}
               disabled={!editor.choice || editor.choice.id === editor.expectedId}
               onPress={() => {

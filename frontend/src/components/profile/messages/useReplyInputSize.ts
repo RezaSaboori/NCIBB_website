@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState, type RefObject } from "react"
+import { TOUCH_MEDIA_QUERY } from "@/config/responsive"
 
 export function useReplyInputSize(input: RefObject<HTMLTextAreaElement>, content: string, expanded: boolean, onExpand: (value: boolean) => void) {
   const [canExpand, setCanExpand] = useState(false)
@@ -28,7 +29,7 @@ export function useReplyInputSize(input: RefObject<HTMLTextAreaElement>, content
       measure()
     })
     resize.observe(field)
-    const touchSizing = window.matchMedia("(max-width: 768px), (pointer: coarse)")
+    const touchSizing = window.matchMedia(TOUCH_MEDIA_QUERY)
     touchSizing.addEventListener("change", measure)
     document.fonts?.addEventListener("loadingdone", measure)
     return () => {

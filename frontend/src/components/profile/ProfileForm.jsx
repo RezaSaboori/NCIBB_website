@@ -163,7 +163,7 @@ const ProfileForm = ({ profileData, onUpdate, onRefresh }) => {
     <div className="account-workspace__stack">
       <GlassCard className="account-workspace__identity" size="sm" heading={<h2>تصویر پروفایل</h2>}
         footer={<>
-          <GlassButton color="primary" onPress={() => fileInputRef.current?.click()}>تغییر عکس</GlassButton>
+          <GlassButton emphasis="primary" color="primary" onPress={() => fileInputRef.current?.click()}>تغییر عکس</GlassButton>
           {profile?.profile_picture_url && <GlassButton onPress={onDeleteOpen}>حذف عکس</GlassButton>}
         </>}>
         <div className="account-workspace__identity-body">
@@ -197,7 +197,7 @@ const ProfileForm = ({ profileData, onUpdate, onRefresh }) => {
       <ProfileModal isOpen={isDeleteOpen} onClose={onDeleteClose} title="حذف عکس پروفایل" footer={(
         <>
           <GlassButton onPress={onDeleteClose}>لغو</GlassButton>
-          <GlassButton color="danger" onPress={handleImageDelete}>حذف</GlassButton>
+          <GlassButton emphasis="primary" color="danger" onPress={handleImageDelete}>حذف</GlassButton>
         </>
       )}>
         <p>آیا عکس پروفایل حذف شود؟</p>

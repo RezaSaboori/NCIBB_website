@@ -36,7 +36,7 @@ export function GroupsTab({ admin, memberships }: { admin: boolean; memberships:
       <section className="account-workspace__stack">
         <div className="account-workspace__toolbar">
           <h1>{admin ? "گروه‌ها" : "مدیریت گروه من"}</h1>
-          {admin && <GlassButton color="primary" onPress={() => setEditing(null)}>گروه جدید</GlassButton>}
+          {admin && <GlassButton emphasis="primary" color="primary" onPress={() => setEditing(null)}>گروه جدید</GlassButton>}
         </div>
         {editing !== undefined && <GlassCard size="sm">
           <GroupForm key={editing?.id ?? "new"} group={editing} close={() => setEditing(undefined)}

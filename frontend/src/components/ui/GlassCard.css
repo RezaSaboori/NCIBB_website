@@ -46,7 +46,7 @@
   gap: var(--spacing-sm);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .dz-glass-container--lg {
     --glass-card-padding: var(--spacing-md);
     border-radius: var(--border-radius-6xl);

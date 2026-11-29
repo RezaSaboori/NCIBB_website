@@ -50,8 +50,8 @@ export function GroupMemberForm({ group, member, roles, close, onSaved }: {
       <GlassSwitch className="account-workspace__submit" label="عضویت فعال" checked={active}
         onChange={(event) => setActive(event.target.checked)} />
       <AccountStatus error={error} />
-      <div className="account-workspace__actions">
-        <GlassButton color="primary" type="submit" isLoading={saving} isDisabled={!user}>ذخیره عضویت</GlassButton>
+      <div className="account-workspace__actions ui-button-row">
+        <GlassButton emphasis="primary" color="primary" type="submit" isLoading={saving} isDisabled={!user}>ذخیره عضویت</GlassButton>
         <GlassButton variant="flat" onPress={close}>انصراف</GlassButton>
       </div>
     </form>

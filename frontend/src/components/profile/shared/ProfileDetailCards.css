@@ -28,11 +28,17 @@
 
 .profile-detail-card > .dz-glass-container__header > h3 {
   color: var(--color-gray9);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control-sm);
+  font-weight: var(--font-weight-control-label);
 }
 
-@media (max-width: 620px) {
+.profile-detail-card > :is(.dz-glass-container__body, .dz-glass-container__footer) {
+  font-family: var(--font-family-control);
+  font-weight: var(--font-weight-control-value);
+}
+
+@media (max-width: 960px) {
   .profile-detail-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .profile-detail-card--wide-mobile { grid-column: 1 / -1; }
 }

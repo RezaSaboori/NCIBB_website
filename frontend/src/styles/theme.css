@@ -84,7 +84,20 @@
 
   --control-touch-target: 44px;
   --control-height: 40px;
-  --control-height-compact: 32px;
+  --button-height-compact: 32px;
+  --button-height-micro: 20px;
+  --button-height-inset: calc(var(--control-height) - 2 * var(--spacing-xs));
+  --button-icon-size: 20px;
+  --button-padding-inline: var(--spacing-md);
+  --button-padding-block: var(--spacing-xs);
+  --button-padding-inline-compact: calc(var(--spacing-sm) + var(--spacing-xs));
+  --button-padding-block-compact: var(--spacing-xs);
+  --button-padding-inline-micro: var(--spacing-sm);
+  --button-padding-block-micro: calc(var(--spacing-xs) / 2);
+  --tab-rail-inset: var(--spacing-xs);
+  --tab-rail-gap: var(--spacing-xs);
+  --switch-track-height: calc(1.25rem + 2 * var(--spacing-xs));
+  --control-height-compact: var(--button-height-compact);
 
   /* * ========================================
     * Border Radius
@@ -141,6 +154,8 @@
     "Helvetica Neue", Arial, sans-serif;
   --font-family-base: "Inter", "IRANSansX", "IRANSansXV", var(--font-family-system);
   --font-family-persian: "IRANSansX", "IRANSansXV", "Inter", var(--font-family-system);
+  --font-family-control-latin: "Inter", "IRANSansXV", "IRANSansX", var(--font-family-system);
+  --font-family-control-persian: "IRANSansXV", "IRANSansX", "Inter", var(--font-family-system);
   --font-family-mono: "Courier New", monospace;
 
   /* Font Size */
@@ -153,6 +168,10 @@
   --font-size-3xl: 34px;
   --font-size-4xl: 48px;
 
+  --font-size-control: 16px;
+  --font-size-control-sm: 13px;
+  --font-size-control-xs: 11px;
+
   /* Font Weight */
   --font-weight-ultralight: 100;
   --font-weight-thin: 200;
@@ -163,6 +182,10 @@
   --font-weight-bold: 700;
   --font-weight-heavy: 800;
   --font-weight-black: 900;
+
+  --font-weight-control-value: var(--font-weight-regular);
+  --font-weight-control-label: var(--font-weight-medium);
+  --font-weight-control-emphasis: var(--font-weight-semibold);
 
   /* Line Height */
   --line-height-tight: 1.2;
@@ -193,17 +216,10 @@
   --motion-easing-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@media (max-width: 768px), (pointer: coarse) {
+@media (max-width: 960px), (pointer: coarse) {
   :root {
     --control-height: var(--control-touch-target);
     --control-height-compact: var(--control-touch-target);
-  }
-}
-
-@media (max-width: 768px) {
-  :root {
-    --spacing-lg: 20px;
-    --spacing-xl: 24px;
   }
 }
 
@@ -261,11 +277,13 @@ html {
 
 :where(html, [lang]:not([lang=""])) {
   --font-family-content: var(--font-family-base);
+  --font-family-control: var(--font-family-control-latin);
   font-family: var(--font-family-content);
 }
 
 :where([lang]:lang(fa), [lang]:lang(ar), [lang]:lang(ur), [lang]:lang(ps), [lang]:lang(ckb)) {
   --font-family-content: var(--font-family-persian);
+  --font-family-control: var(--font-family-control-persian);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -294,17 +312,13 @@ body {
  */
 :root {
   --page-max-width: 96rem;
-  /* Grow from 16px at 768px to 32px at 1024px. */
-  --page-gutter: clamp(var(--spacing-md), calc(var(--spacing-md) + (100vw - 768px) / 16), var(--spacing-xl));
+  /* Keep mobile gutters fixed, then grow to 32px at 1024px and 48px at 1440px. */
+  --page-gutter: calc(
+    clamp(var(--spacing-md), var(--spacing-md) + (100vw - 960px) / 4, var(--spacing-xl)) +
+    clamp(0px, (100vw - 1280px) / 10, var(--spacing-md))
+  );
   --page-gutter-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
   --page-gutter-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
-}
-
-@media (width > 1280px) {
-  :root {
-    /* Grow from 32px at 1280px to 48px at 1440px. */
-    --page-gutter: clamp(var(--spacing-xl), calc(var(--spacing-xl) + (100vw - 1280px) / 10), var(--spacing-3xl));
-  }
 }
 
 .page-container,
@@ -331,7 +345,12 @@ body {
   max-inline-size: 760px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
+  :root {
+    --spacing-lg: 20px;
+    --spacing-xl: 24px;
+  }
+
   .page-content {
     padding-block: var(--spacing-lg);
   }

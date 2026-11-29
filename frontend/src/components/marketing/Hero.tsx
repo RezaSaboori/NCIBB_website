@@ -32,7 +32,7 @@ export const Hero: React.FC<HeroProps> = ({
         </p>
         <div className="mt-8 flex justify-center gap-4" dir="rtl">
           <Link to={primaryAction.link}>
-            <Button className="ui-control-button" color="primary" size="lg">
+            <Button className="ui-control-button" data-control-emphasis="primary" color="primary" size="lg">
               شروع کنید
             </Button>
           </Link>

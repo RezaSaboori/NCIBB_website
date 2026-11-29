@@ -10,11 +10,11 @@
   padding: 0;
 }
 
-.profile-user-account__roles legend {
+.account-workspace__options.profile-user-account__roles > legend {
   padding: 0;
   margin-block-end: var(--spacing-md);
   color: var(--color-gray9);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-control-sm);
 }
 
 .profile-user-account__actions {
@@ -28,7 +28,7 @@
   padding-block-start: var(--spacing-md);
 }
 
-@media (max-width: 620px) {
+@media (max-width: 960px) {
   .account-workspace__options.profile-user-account__roles {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   }

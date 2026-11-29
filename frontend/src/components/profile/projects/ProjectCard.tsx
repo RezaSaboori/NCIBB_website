@@ -29,7 +29,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       heading={<h3 className="project-card__title">{project.name}</h3>}
       footer={<>
         <GlassButton className="project-card__action-btn" variant="flat" onPress={() => onDelete(project)}>حذف</GlassButton>
-        <GlassButton className="project-card__action-btn" color="primary" onPress={() => onOpen(project)}>باز کردن</GlassButton>
+        <GlassButton className="project-card__action-btn" emphasis="primary" color="primary" onPress={() => onOpen(project)}>باز کردن</GlassButton>
       </>}>
       <div className="project-card__dates">
         <div className="glass project-card__date-item">

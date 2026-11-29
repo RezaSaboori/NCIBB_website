@@ -28,7 +28,7 @@ export default function DefaultLayout() {
         </main>
       </div>
       <div className={`ncibb-layout__footer${isHomePage ? " ncibb-layout__footer--home" : ""}`}>
-        <div className="page-container ncibb-layout__footer-content"><Footer /></div>
+        <div className="page-container"><Footer /></div>
       </div>
     </div>
   )

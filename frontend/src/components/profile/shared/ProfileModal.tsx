@@ -9,6 +9,7 @@ import "./ProfileModal.css"
 type ProfileModalProps = Pick<ModalProps, "isOpen" | "onOpenChange" | "onClose" | "size"> & {
   title: string
   children: ReactNode
+  lang?: "fa" | "en"
   footer?: ReactNode
   surface?: "glass" | "glass-transparent"
   animateSize?: boolean
@@ -23,7 +24,7 @@ const dialogTimingStyle = {
 } as CSSProperties
 
 export function ProfileModal({
-  title, children, footer, surface = "glass-transparent", animateSize = false, bodyKey, contentPending = false, estimatedBodySize, headerNavigationRef, ...props
+  title, children, footer, lang = "fa", surface = "glass-transparent", animateSize = false, bodyKey, contentPending = false, estimatedBodySize, headerNavigationRef, ...props
 }: ProfileModalProps) {
   const variants = useMotionVariants("dialog")
 
@@ -36,16 +37,16 @@ export function ProfileModal({
         base: `${surface} profile-modal`,
         header: "profile-modal__title",
         body: "profile-modal__body custom-scrollbar scrollbar-inline-start",
-        footer: "profile-modal__footer",
+        footer: "profile-modal__footer ui-button-row",
       }}>
-      <ModalContent dir="rtl" data-motion-surface data-estimated-size={estimatedBodySize ? "true" : undefined}
+      <ModalContent dir={lang === "fa" ? "rtl" : "ltr"} lang={lang} data-motion-surface data-estimated-size={estimatedBodySize ? "true" : undefined}
         style={dialogTimingStyle} className={`ui-surface-enter${headerNavigationRef ? " profile-modal--with-navigation" : ""}`}>
         {(onClose) => (
           <>
             <div className="profile-modal__header">
               <ModalHeader><h2>{title}</h2></ModalHeader>
-              <CloseButton size="var(--spacing-xl)" className="profile-modal__close ui-glass-icon-button--touch"
-                aria-label="بستن" onClick={onClose} />
+              <CloseButton size="var(--control-height)" inset className="profile-modal__close"
+                aria-label={lang === "fa" ? "بستن" : "Close"} onClick={onClose} />
               {headerNavigationRef && <div className="profile-modal__navigation" ref={headerNavigationRef} />}
             </div>
             <ProfileModalBody resize={animateSize} pending={contentPending} contentKey={bodyKey} estimatedBodySize={estimatedBodySize}>

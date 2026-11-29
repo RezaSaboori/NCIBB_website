@@ -2,22 +2,37 @@
 
 /* ── Advanced Group: header layout ─────────────────────────────── */
 
-.s2-adv-group__settings {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-sm);
+.s2-adv-group {
+  container: criteria-group / inline-size;
+}
+
+.s2-adv-group > .s2-criteria-window__header {
+  display: grid;
+  grid-template: "name required actions" / minmax(0, 1fr) auto auto;
+}
+
+.s2-adv-group__name-input {
+  grid-area: name;
   min-inline-size: 0;
 }
 
-.s2-adv-group__name-input.ui-input-shell {
-  flex: 1 1 7rem;
-  min-inline-size: 0;
+.s2-adv-group > .s2-criteria-window__header > .s2-criteria-required-control {
+  grid-area: required;
+  justify-self: start;
 }
 
-@media (max-width: 768px) {
-  .s2-adv-group__settings { flex-basis: 100%; }
+.s2-adv-group > .s2-criteria-window__header > .s2-criteria-window__header-actions {
+  grid-area: actions;
+  justify-self: end;
+}
+
+@container criteria-group (max-width: 22rem) {
+  .s2-criteria-panel .s2-adv-group > .s2-criteria-window__header {
+    grid-template:
+      "name     name"
+      "required actions" / minmax(0, 1fr) auto;
+    row-gap: var(--spacing-sm);
+  }
 }
 
 /* ── Tabs inside advanced group ─────────────────────────────────── */
@@ -32,10 +47,10 @@
 .s2-adv-group__pane {
   padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-md) var(--spacing-sm);
   position: relative;
-  max-height: 300rem;
-  overflow-y: auto;
   gap: var(--spacing-sm);
 }
+
+.s2-adv-group__windows { display: contents; }
 
 /* Blur the mini window body when the advanced spotlight is open */
 .s2-adv-group--spotlight-open .s2-criteria-window--mini {
@@ -56,4 +71,14 @@
 
 .s2-criteria-window--mini .s2-criteria-window__footer {
   margin: var(--spacing-xs);
+}
+
+@media (max-width: 960px) {
+  @container criteria-group (width < 268px) {
+    .s2-criteria-panel .s2-adv-group > .s2-criteria-window__header {
+      grid-template: "name" "required" "actions" / minmax(0, 1fr);
+    }
+  }
+
+  .s2-criteria-window--mini .s2-criteria-window__body { max-height: none; }
 }

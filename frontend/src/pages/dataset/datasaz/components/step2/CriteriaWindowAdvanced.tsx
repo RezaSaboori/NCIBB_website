@@ -1,14 +1,17 @@
 /* CriteriaWindowAdvanced.tsx */
-import React, { useState, useCallback, useRef, useEffect } from "react";
+import React, { useState, useCallback, useRef, useEffect, useId } from "react";
+import { AnimatePresence } from "framer-motion";
 import "./criteriaAdvanced.css";
 import { DeleteButton, MinimizeButton } from "@/components/ui/iconButtons";
 import { CriteriaDescriptionHelp } from "./CriteriaDescriptionHelp";
-import { CriteriaWindowButton } from "./CriteriaWindowButton";
+import { CriteriaWindowFooter } from "./CriteriaWindowFooter";
 import { CriteriaButton } from "./CriteriaButton";
 import { AddCriteriaTab } from "./AddCriteriaTab";
 import { CriteriaWindowMini } from "./CriteriaWindowMini";
+import { CriteriaWindowTransition } from "./CriteriaWindowTransition";
 import { FieldSearchSpotlight } from "./FieldSearchSpotlight";
-import { TextInput, RadioToggle } from "../../../../../components/ui/inputs";
+import { TextInput } from "../../../../../components/ui/inputs";
+import { CriteriaRequiredControl } from "./CriteriaRequiredControl";
 import { useFieldSearch } from "../../hooks/useFieldSearch";
 import { useTabFocusScroll } from "../../hooks/useTabFocusScroll";
 import type { CriteriaItem, AdvancedCriteriaEntry, SerializedAdvancedEntry } from "../../types";
@@ -52,6 +55,7 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
   onDelete,
   onHelp,
 }) => {
+  const tabsId = useId();
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const spotlightOpenRef = useRef(false);
   useEffect(() => { spotlightOpenRef.current = spotlightOpen; }, [spotlightOpen]);
@@ -104,14 +108,11 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
   }, [entries, notifyEntriesChange]);
 
   const advWindowsContainerRef = useRef<HTMLDivElement | null>(null);
-  const advTabsAnchorRef = useRef<HTMLDivElement | null>(null);
 
-  const { scrollToWindow: scrollToEntry, suppressNextCollapseRef: advSuppressRef } = useTabFocusScroll({
-    selectedId: activeEntryId,
+  const { scrollToWindow: scrollToEntry, queueWindowScroll, suppressNextCollapseRef: advSuppressRef } = useTabFocusScroll({
     setSelectedId: setActiveEntryId,
     expandedIds: expandedEntryIds,
     windowsContainerRef: advWindowsContainerRef,
-    tabsAnchorRef: advTabsAnchorRef,
     spotlightOpenRef,
   });
 
@@ -145,15 +146,6 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
     reset();
   }, [reset]);
 
-  const pendingScrollEntryIdRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (pendingScrollEntryIdRef.current === null) return;
-    const id = pendingScrollEntryIdRef.current;
-    pendingScrollEntryIdRef.current = null;
-    scrollToEntry(id);
-  }, [entries, scrollToEntry]);
-
   const handleSelectSuggestion = useCallback(
     (item: any) => {
       const newEntryId = nextEntryId();
@@ -178,11 +170,11 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
       });
       setActiveEntryId(newEntryId);
       setExpandedEntryIds((prev) => { const s = new Set(prev); s.add(newEntryId); return s; });
-      pendingScrollEntryIdRef.current = newEntryId;
+      queueWindowScroll(newEntryId);
       advSuppressRef.current = true;
       handleCloseSpotlight();
     },
-    [handleCloseSpotlight]
+    [queueWindowScroll, advSuppressRef, handleCloseSpotlight]
   );
 
   const handleDeleteEntry = useCallback(
@@ -203,13 +195,14 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
     [entries]
   );
 
-  const handleToggleExpand = useCallback((entryId: number) => {
+  const handleToggleExpand = (entryId: number) => {
+    queueWindowScroll(expandedEntryIds.has(entryId) ? null : entryId);
     setExpandedEntryIds((prev) => {
       const s = new Set(prev);
       s.has(entryId) ? s.delete(entryId) : s.add(entryId);
       return s;
     });
-  }, []);
+  };
 
   const activeEntry = entries.find((e) => e.entryId === activeEntryId) ?? null;
   // Group help describes the selected field, or the first field when none is selected.
@@ -219,19 +212,14 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
     <div className={`opal-glass dz-glass-container dz-glass-container--sm s2-criteria-window s2-criteria-window--advanced s2-adv-group${spotlightOpen ? " s2-adv-group--spotlight-open" : ""}`}>
       {/* Header */}
       <div className="dz-glass-container__header s2-criteria-window__header">
-        <div className="s2-adv-group__settings">
-          <TextInput
-            value={groupName}
-            onChange={onGroupNameChange}
-            placeholder="Group name…"
-            className="s2-adv-group__name-input"
-          />
-          <RadioToggle
-            checked={isGroupRequired}
-            onChange={onGroupRequiredChange}
-            label="Required ?"
-          />
-        </div>
+        <TextInput
+          value={groupName}
+          onChange={onGroupNameChange}
+          placeholder="Group name…"
+          ariaLabel="Group name"
+          className="s2-adv-group__name-input"
+        />
+        <CriteriaRequiredControl checked={isGroupRequired} onChange={onGroupRequiredChange} />
         <div className="s2-criteria-window__header-actions">
           <CriteriaDescriptionHelp
             label={helpEntry.label}
@@ -256,11 +244,12 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
       </div>
 
       {/* Tabs row */}
-      <div className="s2-criteria-tabs-anchor" ref={advTabsAnchorRef}>
+      <div className="s2-criteria-tabs-anchor">
         <div className="dz-criteria-tabs s2-adv-group__tabs">
           {entries.map((entry) => (
             <CriteriaButton
               key={entry.entryId}
+              id={`${tabsId}-tab-${entry.entryId}`}
               label={entry.label}
               isSelected={activeEntryId !== null && activeEntryId === entry.entryId}
               isExpanded={expandedEntryIds.has(entry.entryId)}
@@ -280,7 +269,6 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
               onExpand={() => {
                 setActiveEntryId(entry.entryId);
                 handleToggleExpand(entry.entryId);
-                scrollToEntry(entry.entryId);
               }}
               onDelete={() => handleDeleteEntry(entry.entryId)}
             />
@@ -309,45 +297,35 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
           onSelect={handleSelectSuggestion}
           onClose={handleCloseSpotlight}
         />
-        <div ref={advWindowsContainerRef} style={{ display: "contents" }}>
-        {entries
-          .filter((entry) => expandedEntryIds.has(entry.entryId))
-          .slice()
-          .reverse()
-          .map((entry) => (
-            <div key={entry.entryId} data-criteria-id={entry.entryId}>
-            <CriteriaWindowMini
-              label={entry.label}
-              description={entry.description}
-              unit={entry.unit}
-              value_type={entry.value_type}
-              value_min={entry.value_min}
-              value_max={entry.value_max}
-              values={entry.values}
-              initialRows={entryRowsRef.current.get(entry.entryId)}
-              onRowsChange={(rows) => { entryRowsRef.current.set(entry.entryId, rows); notifyEntriesChange(); }}
-              onClose={() => handleToggleExpand(entry.entryId)}
-              onDelete={() => handleDeleteEntry(entry.entryId)}
-            />
-            </div>
-          ))}
+        <div ref={advWindowsContainerRef} className="s2-adv-group__windows">
+          <AnimatePresence initial={false}>
+            {entries
+              .filter((entry) => expandedEntryIds.has(entry.entryId))
+              .slice()
+              .reverse()
+              .map((entry) => (
+                <CriteriaWindowTransition key={entry.entryId} id={entry.entryId} tabId={`${tabsId}-tab-${entry.entryId}`}>
+                  <CriteriaWindowMini
+                    label={entry.label}
+                    description={entry.description}
+                    unit={entry.unit}
+                    value_type={entry.value_type}
+                    value_min={entry.value_min}
+                    value_max={entry.value_max}
+                    values={entry.values}
+                    initialRows={entryRowsRef.current.get(entry.entryId)}
+                    onRowsChange={(rows) => { entryRowsRef.current.set(entry.entryId, rows); notifyEntriesChange(); }}
+                    onClose={() => handleToggleExpand(entry.entryId)}
+                    onDelete={() => handleDeleteEntry(entry.entryId)}
+                  />
+                </CriteriaWindowTransition>
+              ))}
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="s2-criteria-window__footer">
-        <div className="s2-criteria-window__footer-left">
-          <CriteriaWindowButton surface="blue-glass" onClick={onMinimize}>
-            Submit
-          </CriteriaWindowButton>
-          <CriteriaWindowButton surface="red-glass" onClick={onDelete}>
-            Delete
-          </CriteriaWindowButton>
-        </div>
-        <CriteriaWindowButton surface="glass" onClick={onExitAdvanced}>
-          Enter Simple Mode
-        </CriteriaWindowButton>
-      </div>
+      <CriteriaWindowFooter onSubmit={onMinimize} onDelete={onDelete}
+        mode={{ advanced: true, onChange: onExitAdvanced }} />
     </div>
   );
 };

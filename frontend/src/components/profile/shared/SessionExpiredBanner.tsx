@@ -16,7 +16,7 @@ const SessionExpiredBanner: React.FC<SessionExpiredBannerProps> = ({
     <>
       <div className="page-content page-content--narrow account-workspace">
         <GlassCard heading={<h2>دسترسی محدود</h2>} footer={
-          <GlassButton color="primary" onPress={() => setIsAuthModalOpen(true)}>ورود به حساب</GlassButton>
+          <GlassButton emphasis="primary" color="primary" onPress={() => setIsAuthModalOpen(true)}>ورود به حساب</GlassButton>
         }>
           <p>{message}</p>
         </GlassCard>

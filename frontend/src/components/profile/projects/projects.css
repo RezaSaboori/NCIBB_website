@@ -10,13 +10,18 @@
   gap: var(--spacing-lg);
 }
 
+.project-card {
+  font-family: var(--font-family-control);
+  font-weight: var(--font-weight-control-value);
+}
+
 /* Card title */
 .project-card__title {
   flex: 1;
   min-width: 0;
   white-space: nowrap;
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-control-emphasis);
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--color-gray12);
@@ -27,7 +32,7 @@
 /* Body */
 .project-card__stage {
   color: var(--color-gray11);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-control-label);
 }
 
 .project-card__status {
@@ -53,14 +58,13 @@
 
 .project-card__date-label {
   color: var(--color-gray8);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-control-xs);
+  font-weight: var(--font-weight-control-label);
 }
 
 .project-card__date-value {
   color: var(--color-gray10);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-control-xs);
 }
 
 .project-card__action-btn { flex: 1; }

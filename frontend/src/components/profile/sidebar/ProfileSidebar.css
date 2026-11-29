@@ -31,11 +31,15 @@
   border-radius: var(--border-radius-pill);
   color: var(--color-gray11);
   white-space: nowrap;
-  font-size: var(--font-size-sm);
   cursor: pointer;
 }
 
-.sidebar-nav__item.blue-glass { font-weight: var(--font-weight-semibold); }
+.sidebar-nav__item {
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-label);
+}
+
 .sidebar-nav__item:not(.blue-glass):hover, .sidebar-nav__toggle:hover { color: var(--color-blue); }
 .sidebar-nav__item.sidebar-nav__item--danger:hover { color: var(--color-red); }
 .sidebar-nav__icon {
@@ -83,7 +87,6 @@
   :root[data-profile-keyboard] .sidebar-nav-frame { visibility: hidden; }
 
   .sidebar-nav.glass, .sidebar-nav.glass.sidebar-nav--collapsed {
-    --visible-profile-tabs: 3.56;
     --rail-edge-fade: calc(var(--spacing-sm) + var(--spacing-xs));
     position: relative;
     inset: auto;
@@ -113,8 +116,8 @@
   .sidebar-nav--collapsed .sidebar-nav__label { display: inline; }
 
   :root .sidebar-nav.glass .sidebar-nav__item {
-    /* A fractional tab stays visible at the edge whenever the rail starts in overflow. */
-    flex: 1 0 max(var(--control-touch-target), calc((100% + var(--spacing-xs)) / var(--visible-profile-tabs) - var(--spacing-xs)));
+    /* Narrow rails show a partial tab, and wider rails fit more tabs at the capped width. */
+    flex: 1 0 clamp(var(--control-touch-target), calc((100% + var(--spacing-xs)) / 3.56 - var(--spacing-xs)), 6rem);
     flex-direction: column;
     justify-content: center;
     gap: var(--spacing-xs);
@@ -122,6 +125,7 @@
     block-size: 100%;
     aspect-ratio: auto;
     padding-inline: var(--spacing-sm);
+    font-size: var(--font-size-control-sm);
   }
 
   .dark .sidebar-nav.glass {
@@ -133,12 +137,4 @@
     outline: var(--border-width-normal) solid var(--color-blue);
     outline-offset: calc(-1 * var(--border-width-normal));
   }
-}
-
-@media (min-width: 480px) and (max-width: 960px) {
-  .sidebar-nav.glass, .sidebar-nav.glass.sidebar-nav--collapsed { --visible-profile-tabs: 4.56; }
-}
-
-@media (min-width: 580px) and (max-width: 960px) {
-  .sidebar-nav.glass, .sidebar-nav.glass.sidebar-nav--collapsed { --visible-profile-tabs: 5.56; }
 }

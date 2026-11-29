@@ -245,7 +245,7 @@
   display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .logo-animation-container {
     width: 75px;
     height: 98px;

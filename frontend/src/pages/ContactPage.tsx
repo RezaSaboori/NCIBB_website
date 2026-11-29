@@ -1,7 +1,7 @@
 
 export const ContactPage = () => {
   return (
-    <div className="container mx-auto px-6 py-20 text-center">
+    <div className="page-container py-20 text-center">
       <h1 className="text-5xl font-bold text-gray-800 dark:text-white">
         تماس با ما
       </h1>

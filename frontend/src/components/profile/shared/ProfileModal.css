@@ -41,15 +41,20 @@ html:has(.profile-modal) { scrollbar-gutter: auto !important; }
   gap: var(--spacing-md);
 }
 
+.profile-modal :where(h2, h3) {
+  font-family: var(--font-family-control);
+  font-weight: var(--font-weight-control-emphasis);
+}
+
 .profile-modal__header h2 {
   font-size: var(--font-size-lg);
   line-height: var(--line-height-normal);
-  font-weight: var(--font-weight-semibold);
   overflow-wrap: anywhere;
 }
 
 
-.profile-modal--with-navigation {
+.profile-modal--with-navigation:is(.glass, .glass-transparent) {
+  gap: var(--spacing-lg);
   --profile-modal-radius: calc(var(--profile-detail-radius) + var(--profile-account-group-padding) + var(--profile-modal-padding));
 }
 
@@ -89,18 +94,10 @@ html:has(.profile-modal) { scrollbar-gutter: auto !important; }
 }
 
 .profile-modal .ui-glass-tabs__tab:focus-visible { outline-offset: -2px; }
-.profile-modal h3 { font-size: var(--font-size-base); font-weight: var(--font-weight-semibold); }
+.profile-modal :where(h3) { font-size: var(--font-size-base); }
 .profile-modal blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
 
-@media (max-width: 768px) {
-  .profile-modal:is(.glass, .glass-transparent) { --profile-modal-default-radius: var(--border-radius-6xl); }
-}
-
-@media (min-width: 761px) {
-  .profile-modal--with-navigation:is(.glass, .glass-transparent) { gap: var(--spacing-lg); }
-}
-
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .profile-modal__viewport {
     --profile-modal-top-inset: max(var(--spacing-sm), env(safe-area-inset-top, 0px));
     --profile-modal-bottom-inset: max(var(--spacing-sm), env(safe-area-inset-bottom, 0px));
@@ -120,6 +117,7 @@ html:has(.profile-modal) { scrollbar-gutter: auto !important; }
     max-block-size: 100%;
   }
 
+  .profile-modal--with-navigation:is(.glass, .glass-transparent) { gap: var(--spacing-md); }
   .profile-modal .profile-modal__header { gap: var(--spacing-sm); }
   .profile-modal .profile-modal__body { margin-block: 0; }
   .profile-modal .profile-modal__footer { flex-wrap: wrap; flex-shrink: 0; gap: var(--spacing-sm); }

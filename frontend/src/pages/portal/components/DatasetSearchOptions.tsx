@@ -1,19 +1,11 @@
 import type { ReactElement } from "react";
-import type { Variants } from "framer-motion";
 
-import { Popover, PopoverContent, PopoverTrigger } from "@heroui/react";
-import { useRef } from "react";
+import { GlassSettingsPopover } from "@/components/ui/GlassSettingsPopover";
 
 import {
   DatasetSearchOptionsPanel,
   type DatasetSearchOptionsPanelProps,
 } from "./DatasetSearchOptionsPanel";
-
-import { fadeMotion } from "@/components/ui/motion/motionPresets";
-import { useReducedMotionPreference } from "@/components/ui/motion/useReducedMotionPreference";
-
-// Leave the positioning wrapper steady while the material and controls animate.
-const anchoredPosition: Variants = { enter: {}, exit: {}, initial: {} };
 
 interface DatasetSearchOptionsProps extends DatasetSearchOptionsPanelProps {
   open: boolean;
@@ -27,34 +19,15 @@ export function DatasetSearchOptions({
   trigger,
   ...panelProps
 }: DatasetSearchOptionsProps) {
-  const triggerRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotionPreference();
-
   return (
-    <Popover
-      isNonModal
-      classNames={{
-        base: "dataset-options",
-        content: "dataset-options__surface",
-      }}
-      dialogProps={{ "aria-label": "تنظیمات جستجو" }}
-      isOpen={open}
-      motionProps={{
-        variants: reduceMotion ? fadeMotion : anchoredPosition,
-        initial: reduceMotion ? "exit" : "initial",
-      }}
-      offset={8}
-      placement="bottom-end"
-      shouldBlockScroll={false}
-      shouldCloseOnScroll={false}
-      shouldFlip={false}
-      triggerRef={triggerRef}
+    <GlassSettingsPopover
+      dir="rtl"
+      label="تنظیمات جستجو"
+      open={open}
+      trigger={trigger}
       onOpenChange={onOpenChange}
     >
-      <PopoverTrigger>{trigger}</PopoverTrigger>
-      <PopoverContent>
-        <DatasetSearchOptionsPanel {...panelProps} triggerRef={triggerRef} />
-      </PopoverContent>
-    </Popover>
+      <DatasetSearchOptionsPanel {...panelProps} />
+    </GlassSettingsPopover>
   );
 }

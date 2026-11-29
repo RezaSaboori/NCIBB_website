@@ -16,7 +16,7 @@ export default function ImageCropModal({ isOpen, onClose, image, onSave }) {
     <ProfileModal isOpen={isOpen} onClose={onClose} title="تصویر پروفایل" footer={(
       <>
         <GlassButton onPress={onClose}>لغو</GlassButton>
-        <GlassButton color="primary" isDisabled={!image} onPress={() => onSave(image)}>ذخیره</GlassButton>
+        <GlassButton emphasis="primary" color="primary" isDisabled={!image} onPress={() => onSave(image)}>ذخیره</GlassButton>
       </>
     )}>
       {preview && <img src={preview} alt="پیش‌نمایش عکس پروفایل" className="account-workspace__picture" />}

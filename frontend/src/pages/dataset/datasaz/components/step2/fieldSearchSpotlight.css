@@ -59,11 +59,12 @@
 /* ── Search row (icon + input) ──────────────────────────────────── */
 
 .ui-search-input.s2-spotlight__search-row {
-  backdrop-filter: var(--glass-backdrop-filter);
-  background: color-mix(in srgb, var(--color-gray1) 40%, transparent);
+  background: transparent;
 }
 
-.s2-spotlight__search-row .ui-input-field { font-size: var(--font-size-base); }
+.s2-spotlight__search-row::before {
+  background-color: color-mix(in srgb, var(--color-gray1) 72%, transparent);
+}
 
 /* ── Floating suggestion tabs ───────────────────────────────────── */
 
@@ -78,6 +79,7 @@
 
 .s2-spotlight__loading {
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-control-value);
   color: var(--color-gray7);
   padding: var(--spacing-xs) var(--spacing-sm);
   font-family: var(--font-family-base);
@@ -85,6 +87,7 @@
 
 .s2-spotlight__error {
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-control-value);
   color: var(--color-red);
   padding: var(--spacing-xs) var(--spacing-sm);
   font-family: var(--font-family-base);
@@ -127,14 +130,14 @@
 }
 
 .s2-spotlight__suggestion-name {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-value);
   color: var(--color-gray12);
-  font-family: var(--font-family-base);
+  font-family: var(--font-family-control);
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .s2-spotlight { margin-inline: var(--spacing-xs); }
   .s2-spotlight__suggestion-tab {
     min-inline-size: var(--control-touch-target);

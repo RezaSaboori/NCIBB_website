@@ -32,22 +32,16 @@
   padding-block-end: calc(2 * var(--spacing-md));
 }
 
-.ncibb-layout__footer-content {
-  container: footer / inline-size;
-}
-
-@media (max-width: 960px), (pointer: coarse) {
-  .ncibb-layout__footer--home {
-    padding-block-end: calc(max(var(--spacing-lg), env(safe-area-inset-bottom, 0px)) + var(--spacing-sm));
-  }
-}
-
 :root:has(.ncibb-layout) {
   --layout-scroll-padding: calc(var(--site-header-height, 3.5rem) + var(--spacing-sm));
   scroll-padding-block-start: var(--layout-scroll-padding);
 }
 
 @media (max-width: 960px) {
+  .ncibb-layout__footer--home {
+    padding-block-end: calc(max(var(--spacing-lg), env(safe-area-inset-bottom, 0px)) + var(--spacing-sm));
+  }
+
   .ncibb-layout--with-sidebar {
     --layout-sidebar-offset: 0px;
     padding-block-end: var(--profile-island-clearance);

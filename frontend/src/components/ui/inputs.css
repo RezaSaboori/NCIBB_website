@@ -13,7 +13,7 @@
 
 :root {
   --ui-input-radius: var(--border-radius-2xl);
-  --ui-input-action-size: calc(var(--control-height) - 2 * var(--spacing-xs));
+  --ui-input-action-size: var(--button-height-inset);
   --ui-input-action-inset: calc(var(--spacing-xs) - var(--border-width-thin));
   --ui-input-max-text-height: 6rem;
 }
@@ -48,8 +48,7 @@
  */
 
 .ui-input-shell--persian .ui-input-field {
-  font-family: var(--font-family-persian);
-  font-size: var(--font-size-sm);
+  font-family: var(--font-family-control-persian);
 }
 
 /* ── Bare text/number field (sits inside the shell) ──────────── */
@@ -61,14 +60,22 @@
   border: none;
   outline: none;
   color: var(--color-gray12);
-  font-size: var(--font-size-sm);
-  font-family: var(--font-family-base);
+  font-size: var(--font-size-control);
+  font-family: var(--font-family-control);
+  font-weight: var(--font-weight-control-value);
   line-height: var(--line-height-normal);
   padding: 0 var(--spacing-sm);
   text-align: start;
   align-self: stretch;
   min-block-size: 0;
 }
+
+.ui-input-field:is([dir="ltr"], [type="email"], [type="tel"]),
+.ui-input-shell--persian .ui-input-field:is([type="email"], [type="tel"]) {
+  font-family: var(--font-family-control-latin);
+}
+
+.ui-input-field::placeholder { font-size: inherit; font-weight: inherit; }
 
 .ui-input-field::placeholder,
 .ui-dropdown__text--placeholder { color: var(--color-gray8); }
@@ -127,10 +134,9 @@
 
 .ui-search-input .ui-search-input__icon > button { color: var(--color-gray11); }
 
-.ui-search-input__glyph > svg,
-.ui-search-input .ui-search-input__icon .ui-glass-button__inset > svg {
-  inline-size: 55%;
-  block-size: 55%;
+.ui-search-input__glyph > svg {
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
 }
 
 /* ── Dropdown ────────────────────────────────────────────────── */
@@ -140,6 +146,9 @@
 .ui-dropdown__trigger {
   color: var(--color-gray12);
   cursor: pointer;
+  font-family: var(--font-family-control-latin);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-value);
   text-align: start;
 }
 
@@ -151,8 +160,6 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: var(--font-size-sm);
-  font-family: var(--font-family-base);
   padding-inline: var(--spacing-sm);
   text-align: start;
 }
@@ -200,10 +207,11 @@
 }
 
 .ui-dropdown__panel[dir] :is(.ui-dropdown__item, .ui-input-field) { text-align: start; }
-.ui-dropdown[dir="rtl"] .ui-dropdown__text,
+.ui-dropdown[dir="rtl"] .ui-dropdown__trigger,
 .ui-dropdown__panel[dir="rtl"] :is(.ui-dropdown__item, .ui-input-field) {
-  font-family: var(--font-family-persian);
+  font-family: var(--font-family-control-persian);
 }
+.ui-dropdown__panel[dir="ltr"] .ui-input-field { font-family: var(--font-family-control-latin); }
 
 .ui-dropdown__list {
   position: relative;
@@ -222,8 +230,9 @@
   min-block-size: var(--control-height);
   padding: max(var(--spacing-xs), calc((var(--control-height) - 1lh) / 2));
   border-radius: var(--dropdown-option-radius);
-  font-size: var(--font-size-sm);
-  font-family: var(--font-family-base);
+  font-size: var(--font-size-control);
+  font-family: var(--font-family-control-latin);
+  font-weight: var(--font-weight-control-value);
   color: var(--color-gray11);
   cursor: pointer;
   overflow-wrap: anywhere;
@@ -231,11 +240,11 @@
 
 .ui-dropdown__item[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 
-.ui-dropdown__item.is-selected {
-  font-weight: var(--font-weight-semibold);
+.ui-dropdown__item--empty {
+  color: var(--color-gray9);
+  cursor: default;
+  font-size: var(--font-size-control-sm);
 }
-
-.ui-dropdown__item--empty { color: var(--color-gray9); cursor: default; }
 
 .ui-dropdown__status {
   display: flex;
@@ -248,6 +257,7 @@
   inline-size: 1rem;
   flex: none;
   font-size: var(--font-size-xs);
+  text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -266,10 +276,10 @@
   gap: var(--spacing-xs);
   min-block-size: var(--control-height-compact);
   cursor: pointer;
-  font-size: var(--font-size-sm);
-  font-family: var(--font-family-base);
+  font-size: var(--font-size-control-sm);
+  font-family: var(--font-family-control);
   color: var(--color-gray9);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-control-label);
   white-space: nowrap;
   flex-shrink: 0;
   transition: color var(--motion-duration-normal) var(--motion-easing-easeInOut);
@@ -321,11 +331,9 @@
   outline-offset: var(--border-width-normal);
 }
 
-@media (max-width: 768px), (pointer: coarse) {
+@media (max-width: 960px), (pointer: coarse) {
   .ui-input-field,
-  .ui-input-shell--persian .ui-input-field,
   .ui-dropdown__text {
-    font-size: var(--font-size-base);
     line-height: var(--line-height-relaxed);
   }
 

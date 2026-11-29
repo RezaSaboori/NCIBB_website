@@ -7,8 +7,9 @@
  */
 import React, { useState } from "react";
 import { DeleteButton, MinimizeButton } from "@/components/ui/iconButtons";
+import { ScrollText } from "@/components/ui/motion/ScrollText";
 import { CriteriaDescriptionHelp } from "./CriteriaDescriptionHelp";
-import { CriteriaWindowButton } from "./CriteriaWindowButton";
+import { CriteriaWindowFooter } from "./CriteriaWindowFooter";
 import { CriteriaWindowRow, RowState } from "./CriteriaWindowRow";
 import { AddIcon } from "./icons/Step2Icons";
 import type { EnumValues } from "../../types";
@@ -85,10 +86,12 @@ export const CriteriaWindowMini: React.FC<CriteriaWindowMiniProps> = ({
     <div className="glass-transparent dz-glass-container dz-glass-container--xs s2-criteria-window s2-criteria-window--mini">
       {/* Header */}
       <div className="dz-glass-container__header s2-criteria-window__header">
-        <span className="s2-criteria-window__title" dir="auto">
-          {label}
-          {unit && <span className="s2-criteria-window__unit">{unit}</span>}
-        </span>
+        <ScrollText
+          focusable
+          className="s2-criteria-window__title"
+          suffix={unit && <span className="s2-criteria-window__unit">{unit}</span>}
+          text={label}
+        />
         <div className="s2-criteria-window__header-actions">
           <CriteriaDescriptionHelp
             label={label}
@@ -148,17 +151,7 @@ export const CriteriaWindowMini: React.FC<CriteriaWindowMiniProps> = ({
         )}
       </div>
 
-      {/* Footer — Submit + Delete only, no Advanced toggle */}
-      <div className="s2-criteria-window__footer">
-        <div className="s2-criteria-window__footer-left">
-          <CriteriaWindowButton surface="blue-glass" onClick={onClose}>
-            Submit
-          </CriteriaWindowButton>
-          <CriteriaWindowButton surface="red-glass" onClick={onDelete}>
-            Delete
-          </CriteriaWindowButton>
-        </div>
-      </div>
+      <CriteriaWindowFooter onSubmit={onClose} onDelete={onDelete} />
     </div>
   );
 };

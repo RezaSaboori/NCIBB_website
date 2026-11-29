@@ -5,7 +5,7 @@ import { MotionSwap } from "./motion/MotionSwap"
 import { useMeasuredSize } from "./motion/useMeasuredSize"
 import "./StatefulGlassButton.css"
 
-type StatefulGlassButtonProps = Pick<GlassButtonProps, "className" | "form" | "onPress" | "size" | "type" | "variant"> & {
+type StatefulGlassButtonProps = Pick<GlassButtonProps, "className" | "density" | "emphasis" | "form" | "onPress" | "size" | "type" | "variant"> & {
   color?: GlassButtonTone
   label: string
   accessibleLabel?: string
@@ -18,7 +18,7 @@ type StatefulGlassButtonProps = Pick<GlassButtonProps, "className" | "form" | "o
 export function StatefulGlassButton({
   label, accessibleLabel = label, state, icon, busy, disabled, onPress, color, className = "", ...props
 }: StatefulGlassButtonProps) {
-  const { wrapperRef, contentRef } = useMeasuredSize<HTMLSpanElement>("inline")
+  const { wrapperRef, contentRef } = useMeasuredSize<HTMLSpanElement>("inline", state)
   const unavailable = busy || disabled
   const toneClass = color ? ` ui-state-button--${color}` : ""
 

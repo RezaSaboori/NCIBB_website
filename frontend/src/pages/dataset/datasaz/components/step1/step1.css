@@ -12,13 +12,6 @@
   direction: rtl;
 }
 
-@media (max-width: 768px) {
-  .s1-two-col-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-lg);
-  }
-}
-
 .s1-card-header__title {
   font-family: var(--font-family-persian);
   font-size: var(--font-size-lg);
@@ -86,15 +79,16 @@
 }
 
 .s1-label {
-  font-family: var(--font-family-persian);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control-sm);
+  font-weight: var(--font-weight-control-label);
   color: var(--color-gray10);
 }
 
 .s1-hint {
-  font-family: var(--font-family-persian);
+  font-family: var(--font-family-control);
   font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-control-value);
   color: var(--color-gray6);
   line-height: var(--line-height-normal);
 }
@@ -115,13 +109,13 @@
   gap: var(--spacing-sm);
   width: fit-content;
   min-block-size: var(--control-height);
-  padding: var(--spacing-xs) var(--spacing-2xl);
+  padding: var(--button-padding-block) var(--button-padding-inline);
   margin-top: var(--spacing-lg);
   align-self: flex-end;
 
-  font-family: var(--font-family-persian);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-emphasis);
   letter-spacing: 0.01em;
   white-space: nowrap;
   direction: rtl;
@@ -245,17 +239,24 @@
 }
 
 .s1-mode-toggle .data-finder-mode {
-  padding: 0 var(--spacing-sm);
-  font-size: var(--font-size-xs);
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-label);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
+  .s1-two-col-grid { grid-template-columns: minmax(0, 1fr); }
+
   .s1-create-btn {
+    justify-content: center;
+    inline-size: 100%;
     margin-block-start: var(--spacing-sm);
-    padding-inline: var(--spacing-md);
     white-space: normal;
   }
-
 }
 
-.s1-form-error { color: var(--color-gray12); font-size: var(--font-size-sm); }
+.s1-form-error {
+  color: var(--color-gray12);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-control-value);
+}

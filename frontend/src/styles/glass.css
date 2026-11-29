@@ -232,10 +232,37 @@
     isolation: isolate;
 }
 
+.glass-tab-rail {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: max-content;
+    padding: var(--tab-rail-inset);
+    gap: var(--tab-rail-gap);
+    border-radius: var(--border-radius-pill);
+}
+
+.glass-tab-rail__button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: auto;
+    block-size: auto;
+    min-block-size: var(--control-height);
+    min-inline-size: var(--control-height);
+    padding: var(--button-padding-block) var(--button-padding-inline);
+    border-radius: var(--border-radius-pill);
+    line-height: var(--line-height-normal);
+    white-space: nowrap;
+}
+
 .glass-navigation__indicator::after {
     content: "";
     position: absolute;
-    inset-block: var(--spacing-xs);
+    inset-block-start: var(--active-indicator-top, var(--tab-rail-inset));
+    height: var(--active-indicator-height, calc(100% - 2 * var(--tab-rail-inset)));
     left: 0;
     width: var(--active-indicator-width, 0px);
     transform: translateX(var(--active-indicator-left, 0px));
@@ -246,6 +273,8 @@
     transition:
         transform var(--motion-duration-slow) var(--motion-easing-easeInOut),
         width var(--motion-duration-slow) var(--motion-easing-easeInOut),
+        height var(--motion-duration-slow) var(--motion-easing-easeInOut),
+        inset-block-start var(--motion-duration-slow) var(--motion-easing-easeInOut),
         opacity var(--motion-duration-normal) var(--motion-easing-easeInOut);
 }
 
@@ -259,7 +288,7 @@
 }
 
 @media (max-width: 960px) {
-    :root .glass-navigation {
+    :root .glass-navigation:not(:where(.glass-tab-rail, .glass-tab-viewport)) {
         box-sizing: border-box;
         block-size: calc(var(--control-touch-target) + 2 * var(--spacing-xs));
         min-block-size: calc(var(--control-touch-target) + 2 * var(--spacing-xs));
@@ -274,7 +303,7 @@
         display: none;
     }
 
-    :root .glass-navigation .glass-navigation__item {
+    :root .glass-navigation .glass-navigation__item:not(:where(.glass-tab-rail__button)) {
         box-sizing: border-box;
         block-size: var(--control-touch-target);
         min-inline-size: var(--control-touch-target);

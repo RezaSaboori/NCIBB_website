@@ -33,7 +33,7 @@ export function ProfileSaveAction({ formId, title, editing, canSave, locked, pha
   const color = state === "saved" ? "success" : state === "saving" ? "pending" : canSubmit && canSave ? "primary" : undefined
 
   return (
-    <StatefulGlassButton state={state} label={label[state]} accessibleLabel={state === "edit" ? `ویرایش ${title}` : label[state]}
+    <StatefulGlassButton emphasis={state === "edit" ? undefined : "primary"} state={state} label={label[state]} accessibleLabel={state === "edit" ? `ویرایش ${title}` : label[state]}
       form={formId} type={canSubmit ? "submit" : "button"} onPress={canSubmit ? undefined : onEdit}
       color={color} busy={state === "saving"} disabled={locked || state === "saved" || (canSubmit && !canSave)}
       icon={

@@ -4,6 +4,7 @@ import axios from "axios"
 import { Icon } from "@iconify/react"
 import { GlassButton } from "@/components/ui/GlassButton"
 import { useToast } from "@/components/ui/motion/useToast"
+import { MOBILE_MEDIA_QUERY } from "@/config/responsive"
 import { accountApi } from "@/dataset_services/accountApi"
 import type { Thread, ThreadMessage } from "@/types/account"
 import { AccountStatus } from "../shared/AccountStatus"
@@ -88,7 +89,7 @@ export default function MessagesTab({ userId, queue = false }: { userId: number;
   }, [activeId])
 
   const openConversation = (thread: Thread) => {
-    listScrollPosition.current = window.matchMedia("(max-width: 760px)").matches ? listScroll.current?.scrollTop : undefined
+    listScrollPosition.current = window.matchMedia(MOBILE_MEDIA_QUERY).matches ? listScroll.current?.scrollTop : undefined
     setActive({ id: thread.id, thread })
   }
 
@@ -117,7 +118,7 @@ export default function MessagesTab({ userId, queue = false }: { userId: number;
   }
 
   const newConversation = (
-    <GlassButton color="primary" onPress={() => openComposer()}
+    <GlassButton emphasis="primary" color="primary" onPress={() => openComposer()}
       startContent={<Icon icon="tabler:message-plus" />}>گفتگوی جدید</GlassButton>
   )
 

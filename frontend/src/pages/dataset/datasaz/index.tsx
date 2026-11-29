@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useId } from "react";
 import { useDatasazSteps } from "./hooks/useDatasazSteps";
 import type { DatasazStep, SerializedCriteriaItem, Step2DefinitionPayload } from "./types";
 import { useActiveProject } from "./hooks/useActiveProject";
@@ -14,6 +14,7 @@ import { DefinitionCounters } from "./components/step2/DefinitionCounters";
 import "./styles.css";
 
 export const DatasazMode: React.FC = () => {
+  const criteriaId = useId();
   const { activeStep, goToStep, nextStep } = useDatasazSteps();
   const { activeProject, setActiveProject, saving, initProject, persistStep } = useActiveProject();
 
@@ -111,6 +112,7 @@ export const DatasazMode: React.FC = () => {
         return (
           <Step2Definition
             key={activeProject?.id ?? "no-project"}
+            criteriaId={criteriaId}
             initialDefinition={activeProject?.step2_definition as Step2DefinitionPayload | undefined}
             onDefinitionChange={handleDefinitionChange}
             onInclusionCountChange={setInclusionCount}
@@ -141,6 +143,7 @@ export const DatasazMode: React.FC = () => {
         </div>
         {activeStep === 2 && (
           <DefinitionCounters
+            criteriaId={criteriaId}
             inclusionCount={inclusionCount}
             exclusionCount={exclusionCount}
             errorCount={0}

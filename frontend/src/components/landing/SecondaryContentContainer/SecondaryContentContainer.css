@@ -105,7 +105,7 @@
   padding: var(--spacing-sm);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   :is(.secondary-content-wrapper, .secondary-content-container) {
     border-radius: var(--border-radius-8xl);
   }

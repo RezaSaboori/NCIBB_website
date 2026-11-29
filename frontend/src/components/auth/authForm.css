@@ -1,5 +1,32 @@
 .auth-form__error { color: var(--color-error); }
+.auth-form [role="alert"] strong { font-weight: var(--font-weight-control-emphasis); }
 .auth-form a { color: var(--color-blue); }
+
+:is(.auth-form, .modal-container) input[data-slot="input"] {
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-value);
+}
+
+:is(.auth-form, .modal-container) input[data-slot="input"]:is([type="email"], [type="tel"]) {
+  font-family: var(--font-family-control-latin);
+}
+
+:is(.auth-form, .modal-container) input[data-slot="input"]::placeholder {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:is(.auth-form, .modal-container) label[data-slot="label"] {
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control-sm);
+  font-weight: var(--font-weight-control-label);
+}
+
+:is(.auth-form, .modal-container) :is([data-slot="description"], [data-slot="error-message"], .auth-form__error, [role="alert"]) {
+  font-family: var(--font-family-control);
+  font-weight: var(--font-weight-control-value);
+}
 
 :is(.auth-form, .modal-container) [data-slot="input-wrapper"] {
   box-sizing: border-box;
@@ -18,15 +45,17 @@
   display: inline-flex;
   align-items: center;
   min-block-size: var(--control-height);
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control-sm);
+  font-weight: var(--font-weight-control-label);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .auth-form__names { flex-direction: column; }
 }
 
-@media (max-width: 768px), (pointer: coarse) {
-  :is(.auth-form, .modal-container) input {
-    font-size: var(--font-size-base);
+@media (max-width: 960px), (pointer: coarse) {
+  :is(.auth-form, .modal-container) input[data-slot="input"] {
     line-height: var(--line-height-relaxed);
   }
 

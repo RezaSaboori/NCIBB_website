@@ -41,7 +41,6 @@
 }
 
 .services-tabs-container {
-  --glass-tab-padding-inline: var(--spacing-sm);
   min-inline-size: 0;
 }
 
@@ -103,12 +102,6 @@
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@media (max-width: 1024px) {
-  .services-bento-grid {
-    --services-columns: 2;
-  }
-}
-
 .landing-container--flow .services-section-wrapper {
   margin-block-end: 0;
 }
@@ -129,13 +122,7 @@
   font-size: var(--font-size-2xl);
 }
 
-.landing-container--flow .services-tabs-container .ui-glass-tabs__tab {
-  min-block-size: var(--control-touch-target);
-  min-inline-size: var(--control-touch-target);
-}
-
 .landing-container--flow .services-bento-grid {
-  --services-columns: 2;
   gap: var(--spacing-sm);
   grid-auto-flow: row;
 }
@@ -157,12 +144,9 @@
   line-height: var(--line-height-relaxed);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .services-container { border-radius: var(--border-radius-8xl); }
   .service-card,
   .landing-container--flow .services-container { border-radius: var(--border-radius-6xl); }
-}
-
-@media (max-width: 600px) {
-  .landing-container--flow .services-bento-grid { --services-columns: 1; }
+  .services-bento-grid { --services-columns: 1; }
 }

@@ -3,13 +3,14 @@
  * and scrolls a windows container to the matching window when a tab is clicked.
  */
 import { useCallback, useEffect, useRef } from "react";
+import { MOBILE_MEDIA_QUERY } from "@/config/responsive"
+
+import { scrollToCriteria } from "../utils/scrollToCriteria";
 
 interface UseTabFocusScrollOptions {
-  selectedId: number | null;
   setSelectedId: (id: number | null) => void;
   expandedIds: Set<number>;
   windowsContainerRef: React.RefObject<HTMLDivElement | null>;
-  tabsAnchorRef: React.RefObject<HTMLDivElement | null>;
   spotlightOpenRef?: React.RefObject<boolean>;
 }
 
@@ -17,14 +18,9 @@ export function useTabFocusScroll({
   setSelectedId,
   expandedIds,
   windowsContainerRef,
-  tabsAnchorRef,
   spotlightOpenRef,
 }: UseTabFocusScrollOptions) {
-  // Keep a live ref to expandedIds so scrollToWindow never reads a stale closure
-  const expandedIdsRef = useRef(expandedIds);
-  useEffect(() => {
-    expandedIdsRef.current = expandedIds;
-  });
+  const pendingScrollId = useRef<number | null>(null);
 
   // Collapse selected tab on outside click.
   // Guard: if the click target is inside a spotlight overlay (.s2-spotlight)
@@ -41,10 +37,11 @@ export function useTabFocusScroll({
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      const clickedInteractiveTab = target.closest(
-        ".s2-criteria-tab, .s2-add-criteria-tab, [data-criteria-preview]"
+      const clickedCriteriaControl = target.closest(
+        ".s2-criteria-tab, .s2-add-criteria-tab, [data-criteria-preview], .ui-dropdown__panel, [role='dialog']"
       );
-      if (clickedInteractiveTab) return;
+      // Keep the tabs stationary while the pointer activates a control in a window.
+      if (clickedCriteriaControl || windowsContainerRef.current?.contains(target)) return;
 
       // If spotlight is currently open, any click inside it must not collapse.
       if (spotlightOpenRef?.current) return;
@@ -53,22 +50,34 @@ export function useTabFocusScroll({
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
-  }, [setSelectedId, tabsAnchorRef, spotlightOpenRef]);
+  }, [setSelectedId, spotlightOpenRef, windowsContainerRef]);
 
   const scrollToWindow = useCallback(
-    (id: number) => {
-      // Use the live ref so we always see the latest expandedIds
-      if (!expandedIdsRef.current.has(id)) return;
-      const container = windowsContainerRef.current;
-      if (!container) return;
-      const target = container.querySelector<HTMLElement>(
+    (id: number, expanded = false) => {
+      const target = windowsContainerRef.current?.querySelector<HTMLElement>(
         `[data-criteria-id="${id}"]`
       );
       if (!target) return;
-      target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const alignAtTop = expanded && window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+      scrollToCriteria(target, alignAtTop ? "start" : "nearest");
     },
     [windowsContainerRef]
   );
 
-  return { scrollToWindow, suppressNextCollapseRef };
+  const queueWindowScroll = useCallback((id: number | null) => {
+    pendingScrollId.current = id;
+  }, []);
+
+  useEffect(() => {
+    if (pendingScrollId.current === null) return;
+    const id = pendingScrollId.current;
+    const frame = requestAnimationFrame(() => {
+      if (pendingScrollId.current !== id) return;
+      pendingScrollId.current = null;
+      if (expandedIds.has(id)) scrollToWindow(id, true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [expandedIds, scrollToWindow]);
+
+  return { scrollToWindow, queueWindowScroll, suppressNextCollapseRef };
 }

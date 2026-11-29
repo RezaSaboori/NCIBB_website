@@ -1,4 +1,5 @@
 import { useLayoutEffect } from "react"
+import { MOBILE_MEDIA_QUERY } from "@/config/responsive"
 
 const minimumKeyboardInset = 100
 
@@ -8,7 +9,7 @@ export function useProfileVisualViewport(enabled: boolean) {
     if (!enabled || !viewport) return
 
     const root = document.documentElement
-    const narrow = window.matchMedia("(max-width: 960px)")
+    const narrow = window.matchMedia(MOBILE_MEDIA_QUERY)
     const clear = () => {
       root.removeAttribute("data-profile-keyboard")
       root.style.removeProperty("--profile-viewport-height")

@@ -1,7 +1,9 @@
-import React, { useId } from "react";
-import { TextInput, NumberInput, DropdownInput, RadioToggle } from "../../../../../components/ui/inputs";
+import React, { useId, useRef } from "react";
+import { TextInput, NumberInput, DropdownInput } from "../../../../../components/ui/inputs";
 import { DeleteButton } from "@/components/ui/iconButtons";
+import { CriteriaRequiredControl } from "./CriteriaRequiredControl";
 import { ChevronIcon } from "./icons/Step2Icons";
+import { CriteriaRuleSettings } from "./CriteriaRuleSettings";
 
 const NUMERIC_OPERATORS = ["=", "<", ">", "<=", ">="];
 
@@ -37,14 +39,31 @@ export const CriteriaWindowRow: React.FC<CriteriaWindowRowProps> = ({
 }) => {
   const valueId = useId();
   const operatorId = useId();
+  const rowRef = useRef<HTMLDivElement>(null);
+  const canDelete = showDelete && Boolean(onDelete);
+  const changeRequired = (isRequired: boolean) => onChange(row.id, { isRequired });
+  const deleteRule = () => {
+    const element = rowRef.current;
+    const adjacent = element?.nextElementSibling?.matches(".s2-criteria-window__row")
+      ? element.nextElementSibling : element?.previousElementSibling;
+    const nextControl = Array.from(adjacent?.querySelectorAll<HTMLElement>(
+      ".s2-rule-settings__trigger, .s2-criteria-window__row-actions [role='switch']"
+    ) ?? []).find((control) => control.getClientRects().length > 0);
+
+    onDelete?.(row.id);
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) nextControl?.focus({ preventScroll: true });
+    });
+  };
+
   const buildPlaceholder = () => {
     if (isNumeric && value_min != null && value_max != null)
-      return `Range: ${value_min} – ${value_max}`;
+      return `${value_min} – ${value_max}`;
     return "Enter value...";
   };
 
   return (
-    <div className="s2-criteria-window__row">
+    <div ref={rowRef} className="s2-criteria-window__row">
       {isNumeric && (
         <div className="s2-criteria-window__operator" dir="ltr">
           <label className="s2-rule-label" htmlFor={operatorId} lang="en">Operator</label>
@@ -53,6 +72,7 @@ export const CriteriaWindowRow: React.FC<CriteriaWindowRowProps> = ({
             value={row.numericOperator}
             options={NUMERIC_OPERATORS}
             onChange={(v) => onChange(row.id, { numericOperator: v })}
+            panelClassName="s2-criteria-dropdown--operators"
             placeholder="Operator"
             chevronIcon={<ChevronIcon />}
             dir="ltr"
@@ -61,47 +81,53 @@ export const CriteriaWindowRow: React.FC<CriteriaWindowRowProps> = ({
       )}
       <div className="s2-criteria-window__field">
         <label className="s2-rule-label" htmlFor={valueId} lang="en" dir="ltr">Value</label>
-        {isEnum ? (
-          <DropdownInput
-            id={valueId}
-            value={row.inputValue}
-            options={values ?? []}
-            onChange={(v) => onChange(row.id, { inputValue: v })}
-            placeholder="Select value..."
-            chevronIcon={<ChevronIcon />}
+        <div className="s2-criteria-window__value-controls">
+          {isEnum ? (
+            <DropdownInput
+              id={valueId}
+              value={row.inputValue}
+              options={values ?? []}
+              onChange={(v) => onChange(row.id, { inputValue: v })}
+              placeholder="Select value..."
+              chevronIcon={<ChevronIcon />}
+            />
+          ) : isNumeric ? (
+            <NumberInput
+              id={valueId}
+              value={row.inputValue}
+              onChange={(v) => onChange(row.id, { inputValue: v })}
+              placeholder={buildPlaceholder()}
+              min={value_min}
+              max={value_max}
+              dir="ltr"
+            />
+          ) : (
+            <TextInput
+              id={valueId}
+              value={row.inputValue}
+              onChange={(v) => onChange(row.id, { inputValue: v })}
+              placeholder={buildPlaceholder()}
+            />
+          )}
+          <CriteriaRuleSettings
+            checked={row.isRequired}
+            onChange={changeRequired}
+            onDelete={canDelete ? deleteRule : undefined}
           />
-        ) : isNumeric ? (
-          <NumberInput
-            id={valueId}
-            value={row.inputValue}
-            onChange={(v) => onChange(row.id, { inputValue: v })}
-            placeholder={buildPlaceholder()}
-            min={value_min}
-            max={value_max}
-            dir="ltr"
-          />
-        ) : (
-          <TextInput
-            id={valueId}
-            value={row.inputValue}
-            onChange={(v) => onChange(row.id, { inputValue: v })}
-            placeholder={buildPlaceholder()}
+        </div>
+      </div>
+      <div className="s2-criteria-window__row-actions">
+        <CriteriaRequiredControl checked={row.isRequired} onChange={changeRequired} />
+        {canDelete && (
+          <DeleteButton
+            inset
+            aria-label="Delete rule"
+            className="s2-criteria-icon"
+            size="var(--s2-criteria-action-target)"
+            onClick={deleteRule}
           />
         )}
       </div>
-      <RadioToggle
-        checked={row.isRequired}
-        onChange={(v) => onChange(row.id, { isRequired: v })}
-      />
-      {showDelete && (
-        <DeleteButton
-          size="var(--s2-criteria-action-target)"
-          className="s2-criteria-icon"
-          inset
-          aria-label="Delete rule"
-          onClick={() => onDelete?.(row.id)}
-        />
-      )}
     </div>
   );
 };

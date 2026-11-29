@@ -8,6 +8,7 @@ import { CriteriaDescriptionHelp } from "./CriteriaDescriptionHelp";
 import { CriteriaPreview, type CriteriaPreviewProps } from "./CriteriaPreview";
 
 interface CriteriaButtonProps {
+  id: string;
   label: string;
   isSelected?: boolean;
   isExpanded?: boolean;
@@ -19,6 +20,7 @@ interface CriteriaButtonProps {
 }
 
 export const CriteriaButton: React.FC<CriteriaButtonProps> = ({
+  id,
   label,
   isSelected = false,
   isExpanded = false,
@@ -32,7 +34,7 @@ export const CriteriaButton: React.FC<CriteriaButtonProps> = ({
     <div
       className={`${isAdvanced ? "opal-glass" : "glass"} dz-criteria-tab s2-criteria-tab${isSelected ? " s2-criteria-tab--selected" : ""}${isAdvanced ? " s2-criteria-tab--advanced" : ""}`}
     >
-      <button className="s2-criteria-tab__select ui-scroll-text-trigger" type="button" onClick={onSelect} aria-expanded={isSelected}>
+      <button id={id} className="s2-criteria-tab__select ui-scroll-text-trigger" type="button" onClick={onSelect} aria-expanded={isSelected}>
         <ScrollText className="dz-criteria-tab__title" text={label} />
       </button>
       <div className="s2-criteria-tab__actions" aria-hidden={!isSelected}>
@@ -47,6 +49,8 @@ export const CriteriaButton: React.FC<CriteriaButtonProps> = ({
           className="s2-criteria-icon"
           inset
           aria-label={`${isExpanded ? "Minimize" : "Expand"} ${label}`}
+          aria-expanded={isExpanded}
+          aria-controls={isExpanded ? `${id}-window` : undefined}
           onClick={onExpand}
           disabled={!isSelected}
         />

@@ -163,18 +163,9 @@
 }
 
 .dz-modal__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: max(var(--spacing-xs), calc((var(--control-height) - 1lh) / 2));
-  min-block-size: var(--control-height);
   border: none;
   border-radius: var(--border-radius-pill);
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
   cursor: pointer;
-  box-sizing: border-box;
   transition: opacity var(--motion-duration-fast) ease;
 }
 
@@ -285,7 +276,7 @@
   border-radius: var(--border-radius-circle);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .datasaz-toolbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -299,9 +290,6 @@
     gap: var(--spacing-sm);
   }
   .datasaz-save-spinner-container { justify-self: center; }
-  .datasaz-step-viewport .datasaz-step-tab {
-    padding-inline: var(--spacing-sm);
-  }
   .datasaz-step-viewport .datasaz-step-tab:focus-visible {
     outline: var(--border-width-normal) solid var(--color-blue);
     outline-offset: calc(-1 * var(--border-width-normal));
@@ -312,8 +300,4 @@
 
   .dz-modal { width: min(100%, 26.25rem); border-radius: var(--border-radius-4xl); }
   .dz-modal :is(.dz-modal__header, .dz-modal__body, .dz-modal__footer) { padding: var(--spacing-md); }
-  .dz-modal__footer { flex-wrap: wrap; }
-  .dz-modal .dz-modal__btn {
-    min-inline-size: var(--control-touch-target);
-  }
 }

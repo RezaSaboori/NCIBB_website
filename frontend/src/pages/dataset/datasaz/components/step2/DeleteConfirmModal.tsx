@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { CloseButton } from "@/components/ui/iconButtons";
+import "@/components/ui/GlassButton.css";
 
 interface DeleteConfirmModalProps {
   itemLabel: string;
@@ -48,7 +49,8 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
             Confirm Delete
           </h2>
           <CloseButton
-            size="var(--control-height-compact)"
+            size="var(--control-height)"
+            inset
             aria-label="Close"
             onClick={onCancel}
           />
@@ -63,17 +65,18 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="dz-modal__footer">
+        <div className="dz-modal__footer ui-button-row">
           <button
             ref={cancelRef}
-            className="glass dz-modal__btn dz-modal__btn--cancel"
+            className="glass ui-control-button dz-modal__btn dz-modal__btn--cancel"
             onClick={onCancel}
             type="button"
           >
             Cancel
           </button>
           <button
-            className="red-glass dz-modal__btn dz-modal__btn--delete"
+            className="red-glass ui-control-button dz-modal__btn dz-modal__btn--delete"
+            data-control-emphasis="primary"
             onClick={onConfirm}
             type="button"
           >

@@ -82,8 +82,8 @@ const RegisterForm = ({ onRegisterSuccess }: RegisterFormProps) => {
           className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-[var(--border-radius-xs)] relative"
           role="alert"
         >
-          <strong className="font-bold">خطا:</strong>
-          <span className="block sm:inline ml-2">
+          <strong>خطا:</strong>
+          <span className="ml-2 mobile:block">
             {typeof serverError === "string" ? (
               <span>{serverError}</span>
             ) : (
@@ -247,7 +247,7 @@ const RegisterForm = ({ onRegisterSuccess }: RegisterFormProps) => {
           />
         )}
       />
-      <GlassButton color="primary" type="submit" isLoading={isSubmitting} aria-busy={isSubmitting || undefined}>
+      <GlassButton emphasis="primary" color="primary" type="submit" isLoading={isSubmitting} aria-busy={isSubmitting || undefined}>
         {isSubmitting ? "در حال ثبت‌نام…" : "ثبت نام"}
       </GlassButton>
       <div className="flex items-center gap-4">

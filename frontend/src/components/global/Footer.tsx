@@ -32,6 +32,7 @@ export function Footer() {
           />
           <GlassButton
             className="ui-input-action-slot footer-newsletter-submit"
+            emphasis="primary"
             inset
             type="button"
           >
@@ -42,7 +43,7 @@ export function Footer() {
           <Link className="ui-glass-button glass" to="/signup">
             ثبت نام
           </Link>
-          <Link className="ui-glass-button blue-glass" to="/login">
+          <Link className="ui-glass-button blue-glass" data-control-emphasis="primary" to="/login">
             ورود
           </Link>
         </div>
@@ -73,7 +74,7 @@ export function Footer() {
         className="footer-location"
       >
         <h3
-          className="footer-title footer-title--desktop"
+          className="footer-title sr-only"
           id="footer-location-title"
         >
           آدرس
@@ -99,7 +100,7 @@ export function Footer() {
         className="footer-contact"
       >
         <h3
-          className="footer-title footer-title--desktop"
+          className="footer-title mobile:sr-only"
           id="footer-contact-title"
         >
           ارتباط با ما

@@ -1,11 +1,13 @@
 /*CriteriaPanel.tsx*/
 import React, { useState, useCallback, useRef, useEffect, useId } from "react";
+import { AnimatePresence } from "framer-motion";
 import { DeleteConfirmModal } from "./DeleteConfirmModal";
 import "./step2.css";
 import { CriteriaButton } from "./CriteriaButton";
 import { AddCriteriaTab } from "./AddCriteriaTab";
 import { CriteriaWindow } from "./CriteriaWindow";
 import { CriteriaWindowAdvanced } from "./CriteriaWindowAdvanced";
+import { CriteriaWindowTransition } from "./CriteriaWindowTransition";
 import { FieldSearchSpotlight } from "./FieldSearchSpotlight";
 import { SearchInput } from "../../../../../components/ui/inputs";
 import { useFieldSearch } from "../../hooks/useFieldSearch";
@@ -16,13 +18,14 @@ import type { RowState } from "./CriteriaWindowRow";
 import { resolveCriteriaLabel } from "../../../utils/criteriaLabel";
 
 interface CriteriaPanelProps {
+  id: string;
   type: "inclusion" | "exclusion";
   onCountChange?: (count: number) => void;
   initialDefinition?: SerializedCriteriaItem[];
   onDefinitionChange?: (def: SerializedCriteriaItem[]) => void;
 }
 
-export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ type, onCountChange, initialDefinition, onDefinitionChange }) => {
+export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ id, type, onCountChange, initialDefinition, onDefinitionChange }) => {
   const isInclusion = type === "inclusion";
   const headingId = useId();
 
@@ -165,33 +168,13 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ type, onCountChang
   }, [reset]);
 
   const windowsContainerRef = useRef<HTMLDivElement | null>(null);
-  const tabsAnchorRef = useRef<HTMLDivElement | null>(null);
 
-  const { scrollToWindow, suppressNextCollapseRef } = useTabFocusScroll({
-    selectedId,
+  const { scrollToWindow, queueWindowScroll, suppressNextCollapseRef } = useTabFocusScroll({
     setSelectedId,
     expandedIds,
     windowsContainerRef,
-    tabsAnchorRef,
     spotlightOpenRef,
   });
-
-  // Scroll to a newly added criteria tab after the DOM has painted the new window
-  const pendingScrollIdRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (pendingScrollIdRef.current === null) return;
-    const id = pendingScrollIdRef.current;
-    pendingScrollIdRef.current = null;
-    // rAF ensures the DOM node for the new window exists before querying
-    const frame = requestAnimationFrame(() => {
-      const container = windowsContainerRef.current;
-      if (!container) return;
-      const target = container.querySelector<HTMLElement>(`[data-criteria-id="${id}"]`);
-      target?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [criteria, windowsContainerRef]);
 
   const handleSelectSuggestion = useCallback(
     (item: SuggestionItem) => {
@@ -225,11 +208,11 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ type, onCountChang
       setNextId((n) => n + 1);
       setExpandedIds((prev) => { const next = new Set(prev); next.add(newId); return next; });
       setSelectedId(newId);
-      pendingScrollIdRef.current = newId;
+      queueWindowScroll(newId);
       suppressNextCollapseRef.current = true;
       handleCloseSpotlight();
     },
-    [nextId, handleCloseSpotlight]
+    [nextId, queueWindowScroll, suppressNextCollapseRef, handleCloseSpotlight]
   );
 
   const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null);
@@ -261,13 +244,14 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ type, onCountChang
     [scrollToWindow]
   );
 
-  const handleToggleExpand = useCallback((id: number) => {
+  const handleToggleExpand = (id: number) => {
+    queueWindowScroll(expandedIds.has(id) ? null : id);
     setExpandedIds((prev) => {
       const next = new Set(prev);
       next.has(id) ? next.delete(id) : next.add(id);
       return next;
     });
-  }, []);
+  };
 
   const handleToggleAdvanced = useCallback((id: number) => {
     setAdvancedIds((prev) => {
@@ -307,7 +291,7 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ type, onCountChang
   }, []);
 
   return (
-    <section dir="ltr" lang="en" aria-labelledby={headingId} className={`glass dz-glass-container dz-glass-container--md s2-criteria-panel${spotlightOpen ? " s2-criteria-panel--spotlight-open" : ""}`}>
+    <section id={id} tabIndex={-1} dir="ltr" lang="en" aria-labelledby={headingId} className={`glass dz-glass-container dz-glass-container--md s2-criteria-panel${spotlightOpen ? " s2-criteria-panel--spotlight-open" : ""}`}>
       {/* Header */}
       <div className="dz-glass-container__header">
         <h2 id={headingId} className={`s2-panel-header__title ${titleClass}`}>{title}</h2>
@@ -324,11 +308,12 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ type, onCountChang
       </div>
 
       {/* Tabs row */}
-      <div className="s2-criteria-tabs-anchor" ref={tabsAnchorRef}>
+      <div className="s2-criteria-tabs-anchor">
         <div className="dz-criteria-tabs">
           {filteredCriteria.map((c) => (
             <CriteriaButton
               key={c.id}
+              id={`${headingId}-tab-${c.id}`}
               label={advancedIds.has(c.id) ? (groupNames.get(c.id) ?? c.label) : c.label}
               isSelected={selectedId === c.id}
               isExpanded={expandedIds.has(c.id)}
@@ -355,79 +340,75 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ type, onCountChang
       </div>
 
       {/* Body: spotlight floats in front; windows in flow below; body grows to fit whichever is taller */}
-      {(spotlightOpen || expandedIds.size > 0) && (
-        <div
-          className="s2-criteria-body"
-          style={{ minHeight: spotlightMinHeight > 0 ? spotlightMinHeight : undefined }}
-        >
-          <FieldSearchSpotlight
-            ref={spotlightRef}
-            isOpen={spotlightOpen}
-            query={query}
-            suggestions={suggestions}
-            isLoading={isLoading}
-            error={error}
-            onQueryChange={handleQueryChange}
-            onSelect={handleSelectSuggestion}
-            onClose={handleCloseSpotlight}
-          />
-          {expandedIds.size > 0 && (
-            <div className="s2-criteria-windows" ref={windowsContainerRef}>
-              {(isFiltering ? filteredCriteria : criteria)
-                .filter((c) => expandedIds.has(c.id))
-                .slice()
-                .reverse()
-                .map((c) =>
-                  advancedIds.has(c.id) ? (
-                    <div key={c.id} data-criteria-id={c.id}>
-                      <CriteriaWindowAdvanced
-                        origin={c}
-                        initialEntries={advancedEntriesRef.current.get(c.id)}
-                        onEntriesChange={(entries, entryRows) => {
-                          advancedEntriesRef.current.set(
-                            c.id,
-                            entries.map((e) => ({ ...e, rows: entryRows[e.entryId] ?? [] }))
-                          );
-                          notifyDefinitionChange();
-                        }}
-                        groupName={groupNames.get(c.id) ?? `Group ${c.id}`}
-                        onGroupNameChange={(name) =>
-                          setGroupNames((prev) => { const m = new Map(prev); m.set(c.id, name); return m; })
-                        }
-                        isGroupRequired={groupRequired.get(c.id) ?? false}
-                        onGroupRequiredChange={(val) =>
-                          setGroupRequired((prev) => { const m = new Map(prev); m.set(c.id, val); return m; })
-                        }
-                        initialRows={simpleRowsRef.current.get(c.id)}
-                        onExitAdvanced={() => handleToggleAdvanced(c.id)}
-                        onMinimize={() => handleToggleExpand(c.id)}
-                        onDelete={() => handleRequestDelete(c.id)}
-                      />
-                    </div>
+      <div
+        className="s2-criteria-body"
+        style={{ minHeight: spotlightMinHeight > 0 ? spotlightMinHeight : undefined }}
+      >
+        <FieldSearchSpotlight
+          ref={spotlightRef}
+          isOpen={spotlightOpen}
+          query={query}
+          suggestions={suggestions}
+          isLoading={isLoading}
+          error={error}
+          onQueryChange={handleQueryChange}
+          onSelect={handleSelectSuggestion}
+          onClose={handleCloseSpotlight}
+        />
+        <div className="s2-criteria-windows" ref={windowsContainerRef}>
+          <AnimatePresence initial={false}>
+            {(isFiltering ? filteredCriteria : criteria)
+              .filter((c) => expandedIds.has(c.id))
+              .slice()
+              .reverse()
+              .map((c) => (
+                <CriteriaWindowTransition key={c.id} id={c.id} tabId={`${headingId}-tab-${c.id}`}>
+                  {advancedIds.has(c.id) ? (
+                    <CriteriaWindowAdvanced
+                      origin={c}
+                      initialEntries={advancedEntriesRef.current.get(c.id)}
+                      onEntriesChange={(entries, entryRows) => {
+                        advancedEntriesRef.current.set(
+                          c.id,
+                          entries.map((e) => ({ ...e, rows: entryRows[e.entryId] ?? [] }))
+                        );
+                        notifyDefinitionChange();
+                      }}
+                      groupName={groupNames.get(c.id) ?? `Group ${c.id}`}
+                      onGroupNameChange={(name) =>
+                        setGroupNames((prev) => { const m = new Map(prev); m.set(c.id, name); return m; })
+                      }
+                      isGroupRequired={groupRequired.get(c.id) ?? false}
+                      onGroupRequiredChange={(val) =>
+                        setGroupRequired((prev) => { const m = new Map(prev); m.set(c.id, val); return m; })
+                      }
+                      initialRows={simpleRowsRef.current.get(c.id)}
+                      onExitAdvanced={() => handleToggleAdvanced(c.id)}
+                      onMinimize={() => handleToggleExpand(c.id)}
+                      onDelete={() => handleRequestDelete(c.id)}
+                    />
                   ) : (
-                    <div key={c.id} data-criteria-id={c.id}>
-                      <CriteriaWindow
-                        label={c.label}
-                        description={c.description}
-                        unit={c.unit}
-                        value_type={c.value_type}
-                        value_min={c.value_min}
-                        value_max={c.value_max}
-                        values={c.values}
-                        isAdvanced={false}
-                        onToggleAdvanced={() => handleToggleAdvanced(c.id)}
-                        onMinimize={() => handleToggleExpand(c.id)}
-                        onDelete={() => handleRequestDelete(c.id)}
-                        initialRows={simpleRowsRef.current.get(c.id)}
-                        onRowsChange={(rows) => { simpleRowsRef.current.set(c.id, rows); notifyDefinitionChange(); }}
-                      />
-                    </div>
-                  )
-                )}
-            </div>
-          )}
+                    <CriteriaWindow
+                      label={c.label}
+                      description={c.description}
+                      unit={c.unit}
+                      value_type={c.value_type}
+                      value_min={c.value_min}
+                      value_max={c.value_max}
+                      values={c.values}
+                      isAdvanced={false}
+                      onToggleAdvanced={() => handleToggleAdvanced(c.id)}
+                      onMinimize={() => handleToggleExpand(c.id)}
+                      onDelete={() => handleRequestDelete(c.id)}
+                      initialRows={simpleRowsRef.current.get(c.id)}
+                      onRowsChange={(rows) => { simpleRowsRef.current.set(c.id, rows); notifyDefinitionChange(); }}
+                    />
+                  )}
+                </CriteriaWindowTransition>
+              ))}
+          </AnimatePresence>
         </div>
-      )}
+      </div>
       {pendingDeleteId !== null && (
         <DeleteConfirmModal
           itemLabel={

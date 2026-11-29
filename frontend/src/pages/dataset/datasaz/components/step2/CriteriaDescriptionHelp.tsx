@@ -78,8 +78,8 @@ export const CriteriaDescriptionHelp: React.FC<CriteriaDescriptionHelpProps> = (
                 {renderPreview ? label : title}
               </h3>
               <CloseButton
-                size="var(--s2-criteria-action-target)"
-                className="s2-criteria-icon"
+                size="var(--control-height)"
+                className="s2-criteria-description__close"
                 inset
                 aria-label={`Close ${title.toLowerCase()}`}
                 onClick={() => setIsOpen(false)}

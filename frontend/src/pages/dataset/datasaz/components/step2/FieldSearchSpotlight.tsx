@@ -57,7 +57,7 @@ export const FieldSearchSpotlight = React.forwardRef<HTMLDivElement, FieldSearch
       >
         <div ref={panelRef} className="s2-spotlight">
           {/* Search Row */}
-          <SearchInput className="s2-spotlight__search-row" value={query} onChange={onQueryChange}
+          <SearchInput className="glass-transparent s2-spotlight__search-row" value={query} onChange={onQueryChange}
             placeholder="Search fields…" ariaLabel="Search fields"
             inputProps={{ ref: inputRef, type: "search", lang: "en", dir: "ltr" }} />
 

@@ -2,7 +2,7 @@
 import React, { useId, useRef } from "react";
 import { TextInput, NumberInput, DropdownInput } from "../../../../../components/ui/inputs";
 import { ChevronIcon } from "../step2/icons/Step2Icons";
-import { useDataFinderModeIndicator } from "../../../hooks/useDataFinderModeIndicator";
+import { useGlassTabIndicator } from "@/components/ui/observeGlassTabIndicator";
 
 type ProjectMode = "new" | "existing";
 type BtnState = "idle" | "loading" | "done";
@@ -45,9 +45,7 @@ export const ProjectInfoCard: React.FC<ProjectInfoCardProps> = ({
   const showDetailFields = mode === "new" || (mode === "existing" && !!selectedProjectName);
 
   const modeToggleRef = useRef<HTMLDivElement>(null);
-  const activeModeId =
-    mode === "new" ? "project-info-mode-new" : "project-info-mode-existing";
-  useDataFinderModeIndicator(modeToggleRef, activeModeId, [showModeToggle]);
+  useGlassTabIndicator(modeToggleRef, '[aria-pressed="true"]', showModeToggle);
 
   return (
     <div className="glass dz-glass-container dz-glass-container--lg">
@@ -55,14 +53,14 @@ export const ProjectInfoCard: React.FC<ProjectInfoCardProps> = ({
         {showModeToggle && (
           <div
             ref={modeToggleRef}
-            className="data-finder-modes-container glass-navigation glass-navigation__indicator glass-transparent s1-mode-toggle"
+            className="data-finder-modes-container glass-navigation glass-tab-rail glass-navigation__indicator glass-transparent s1-mode-toggle"
             dir="rtl"
           >
             <button
               type="button"
               id="project-info-mode-new"
               aria-pressed={mode === "new"}
-              className="data-finder-mode glass-navigation__item"
+              className="data-finder-mode glass-tab-rail__button glass-navigation__item"
               onClick={() => onModeChange("new")}
             >
               پروژه جدید
@@ -71,7 +69,7 @@ export const ProjectInfoCard: React.FC<ProjectInfoCardProps> = ({
               type="button"
               id="project-info-mode-existing"
               aria-pressed={mode === "existing"}
-              className="data-finder-mode glass-navigation__item"
+              className="data-finder-mode glass-tab-rail__button glass-navigation__item"
               onClick={() => onModeChange("existing")}
             >
               پروژه قبلی

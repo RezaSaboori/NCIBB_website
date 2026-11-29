@@ -23,6 +23,7 @@ interface BaseDropdownProps extends Pick<AriaAttributes, "aria-label" | "aria-de
   options: readonly (string | DropdownOption)[]
   placeholder?: string
   className?: string
+  panelClassName?: string
   chevronIcon?: ReactElement<{ className?: string }>
   searchable?: boolean
   remoteSearch?: RemoteDropdownSearch
@@ -50,7 +51,7 @@ const searchThreshold = 6
 
 export const DropdownInput = forwardRef<HTMLButtonElement, SingleDropdownProps | MultiDropdownProps>(
   function DropdownInput(props, ref) {
-    const { className = "", chevronIcon, disabled, dir, required, remoteSearch } = props
+    const { className = "", panelClassName = "", chevronIcon, disabled, dir, required, remoteSearch } = props
     const searchable = Boolean(remoteSearch) || (props.searchable ?? (props.options.length > searchThreshold))
     const options = props.options.map((option) => typeof option === "string" ? { value: option, label: option } : option)
     const triggerRef = useRef<HTMLButtonElement | null>(null)
@@ -232,7 +233,7 @@ export const DropdownInput = forwardRef<HTMLButtonElement, SingleDropdownProps |
           </span>
         </button>
         {portalContainer && createPortal(
-          <div className="ui-dropdown__panel" dir={rtl ? "rtl" : "ltr"} ref={panelRef}>
+          <div className={`ui-dropdown__panel ${panelClassName}`} dir={rtl ? "rtl" : "ltr"} ref={panelRef}>
             {searchable && (
               <SearchInput className="ui-dropdown__search-shell" placeholder={searchLabel} ariaLabel={searchLabel}
                 value={remoteSearch?.value ?? search} inputProps={{
@@ -261,7 +262,7 @@ export const DropdownInput = forwardRef<HTMLButtonElement, SingleDropdownProps |
                   <div key={option.value} id={`${listId}-${index}`} role="option" aria-selected={selected} aria-disabled={option.disabled} data-active={index === activeIndex || undefined}
                     className={`ui-dropdown__item${style}`} onMouseEnter={() => !option.disabled && setActiveValue(option.value)}
                     onMouseDown={(event) => event.preventDefault()} onClick={() => select(option)}>
-                    {props.multiple && <span className="ui-dropdown__check" aria-hidden="true">{selected ? "✓" : ""}</span>}
+                    <span className="ui-dropdown__check" aria-hidden="true">{selected ? "✓" : ""}</span>
                     {option.label}
                   </div>
                 )
@@ -273,10 +274,13 @@ export const DropdownInput = forwardRef<HTMLButtonElement, SingleDropdownProps |
               <div className="ui-dropdown__status">
                 <p role="alert" className="ui-dropdown__item ui-dropdown__item--empty">{remoteSearch.error}</p>
                 {remoteSearch.retry && (
-                  <button ref={retryRef} type="button" className="glass ui-glass-button" onKeyDown={handlePanelKey} onClick={() => {
-                    searchRef.current?.focus({ preventScroll: true })
-                    remoteSearch.retry?.()
-                  }}>{rtl ? "تلاش دوباره" : "Retry"}</button>
+                  <button ref={retryRef} type="button" className="ui-glass-button ui-glass-button--inset" data-control-size="compact"
+                    onKeyDown={handlePanelKey} onClick={() => {
+                      searchRef.current?.focus({ preventScroll: true })
+                      remoteSearch.retry?.()
+                    }}>
+                    <span className="ui-glass-button__inset glass">{rtl ? "تلاش دوباره" : "Retry"}</span>
+                  </button>
                 )}
               </div>
             ) : filtered.length === 0 && (

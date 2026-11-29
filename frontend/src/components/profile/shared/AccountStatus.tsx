@@ -8,5 +8,6 @@ export function AccountStatus({ loading, error, retry, holdsReveal }: { loading?
       {retry && <GlassButton size="sm" variant="flat" onPress={retry}>تلاش دوباره</GlassButton>}
     </div>
   )
-  return loading ? <Spinner data-motion-pending={holdsReveal || undefined} size="sm" label="در حال بارگذاری…" /> : null
+  return loading ? <Spinner data-motion-pending={holdsReveal || undefined} size="sm" label="در حال بارگذاری…"
+    classNames={{ label: "account-workspace__status-label" }} /> : null
 }

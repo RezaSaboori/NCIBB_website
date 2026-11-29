@@ -45,7 +45,7 @@
   align-items: center;
   justify-content: center;
   min-block-size: var(--control-height);
-  padding: var(--spacing-xs) clamp(var(--spacing-md), 2vw, var(--spacing-3xl));
+  padding: var(--button-padding-block) var(--button-padding-inline);
   border-radius: var(--border-radius-pill);
   overflow: hidden;
   text-align: center;

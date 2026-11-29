@@ -51,7 +51,7 @@ export function AdjustmentForm({ save, onSaved, shared = false }: { save: (data:
         <label>مبلغ Beat Coin<SingleLineInput required inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} /></label>
         <label>دلیل تغییر<SingleLineInput required maxLength={500} value={reason} onChange={(event) => setReason(event.target.value)} /></label>
       </div>
-      <GlassButton className="account-workspace__submit" type="submit" color="primary" isLoading={saving}>ثبت تغییر</GlassButton>
+      <GlassButton className="account-workspace__submit ui-button-full-touch" type="submit" emphasis="primary" color="primary" isLoading={saving}>ثبت تغییر</GlassButton>
       {status && <p role="status">{status}</p>}
       {error && <p role="alert">{error}</p>}
     </form>

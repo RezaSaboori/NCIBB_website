@@ -1,4 +1,4 @@
-import { useId, useState, type KeyboardEvent } from "react"
+import { useId, useRef, useState, type KeyboardEvent } from "react"
 import {
   Modal,
   ModalContent,
@@ -6,6 +6,7 @@ import {
   ModalBody,
 } from "@heroui/react"
 import { CloseButton } from "@/components/ui/iconButtons"
+import { useGlassTabIndicator } from "@/components/ui/observeGlassTabIndicator"
 import LoginForm from "../LoginForm"
 import RegisterForm from "../RegisterForm"
 import "./modal.css"
@@ -25,6 +26,8 @@ const authTabs: { key: AuthTab; label: string }[] = [
 export const AuthModal = ({ isOpen, onOpenChange }: AuthModalProps) => {
   const [activeTab, setActiveTab] = useState<AuthTab>("login")
   const id = useId()
+  const tabRail = useRef<HTMLDivElement>(null)
+  useGlassTabIndicator(tabRail, '[aria-selected="true"]', isOpen)
   const moveTabFocus = (event: KeyboardEvent<HTMLDivElement>) => {
     let next: AuthTab
     switch (event.key) {
@@ -65,14 +68,15 @@ export const AuthModal = ({ isOpen, onOpenChange }: AuthModalProps) => {
             <ModalHeader className="auth-modal-header">
               <span className="auth-modal-title">ورود یا ثبت نام</span>
               <CloseButton
-                size="var(--spacing-xl)"
-                className="auth-modal-close-btn ui-glass-icon-button--touch"
+                size="var(--control-height)"
+                inset
+                className="auth-modal-close-btn"
                 aria-label="بستن"
                 onClick={onClose}
               />
             </ModalHeader>
             <ModalBody className="auth-modal-body">
-              <div className="auth-modal-tablist glass-navigation glass-transparent" role="tablist" aria-label="ورود و ثبت نام" onKeyDown={moveTabFocus}>
+              <div ref={tabRail} className="auth-modal-tablist glass-navigation glass-tab-rail glass-navigation__indicator glass-transparent" role="tablist" aria-label="ورود و ثبت نام" onKeyDown={moveTabFocus}>
                 {authTabs.map(({ key, label }) => (
                   <button
                     key={key}
@@ -82,7 +86,7 @@ export const AuthModal = ({ isOpen, onOpenChange }: AuthModalProps) => {
                     aria-controls={`${id}-${key}-panel`}
                     aria-selected={activeTab === key}
                     tabIndex={activeTab === key ? 0 : -1}
-                    className={`auth-modal-tab glass-navigation__item${activeTab === key ? " blue-glass-transparent" : ""}`}
+                    className="auth-modal-tab glass-tab-rail__button glass-navigation__item"
                     onClick={() => setActiveTab(key)}
                     type="button"
                   >

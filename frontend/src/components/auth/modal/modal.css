@@ -53,28 +53,16 @@
 /* ── Custom pill tab bar ── */
 
 .auth-modal-tablist {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  border-radius: var(--border-radius-pill);
-  padding: var(--spacing-xs);
-  width: 100%;
-  gap: var(--spacing-xs);
-  box-sizing: border-box;
+  inline-size: 100%;
 }
 
-.auth-modal-tab {
+.auth-modal-tab.glass-tab-rail__button {
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-xs) var(--spacing-md);
-  border-radius: var(--border-radius-pill);
   border: none;
   background-color: transparent;
-  font-family: var(--font-family-persian);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-control-label);
   color: var(--color-gray8);
   cursor: pointer;
   transition: color var(--motion-duration-normal) var(--motion-easing-easeInOut);
@@ -92,7 +80,7 @@
   color: var(--color-gray5);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .auth-modal-panel .auth-modal-tab:focus-visible {
     outline: var(--border-width-normal) solid var(--color-blue);
     outline-offset: var(--border-width-normal);

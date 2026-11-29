@@ -59,7 +59,7 @@ function RoleForm({ role, catalog, close, onSave }: {
         ))}
       </fieldset>
       <AccountStatus error={error} />
-      <div className="account-workspace__actions"><GlassButton type="submit" color="primary" isLoading={saving}>ذخیره نقش</GlassButton><GlassButton variant="flat" onPress={close}>انصراف</GlassButton></div>
+      <div className="account-workspace__actions ui-button-row"><GlassButton type="submit" emphasis="primary" color="primary" isLoading={saving}>ذخیره نقش</GlassButton><GlassButton variant="flat" onPress={close}>انصراف</GlassButton></div>
     </form>
   )
 }
@@ -83,7 +83,7 @@ export function RolesTab() {
 
   return (
     <section className="account-workspace__stack">
-      <div className="account-workspace__toolbar"><h1>نقش‌ها و مجوزها</h1><GlassButton color="primary" onPress={() => setEditing(null)}>نقش جدید</GlassButton></div>
+      <div className="account-workspace__toolbar"><h1>نقش‌ها و مجوزها</h1><GlassButton emphasis="primary" color="primary" onPress={() => setEditing(null)}>نقش جدید</GlassButton></div>
       {editing !== undefined && catalog.data && <GlassCard size="md">
         <RoleForm key={editing?.id ?? "new"} role={editing} catalog={catalog.data}
           close={() => setEditing(undefined)} onSave={() => void roles.refresh()} />

@@ -6,6 +6,7 @@
 }
 
 .glass-transparent.s2-criteria-description {
+  --s2-criteria-description-inset: var(--spacing-md);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -14,7 +15,7 @@
   width: min(22rem, calc(100vw - (2 * var(--spacing-md))));
   max-width: none;
   max-height: inherit;
-  padding: var(--spacing-md);
+  padding: 0;
   border: none;
   border-radius: var(--border-radius-2xl);
   box-sizing: border-box;
@@ -23,7 +24,7 @@
   font-family: var(--font-family-base);
   direction: ltr;
   text-align: left;
-  overflow: hidden;
+  overflow: visible;
   isolation: isolate;
 
   /* Soft ambient shadow plus a closer contact shadow; glass remains transparent. */
@@ -36,8 +37,14 @@
   justify-content: space-between;
   gap: var(--spacing-md);
   flex: 0 0 auto;
+  padding-block-start: var(--s2-criteria-description-inset);
+  padding-inline: var(--s2-criteria-description-inset);
   direction: ltr !important;
   text-align: left !important;
+}
+
+.s2-criteria-description__close.ui-glass-icon-button {
+  --glass-icon-button-surface-size: var(--ui-input-action-size);
 }
 
 .s2-criteria-description__title {
@@ -52,6 +59,10 @@
 
 .s2-criteria-description__body {
   min-height: 0;
+  padding-block: var(--spacing-xs) var(--s2-criteria-description-inset);
+  padding-inline: var(--s2-criteria-description-inset);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
   overflow-y: auto;
 }
 

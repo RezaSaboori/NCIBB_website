@@ -25,7 +25,7 @@ export const CallToAction: React.FC<CallToActionProps> = ({
         </p>
         <div className="mt-8">
           <Link to={action.link}>
-            <Button className="ui-control-button" color="primary" size="lg">
+            <Button className="ui-control-button" data-control-emphasis="primary" color="primary" size="lg">
               ثبت نام کنید
             </Button>
           </Link>

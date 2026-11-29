@@ -5,12 +5,12 @@ import {
   CardBody,
   CardFooter,
   Chip,
-  Button,
   Tooltip,
 } from "@heroui/react"
 import { Icon } from "@iconify/react"
 import { DatabaseInfo, DataType } from "../../types/database"
 import { InfoModal } from "../InfoModal"
+import { GlassButton } from "../ui/GlassButton"
 import "./DataCard.css"
 
 interface DataCardProps {
@@ -316,28 +316,19 @@ export const DataCard: React.FC<DataCardProps> = ({ database }) => {
             ))}
           </div>
         </CardBody>
-        <CardFooter className="gap-3 mt-8 flex justify-center">
-          <Button
-            as="a"
+        <CardFooter className="mt-8 ui-button-row justify-center">
+          <a
             href={reference}
             target="_blank"
             rel="noopener noreferrer"
-            color="primary"
-            variant="solid"
-            className="ui-control-button w-fit rounded-full cursor-pointer"
-            style={{ fontSize: "var(--font-size-sm)" }}
+            data-control-size="compact"
+            className="ui-glass-button ui-glass-button--inset"
           >
-            درخواست داده
-          </Button>
-          <Button
-            color="default"
-            variant="solid"
-            className="ui-control-button w-fit rounded-full cursor-pointer"
-            style={{ fontSize: "var(--font-size-sm)" }}
-            onPress={() => setIsModalOpen(true)}
-          >
+            <span className="ui-glass-button__inset blue-glass">درخواست داده</span>
+          </a>
+          <GlassButton density="compact" onPress={() => setIsModalOpen(true)}>
             اطلاعات بیشتر
-          </Button>
+          </GlassButton>
         </CardFooter>
       </Card>
       <InfoModal

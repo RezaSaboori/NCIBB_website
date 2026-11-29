@@ -42,7 +42,7 @@ export function GroupForm({ group, close, onSaved }: { group: Group | null; clos
         ]} /></label>
       </div>
       <AccountStatus error={error || candidates.error} />
-      <div className="account-workspace__actions"><GlassButton type="submit" color="primary" isLoading={saving}>ذخیره گروه</GlassButton><GlassButton variant="flat" onPress={close}>انصراف</GlassButton></div>
+      <div className="account-workspace__actions ui-button-row"><GlassButton type="submit" emphasis="primary" color="primary" isLoading={saving}>ذخیره گروه</GlassButton><GlassButton variant="flat" onPress={close}>انصراف</GlassButton></div>
     </form>
   )
 }

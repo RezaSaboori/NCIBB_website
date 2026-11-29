@@ -33,7 +33,7 @@ export default function VerifyEmailPage() {
       <h1>تأیید ایمیل</h1>
       <GlassCard size="md" footer={state === "verified" ? (
         <Link className="glass ui-glass-button" to="/profile">بازگشت به پروفایل</Link>
-      ) : token && <GlassButton color="primary" isLoading={state === "checking"} onPress={() => void verify()}>تأیید ایمیل</GlassButton>}>
+      ) : token && <GlassButton emphasis="primary" color="primary" isLoading={state === "checking"} onPress={() => void verify()}>تأیید ایمیل</GlassButton>}>
         {!token && <p role="alert">پیوند تأیید معتبر نیست.</p>}
         {state === "error" && <p role="alert">تأیید انجام نشد. پیوند را بررسی کنید یا پیوند تازه‌ای درخواست دهید.</p>}
         {state === "verified" && <p role="status">ایمیل شما تأیید شد.</p>}

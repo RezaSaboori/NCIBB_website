@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { DeleteButton, MinimizeButton } from "@/components/ui/iconButtons";
 import { CriteriaDescriptionHelp } from "./CriteriaDescriptionHelp";
-import { CriteriaWindowButton } from "./CriteriaWindowButton";
+import { CriteriaWindowFooter } from "./CriteriaWindowFooter";
 import { CriteriaWindowRow, RowState } from "./CriteriaWindowRow";
 import { AddIcon } from "./icons/Step2Icons";
 import type { EnumValues } from "../../types";
@@ -157,20 +157,8 @@ export const CriteriaWindow: React.FC<CriteriaWindowProps> = ({
         )}
       </div>
 
-      {/* Footer */}
-      <div className="s2-criteria-window__footer">
-        <div className="s2-criteria-window__footer-left">
-          <CriteriaWindowButton surface="blue-glass" onClick={onMinimize}>
-            Submit
-          </CriteriaWindowButton>
-          <CriteriaWindowButton surface="red-glass" onClick={onDelete}>
-            Delete
-          </CriteriaWindowButton>
-        </div>
-        <CriteriaWindowButton surface={isAdvanced ? "glass" : "opal-glass"} onClick={onToggleAdvanced}>
-          {isAdvanced ? "Enter Simple Mode" : "Enter Advanced Mode"}
-        </CriteriaWindowButton>
-      </div>
+      <CriteriaWindowFooter onSubmit={onMinimize} onDelete={onDelete}
+        mode={{ advanced: isAdvanced, onChange: onToggleAdvanced }} />
     </div>
   );
 };

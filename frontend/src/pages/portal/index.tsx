@@ -6,7 +6,7 @@ import { DatasazMode } from "../dataset/datasaz";
 
 import { DatasetSearchForm } from "./components/DatasetSearchForm";
 import { DatasetResults } from "./components/DatasetResults";
-import { useDataFinderModeIndicator } from "./hooks/useDataFinderModeIndicator";
+import { useGlassTabIndicator } from "@/components/ui/observeGlassTabIndicator";
 import { useDatasetCatalog } from "./hooks/useDatasetCatalog";
 import { useDatasetSearch } from "./hooks/useDatasetSearch";
 
@@ -41,7 +41,7 @@ export function PortalPage() {
   const modesRef = useRef<HTMLDivElement>(null);
   const contentRef = useNavigationFade(activeMode);
 
-  useDataFinderModeIndicator(modesRef, activeMode);
+  useGlassTabIndicator(modesRef, '[aria-pressed="true"]');
 
   const { catalog, reload } = useDatasetCatalog();
   const catalogData = catalog.phase === "ready" ? catalog.data : undefined;
@@ -81,14 +81,14 @@ export function PortalPage() {
         <div
           ref={modesRef}
           aria-label="نوع داده"
-          className="data-finder-modes-container glass-navigation glass-navigation__indicator glass-transparent"
+          className="data-finder-modes-container glass-navigation glass-tab-rail glass-navigation__indicator glass-transparent"
           role="group"
         >
           {finderModes.map(({ id, label }) => (
             <button
               key={id}
               aria-pressed={activeMode === id}
-              className="data-finder-mode glass-navigation__item"
+              className="data-finder-mode glass-tab-rail__button glass-navigation__item"
               id={id}
               type="button"
               onClick={() => selectFinderMode(id)}

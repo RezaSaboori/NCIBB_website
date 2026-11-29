@@ -64,7 +64,7 @@ export function GroupMentorsPanel({ group, names }: { group: number; names: Reco
             <MentorPicker group={group} label="استاد" capability="group.mentor" value={professor} choose={setProfessor} />
             <MentorPicker group={group} label="دانشجو" capability="group.student" value={student} choose={setStudent} />
           </div>
-          <GlassButton className="account-workspace__submit" type="submit" color="primary" isLoading={saving}
+          <GlassButton className="account-workspace__submit ui-button-full-touch" type="submit" emphasis="primary" color="primary" isLoading={saving}
             isDisabled={!professor || !student || professor.id === student.id}>ثبت ارتباط</GlassButton>
         </form>
         <AccountStatus loading={links.loading} error={error || links.error} retry={links.refresh} />

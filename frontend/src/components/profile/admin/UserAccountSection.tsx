@@ -42,7 +42,7 @@ export function UserAccountSection({
         <GlassCard size="sm" heading={<h3>دسترسی حساب</h3>} footer={(
           <div className="profile-user-account__actions">
             <GlassSwitch label="حساب فعال" checked={active} onChange={(event) => onActiveChange(event.target.checked)} />
-            <GlassButton color="primary" type="submit" isLoading={saving} isDisabled={!roles}>ذخیره دسترسی حساب</GlassButton>
+            <GlassButton className="ui-button-full-touch" emphasis="primary" color="primary" type="submit" isLoading={saving} isDisabled={!roles}>ذخیره دسترسی حساب</GlassButton>
           </div>
         )}>
           {accessFeedback}

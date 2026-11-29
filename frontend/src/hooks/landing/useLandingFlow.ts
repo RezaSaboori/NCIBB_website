@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react"
+import { MOBILE_MEDIA_QUERY } from "@/config/responsive"
 
-const query = "(max-width: 960px), (pointer: coarse), (prefers-reduced-motion: reduce)"
+const query = `${MOBILE_MEDIA_QUERY}, (prefers-reduced-motion: reduce)`
 
 function subscribe(notify: () => void) {
   const media = window.matchMedia(query)

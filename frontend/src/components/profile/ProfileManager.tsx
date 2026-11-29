@@ -86,7 +86,7 @@ export default function ProfileManager() {
   const renderTab = () => {
     if (!canOpen) return <div className="account-workspace__stack">
       <h1>دسترسی به این بخش در دسترس نیست</h1>
-      <GlassCard size="sm"><Link className="glass ui-glass-button account-workspace__submit" to="/profile">بازگشت به داشبورد</Link></GlassCard>
+      <GlassCard size="sm"><Link className="glass ui-glass-button account-workspace__submit ui-button-full-touch" to="/profile">بازگشت به داشبورد</Link></GlassCard>
     </div>
     switch (activeTab) {
       case "dashboard": return <DashboardTab profile={profile} />
