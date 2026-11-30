@@ -24,11 +24,10 @@
 .ui-toast[aria-hidden="true"] { pointer-events: none; }
 
 .ui-toast__surface.glass {
-  display: flex;
-  align-items: center;
+  flex-direction: row;
   gap: var(--spacing-sm);
   padding: var(--spacing-sm);
-  border-radius: var(--border-radius-2xl);
+  align-items: center;
   background-color: color-mix(in srgb, var(--color-gray1) 82%, transparent);
   color: var(--color-gray12);
   font-family: var(--font-family-persian);

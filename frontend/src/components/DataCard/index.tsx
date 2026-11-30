@@ -189,8 +189,8 @@ export const DataCard: React.FC<DataCardProps> = ({ database }) => {
 
   return (
     <>
-      <Card className="data-card glass w-full p-6">
-        <CardHeader className="flex justify-between ">
+      <Card className="data-card glass container container_compact_6xl w-full">
+        <CardHeader className="container__header data-card__header">
           <div className="flex" style={{ direction: "ltr" }}>
             {[...Array(5)].map((_, i) => (
               <StarIcon key={i} filled={i < rating} />
@@ -250,14 +250,14 @@ export const DataCard: React.FC<DataCardProps> = ({ database }) => {
             </Chip>
           </div>
         </CardHeader>
-        <CardBody className="mt-8">
+        <CardBody className="container__body data-card__body">
           <h2
             className="text-lg font-medium mb-0 force-ltr"
             style={{ textAlign: "left" }}
           >
             {title}
           </h2>
-          <div className="flex justify-end gap-2 mt-4 mb-6 ">
+          <div className="flex justify-end gap-2 flex-wrap">
             {(Object.keys(dataTypeIcons) as DataType[]).map((key) => {
               const iconData = dataTypeIcons[key]
               const isAvailable = dataTypes.includes(key)
@@ -299,7 +299,7 @@ export const DataCard: React.FC<DataCardProps> = ({ database }) => {
           >
             {description}
           </p>
-          <div className="flex gap-2 mt-6 flex-wrap justify-end">
+          <div className="flex gap-2 flex-wrap justify-end">
             {tags.map((tag) => (
               <Chip
                 key={tag}
@@ -316,7 +316,7 @@ export const DataCard: React.FC<DataCardProps> = ({ database }) => {
             ))}
           </div>
         </CardBody>
-        <CardFooter className="mt-8 ui-button-row justify-center">
+        <CardFooter className="container__footer ui-button-row justify-center">
           <a
             href={reference}
             target="_blank"

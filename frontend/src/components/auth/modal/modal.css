@@ -7,47 +7,13 @@
   z-index: 1000000;
 }
 
-/*
-  .auth-modal-panel is on classNames.base — the actual visible panel div.
-  HeroUI injects an opaque background on this element via Tailwind
-  (bg-white / dark:bg-default-100).
-  Overriding directly on .auth-modal-panel (no ancestor needed) strips it
-  so the glass-transparent ::before backdrop-filter layer is visible.
-*/
-.auth-modal-panel {
-  background: transparent !important;
-  box-shadow: none !important;
-  border-radius: var(--border-radius-4xl);
-  overflow: hidden;
-  /*
-    isolation: isolate creates a new stacking context so the ::before
-    pseudo-element with z-index: -1 inside .glass-transparent clips
-    inside this panel, not behind the whole page.
-  */
-  isolation: isolate;
-}
-
-.auth-modal-header {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 0.5rem;
-  /* HeroUI ModalHeader has gap by default; override so we fully control spacing */
-  gap: 0;
-}
+.auth-modal-header { justify-content: space-between; }
 
 .auth-modal-title {
   flex: 1;
   text-align: right;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
-}
-
-.auth-modal-close-btn { margin: var(--spacing-sm); }
-
-.auth-modal-body {
-  padding-top: 0.25rem;
 }
 
 /* ── Custom pill tab bar ── */
@@ -81,6 +47,11 @@
 }
 
 @media (max-width: 960px) {
+  .auth-modal-panel {
+    --container-radius: var(--border-radius-4xl);
+    --container-padding: var(--spacing-md);
+  }
+
   .auth-modal-panel .auth-modal-tab:focus-visible {
     outline: var(--border-width-normal) solid var(--color-blue);
     outline-offset: var(--border-width-normal);

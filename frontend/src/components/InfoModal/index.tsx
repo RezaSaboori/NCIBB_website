@@ -154,47 +154,45 @@ export const InfoModal: React.FC<InfoModalProps> = ({
       hideCloseButton
       classNames={{
         backdrop: "bg-gray6/70 backdrop-opacity-95",
-        base: "overflow-visible p-10 glass-modal-effect w-full max-w-5xl modal-offset-down",
-        header: "p-0 pb-8",
-        body: "p-0 custom-scrollbar",
-        footer: "p-0 pt-8 boxshadow",
+        base: "glass-transparent modal_container container_standard_6xl info-modal w-full max-w-5xl",
+        header: "container__header",
+        body: "container__body container-scroll-viewport custom-scrollbar",
+        footer: "container__footer",
       }}
     >
-      <ModalContent className="bg-transparent">
-        <ModalHeader className="w-full bg-[var(--color-gray1)]/80 items-center justify-between rounded-[var(--border-radius-2xl)] font-medium p-8 mb-6 force-ltr">
+      <ModalContent>
+        <ModalHeader className="info-modal__header force-ltr">
           <span>{database.name}</span>
           <CloseButton size="var(--spacing-3xl)" aria-label="بستن" onClick={onClose} />
         </ModalHeader>
         <ModalBody>
-          <div className="grid grid-cols-12 gap-4">
-            <div className="col-span-3 flex flex-col">
-              <div className="flex flex-col gap-2 bg-[var(--color-gray1)]/50 p-4 rounded-[var(--border-radius-2xl)] mb-4">
-                <h3 className="text-md font-semibold">امتیاز</h3>
-                <div className="flex flex-col">
-                  <p className="flex justify-between force-ltr w-full">
-                    <StarIcon filled={database.rating >= 1} />
-                    <StarIcon filled={database.rating >= 2} />
-                    <StarIcon filled={database.rating >= 3} />
-                    <StarIcon filled={database.rating >= 4} />
-                    <StarIcon filled={database.rating >= 5} />
-                  </p>
+          <div className="container-scroll-inset info-modal__grid">
+            <div className="container container_compact_md info-modal__facts">
+              <div className="info-modal__fact-group">
+                <h3 className="font-semibold">امتیاز</h3>
+                <div className="info-modal__rating force-ltr" role="img" aria-label={`امتیاز ${database.rating} از ۵`}>
+                  <StarIcon filled={database.rating >= 1} />
+                  <StarIcon filled={database.rating >= 2} />
+                  <StarIcon filled={database.rating >= 3} />
+                  <StarIcon filled={database.rating >= 4} />
+                  <StarIcon filled={database.rating >= 5} />
                 </div>
               </div>
-              <div className="flex flex-row gap-2 mb-4">
+              <div className="info-modal__chips">
                 <div
-                  className="flex flex-row w-full bg-[var(--color-gray1)]/50  p-2.5 rounded-[var(--border-radius-2xl)] justify-between"
+                  className="info-modal__chip"
                   style={{ backgroundColor: yearColor }}
                 >
-                  <p className="text-sm font-medium text-[var(--color-gray12)] force-ltr pr-2">
+                  <p className="text-sm font-medium text-[var(--color-gray12)] force-ltr">
                     {database.year}
                   </p>
                   <Icon icon="lets-icons:date-fill" width={16} height={16} />
                 </div>
                 <div
-                  className="flex flex-row w-full bg-[var(--color-gray1)]/50 p-2.5 rounded-[var(--border-radius-2xl)] justify-between"
+                  className="info-modal__chip"
                   style={{ backgroundColor: sizeColor }}
                 >
-                  <p className="text-sm font-medium text-[var(--color-gray12)] force-ltr pr-2">
+                  <p className="text-sm font-medium text-[var(--color-gray12)] force-ltr">
                     {formatSize(database.fileSizeKB)}
                   </p>
                   <Icon
@@ -204,7 +202,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                   />
                 </div>
               </div>
-              <div className="flex flex-col gap-2 bg-[var(--color-gray1)]/50 p-4 rounded-[var(--border-radius-2xl)]">
+              <div className="info-modal__fact-group">
                 <h3 className="text-md font-semibold">انواع داده</h3>
                 <div className="flex flex-wrap gap-4 force-ltr">
                   {database.dataTypes.map((type) => {
@@ -232,7 +230,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                   })}
                 </div>
               </div>
-              <div className="mt-4 flex flex-col gap-2 bg-[var(--color-gray1)]/50 p-4 rounded-[var(--border-radius-2xl)]">
+              <div className="info-modal__fact-group">
                 <h3 className="text-md font-semibold">متغیرها</h3>
                 <div className="flex flex-wrap gap-1 force-ltr">
                   {database.datasetVariables.map((variable) => (
@@ -247,7 +245,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                 </div>
               </div>
               {database.topics && database.topics.length > 0 && (
-                <div className="mt-4 flex flex-col gap-2 bg-[var(--color-gray1)]/50 p-4 rounded-[var(--border-radius-2xl)]">
+                <div className="info-modal__fact-group">
                   <h3 className="text-md font-semibold">موضوعات</h3>
                   <div className="flex flex-wrap gap-1 force-ltr">
                     {database.topics.map((topic) => (
@@ -263,12 +261,12 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                 </div>
               )}
             </div>
-            <div className="col-span-9 bg-[var(--color-gray1)]/50 p-6 rounded-[var(--border-radius-2xl)]">
+            <div className="container container_compact_md info-modal__description">
               <p className="force-ltr">{database.description}</p>
             </div>
           </div>
         </ModalBody>
-        <ModalFooter className="flex justify-center gap-6">
+        <ModalFooter>
           <Button
             color="primary"
             onPress={onClose}

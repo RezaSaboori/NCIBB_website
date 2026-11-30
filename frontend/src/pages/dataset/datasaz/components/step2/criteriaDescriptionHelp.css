@@ -1,24 +1,16 @@
-/* Reuse glass.css: --glass-backdrop-filter already supplies blur,
-   saturation and brightness (the requested exposure effect). */
 /* Cap the panel height; its description body scrolls when needed. */
 .s2-criteria-description-frame {
   max-height: min(18rem, calc(100dvh - (2 * var(--spacing-md))));
 }
 
 .glass-transparent.s2-criteria-description {
-  --s2-criteria-description-inset: var(--spacing-md);
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
   gap: var(--spacing-sm);
+  align-items: stretch;
   width: min(22rem, calc(100vw - (2 * var(--spacing-md))));
   max-width: none;
   max-height: inherit;
-  padding: 0;
   border: none;
-  border-radius: var(--border-radius-2xl);
-  box-sizing: border-box;
   background: transparent;
   color: var(--color-gray11);
   font-family: var(--font-family-base);
@@ -26,19 +18,10 @@
   text-align: left;
   overflow: visible;
   isolation: isolate;
-
-  /* Soft ambient shadow plus a closer contact shadow; glass remains transparent. */
-  box-shadow: var(--elevation-4), var(--elevation-2);
 }
 
 .s2-criteria-description__header {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-md);
-  flex: 0 0 auto;
-  padding-block-start: var(--s2-criteria-description-inset);
-  padding-inline: var(--s2-criteria-description-inset);
   direction: ltr !important;
   text-align: left !important;
 }
@@ -55,15 +38,6 @@
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-normal);
   overflow-wrap: anywhere;
-}
-
-.s2-criteria-description__body {
-  min-height: 0;
-  padding-block: var(--spacing-xs) var(--s2-criteria-description-inset);
-  padding-inline: var(--s2-criteria-description-inset);
-  border-end-start-radius: inherit;
-  border-end-end-radius: inherit;
-  overflow-y: auto;
 }
 
 .s2-criteria-description__text {
@@ -90,11 +64,11 @@
 }
 
 .s2-criteria-preview .s2-criteria-preview__row {
+  flex-direction: row;
+  padding: var(--spacing-xs) var(--spacing-sm);
   align-items: center;
   justify-content: space-between;
-  padding: var(--spacing-xs) var(--spacing-sm);
   background: color-mix(in srgb, var(--color-gray1) 44%, transparent);
-  border-radius: var(--border-radius-md);
   font-size: var(--font-size-sm);
 }
 

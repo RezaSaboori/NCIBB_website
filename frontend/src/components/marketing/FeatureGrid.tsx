@@ -43,9 +43,9 @@ export const FeatureGrid: React.FC<FeatureGridProps> = () => {
           dir="rtl"
         >
           {features_fa.map((feature, index) => (
-            <Card key={index} className="text-right">
-              <CardBody className="text-right">
-                <div className="flex justify-center mb-4">
+            <Card key={index} className="container container_standard_6xl text-right">
+              <CardBody className="container__body text-right !p-0">
+                <div className="flex justify-center">
                   <div className="p-4 bg-primary-100 dark:bg-primary-900 rounded-full">
                     <Icon
                       icon={feature.icon}
@@ -56,7 +56,7 @@ export const FeatureGrid: React.FC<FeatureGridProps> = () => {
                 <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
                   {feature.title}
                 </h3>
-                <p className="mt-2 text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600 dark:text-gray-300">
                   {feature.description}
                 </p>
               </CardBody>

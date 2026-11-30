@@ -20,16 +20,11 @@
   margin: 0;
 }
 
-.s1-two-col-grid .dz-glass-container__header {
-  margin: 0;
-}
-
 
 /* ── Taahod (تعهدنامه) body — scrollable ────────────────────────── */
 
 .s1-taahod-body {
   max-height: 340px;
-  overflow-y: auto;
 }
 
 .s1-taahod-intro {
@@ -110,7 +105,6 @@
   width: fit-content;
   min-block-size: var(--control-height);
   padding: var(--button-padding-block) var(--button-padding-inline);
-  margin-top: var(--spacing-lg);
   align-self: flex-end;
 
   font-family: var(--font-family-control);
@@ -250,7 +244,6 @@
   .s1-create-btn {
     justify-content: center;
     inline-size: 100%;
-    margin-block-start: var(--spacing-sm);
     white-space: normal;
   }
 }

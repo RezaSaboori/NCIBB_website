@@ -1,12 +1,10 @@
 .glass-settings[data-slot="base"] { z-index: 30; }
 
 .glass-settings .glass-settings__surface {
-  --glass-settings-inset: var(--spacing-md);
-  --glass-settings-radius: calc(var(--border-radius-lg) + var(--glass-settings-inset));
   position: relative;
   display: block;
-  inline-size: var(--glass-settings-inline-size, min(19rem, calc(100vw - 3 * var(--spacing-md))));
   padding: 0;
+  inline-size: var(--glass-settings-inline-size, min(19rem, calc(100vw - 3 * var(--spacing-md))));
   background: transparent;
   box-shadow: none;
   color: var(--color-gray12);
@@ -17,18 +15,15 @@
 .glass-settings__material.glass {
   position: absolute;
   inset: 0;
-  border-radius: var(--glass-settings-radius);
+  border-radius: inherit;
   pointer-events: none;
 }
 
 .glass-settings__fields {
   position: relative;
-  box-sizing: border-box;
-  max-block-size: calc(min(20rem, 45dvh) + 2 * var(--glass-settings-inset));
-  /* Keep the inset within the scrollport so its edge does not cut through control shadows. */
-  padding: var(--glass-settings-inset);
-  border-radius: var(--glass-settings-radius);
-  overflow-y: auto;
+  max-block-size: calc(min(20rem, 45dvh) + 2 * var(--container-padding));
+  padding: var(--container-padding);
+  border-radius: inherit;
   overscroll-behavior-y: contain;
   font-size: var(--font-size-sm);
 }

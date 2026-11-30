@@ -90,7 +90,7 @@ const ServicesSection = ({ isVisible }) => {
     <div
       className={`services-section-wrapper ${isVisible ? "is-visible" : ""}`}
     >
-      <div className="services-container glass">
+      <div className="services-container glass container container_standard_6xl">
         <div className="services-header">
           <h2 className="services-title">خدمات</h2>
           <div ref={setTabRail} className="services-tabs-container" />
@@ -104,7 +104,7 @@ const ServicesSection = ({ isVisible }) => {
                   {cards.map((card, index) => (
                     <div
                       key={card.id}
-                      className={`service-card glass ${isVisible ? "reveal" : ""}`}
+                      className={`service-card glass container container_standard_xl ${isVisible ? "reveal" : ""}`}
                       style={{
                         animationDelay: `${index * 150}ms`,
                         "--service-card-span": card.span || 1,

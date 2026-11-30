@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { CloseButton } from "@/components/ui/iconButtons";
 import "@/components/ui/GlassButton.css";
+import "@/components/ui/ConfirmDialog.css";
 
 interface DeleteConfirmModalProps {
   itemLabel: string;
@@ -37,15 +38,15 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Backdrop clicks supplement Escape and the visible Cancel button.
     <dialog
       ref={dialogRef}
-      className="dz-modal-overlay"
+      className="confirm-dialog-overlay"
       aria-labelledby={titleId}
       onClick={(event) => { if (event.target === event.currentTarget) onCancel(); }}
       onCancel={(event) => { event.preventDefault(); onCancel(); }}
     >
-      <div className="glass dz-modal" dir="ltr" lang="en">
+      <div className="glass modal_container container_compact_6xl confirm-dialog" dir="ltr" lang="en">
         {/* Header */}
-        <div className="dz-modal__header">
-          <h2 id={titleId} className="dz-modal__title">
+        <div className="container__header confirm-dialog__header">
+          <h2 id={titleId} className="confirm-dialog__title">
             Confirm Delete
           </h2>
           <CloseButton
@@ -57,25 +58,25 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
         </div>
 
         {/* Body */}
-        <div className="dz-modal__body">
-          <p className="dz-modal__message">
+        <div className="container__body container-scroll-viewport">
+          <p className="confirm-dialog__message">
             Are you sure you want to delete{" "}
-            <bdi className="dz-modal__item-name">{itemLabel}</bdi>?
+            <bdi className="confirm-dialog__item-name">{itemLabel}</bdi>?
           </p>
         </div>
 
         {/* Footer */}
-        <div className="dz-modal__footer ui-button-row">
+        <div className="container__footer confirm-dialog__footer ui-button-row">
           <button
             ref={cancelRef}
-            className="glass ui-control-button dz-modal__btn dz-modal__btn--cancel"
+            className="glass ui-control-button confirm-dialog__btn confirm-dialog__btn--cancel"
             onClick={onCancel}
             type="button"
           >
             Cancel
           </button>
           <button
-            className="red-glass ui-control-button dz-modal__btn dz-modal__btn--delete"
+            className="red-glass ui-control-button confirm-dialog__btn confirm-dialog__btn--delete"
             data-control-emphasis="primary"
             onClick={onConfirm}
             type="button"

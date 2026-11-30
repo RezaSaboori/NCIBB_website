@@ -13,31 +13,33 @@ const socialChannels = [
 
 export function Footer() {
   return (
-    <footer className="glass footer-nav" dir="rtl">
+    <footer className="glass grid_container container_standard_6xl footer-nav" dir="rtl">
       <section
         aria-labelledby="footer-newsletter-title"
         className="footer-newsletter"
       >
-        <h3 className="footer-title" id="footer-newsletter-title">
-          از جدیدترین اخبار باخبر شوید
-        </h3>
-        <div className="ui-input-shell ui-input-shell--with-action ui-input-shell--persian footer-newsletter-field">
-          <input
-            aria-label="ایمیل شما"
-            autoComplete="email"
-            className="ui-input-field"
-            dir="ltr"
-            placeholder="ایمیل شما"
-            type="email"
-          />
-          <GlassButton
-            className="ui-input-action-slot footer-newsletter-submit"
-            emphasis="primary"
-            inset
-            type="button"
-          >
-            ثبت
-          </GlassButton>
+        <div className="footer-newsletter__form">
+          <h3 className="footer-title" id="footer-newsletter-title">
+            از جدیدترین اخبار باخبر شوید
+          </h3>
+          <div className="ui-input-shell ui-input-shell--with-action ui-input-shell--persian footer-newsletter-field">
+            <input
+              aria-label="ایمیل شما"
+              autoComplete="email"
+              className="ui-input-field"
+              dir="ltr"
+              placeholder="ایمیل شما"
+              type="email"
+            />
+            <GlassButton
+              className="ui-input-action-slot footer-newsletter-submit"
+              emphasis="primary"
+              inset
+              type="button"
+            >
+              ثبت
+            </GlassButton>
+          </div>
         </div>
         <div className="footer-account">
           <Link className="ui-glass-button glass" to="/signup">
@@ -79,8 +81,8 @@ export function Footer() {
         >
           آدرس
         </h3>
-        <div className="footer-map glass">
-          <div className="footer-map__viewport">
+        <div className="glass grid_container container_compact_2xl footer-map">
+          <div className="container__clip footer-map__viewport">
             <iframe
               allowFullScreen
               loading="lazy"

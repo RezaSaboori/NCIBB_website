@@ -46,7 +46,7 @@ function useDetailPage<T>(load: (page: number) => Promise<Page<T>>) {
 export function UserProjectsSection({ id }: { id: number }) {
   const query = useDetailPage(useCallback((page) => accountApi.projects(id, page), [id]))
   return (
-    <GlassTable label="پروژه‌های کاربر" columns={projectColumns} rows={query.data?.results ?? []} rowKey={(project) => `${project.service}:${project.pk}`}
+    <GlassTable variant="container_compact_3xl" label="پروژه‌های کاربر" columns={projectColumns} rows={query.data?.results ?? []} rowKey={(project) => `${project.service}:${project.pk}`}
       controls={<AccountStatus loading={query.loading && !query.data} error={query.error} retry={query.refresh} holdsReveal />}
       footer={<PageControls data={query.data} page={query.page} onPage={query.setPage} />}
       empty={query.data && <p>پروژه‌ای ثبت نشده است.</p>} />
@@ -73,7 +73,7 @@ export function UserMessagesSection({ id }: { id: number }) {
     <div className="account-workspace__stack">
       <AccountStatus loading={query.loading && !query.data} error={query.error} retry={query.refresh} holdsReveal />
       {query.data?.results.length === 0 && <p>گفتگویی ثبت نشده است.</p>}
-      {query.data?.results.map((item) => <button key={item.id} type="button" className="glass account-messages__thread" onClick={() => setThread(item)}>
+      {query.data?.results.map((item) => <button key={item.id} type="button" className="glass container container_standard_lg account-messages__thread" onClick={() => setThread(item)}>
         <strong>{item.subject}</strong><span>{item.counterpart} · {formatAccountDate(item.updated_at)}</span>
       </button>)}
       <PageControls data={query.data} page={query.page} onPage={query.setPage} />
@@ -90,7 +90,7 @@ function UserLedgerPage({ load }: { load: (page: number) => Promise<Page<LedgerE
   const query = useDetailPage(load)
   return (
     <div className="account-workspace__stack">
-      <CreditLedger entries={query.data?.results ?? []}
+      <CreditLedger variant="container_compact_3xl" entries={query.data?.results ?? []}
         controls={<AccountStatus loading={query.loading && !query.data} error={query.error} retry={query.refresh} holdsReveal />}
         footer={<PageControls data={query.data} page={query.page} onPage={query.setPage} />}
         showEmpty={!!query.data} />
@@ -101,7 +101,7 @@ function UserLedgerPage({ load }: { load: (page: number) => Promise<Page<LedgerE
 export function UserAuditSection({ id }: { id: number }) {
   const query = useDetailPage(useCallback((page) => accountApi.userAudit(id, page), [id]))
   return (
-    <GlassTable label="رویدادهای کاربر" columns={auditColumns} rows={query.data?.results ?? []} rowKey={(entry) => entry.id}
+    <GlassTable variant="container_compact_3xl" label="رویدادهای کاربر" columns={auditColumns} rows={query.data?.results ?? []} rowKey={(entry) => entry.id}
       controls={<AccountStatus loading={query.loading && !query.data} error={query.error} retry={query.refresh} holdsReveal />}
       footer={<PageControls data={query.data} page={query.page} onPage={query.setPage} />}
       empty={query.data && <p>رویدادی ثبت نشده است.</p>} />

@@ -133,7 +133,7 @@ export function ConversationDetail({
     </div>
   )
   return (
-    <GlassCard size="md" className={`account-messages__detail ui-fade-in${expanded ? " account-messages__detail--expanded" : ""}`}
+    <GlassCard variant="container_compact_3xl" className={`account-messages__detail ui-fade-in${expanded ? " account-messages__detail--expanded" : ""}`}
       heading={displayHeader}
       footer={thread.data?.can_reply && (
         <ReplyComposer inputRef={input} draft={draft} expanded={expanded} onExpand={setExpanded}
@@ -142,21 +142,25 @@ export function ConversationDetail({
           onClearQuote={() => { onDraftChange({ quote: undefined }); input.current?.focus() }}
           onSend={() => { setExpanded(false); onReply() }} />
       )}>
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Give keyboard users direct access to the scrolling history. */}
-      <div className="account-messages__timeline custom-scrollbar" ref={timeline.viewport} onScroll={timeline.onScroll} hidden={expanded} role="region" aria-label="تاریخچهٔ گفتگو" tabIndex={0}>
-        {thread.data && <TicketControls thread={thread.data} userId={userId}
-          onUpdated={(entry) => {
-            refreshList()
-            if (!heading.current) return
-            thread.setData(entry)
-            void refreshThread()
-          }} onConflict={() => { void refreshThread(); refreshList() }} />}
-        <AccountStatus loading={thread.loading && !thread.data} error={thread.error} retry={refreshThread} />
-        <AccountStatus loading={messages.loading && !messageData && Boolean(thread.data)}
-          error={messages.error && !thread.error ? messages.error : ""} retry={refreshHistory} />
-        {(messageData || sent || attempt) && <MessageHistory messages={history} userId={userId} attempt={attempt}
-          onReply={thread.data?.can_reply ? chooseQuote : undefined} replyDisabled={draft.sending}
-          selection={thread.data ? { items: selection, toggle: toggleForward, max: forwardLimit } : undefined} />}
+      <div className="container-scroll-frame container_compact_lg account-messages__scroll-frame" hidden={expanded}>
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Give keyboard users direct access to the scrolling history. */}
+        <div className="account-messages__timeline container-scroll-viewport custom-scrollbar" ref={timeline.viewport} onScroll={timeline.onScroll} role="region" aria-label="تاریخچهٔ گفتگو" tabIndex={0}>
+          <div className="container-scroll-stack account-messages__scroll-stack">
+            {thread.data && <TicketControls thread={thread.data} userId={userId}
+              onUpdated={(entry) => {
+                refreshList()
+                if (!heading.current) return
+                thread.setData(entry)
+                void refreshThread()
+              }} onConflict={() => { void refreshThread(); refreshList() }} />}
+            <AccountStatus loading={thread.loading && !thread.data} error={thread.error} retry={refreshThread} />
+            <AccountStatus loading={messages.loading && !messageData && Boolean(thread.data)}
+              error={messages.error && !thread.error ? messages.error : ""} retry={refreshHistory} />
+            {(messageData || sent || attempt) && <MessageHistory messages={history} userId={userId} attempt={attempt}
+              onReply={thread.data?.can_reply ? chooseQuote : undefined} replyDisabled={draft.sending}
+              selection={thread.data ? { items: selection, toggle: toggleForward, max: forwardLimit } : undefined} />}
+          </div>
+        </div>
       </div>
       {!expanded && <PageControls data={messageData} page={page} onPage={setPage} />}
     </GlassCard>

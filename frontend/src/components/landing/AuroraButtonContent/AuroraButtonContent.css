@@ -9,6 +9,7 @@
 @keyframes orbit-L4  { from { transform: rotate(0deg) translateX(-152px)translateY(55px);} to { transform: rotate(360deg) translateX(-152px)translateY(55px);} }
 @keyframes orbit-L5  { from { transform: rotate(0deg) translateX(-95px) translateY(72px);} to { transform: rotate(360deg) translateX(-95px) translateY(72px);} }
 
+/* glass-layout-clip: Crop the decorative aurora artwork. */
 .aurora-container {
   position: absolute;
   inset: 0;

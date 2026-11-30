@@ -21,7 +21,7 @@ export function WalletTab() {
 
   return (
     <div className="account-workspace__stack">
-      <GlassCard size="lg" className="profile-detail-card-group"
+      <GlassCard variant="container_compact_6xl"
         heading={<div className="account-workspace__heading"><Icon icon={coinIcon} width={24} aria-hidden /><h2>اعتبار شخصی</h2></div>}>
         <AccountStatus loading={!wallet && !error} error={error ? "موجودی کیف پول دریافت نشد." : ""}
           retry={() => void dispatch(fetchWallet())} />
@@ -32,7 +32,7 @@ export function WalletTab() {
           <h2>موجودی اشتراکی</h2>
           <div className="account-workspace__metrics">
             {wallet.groups.map((group) => (
-              <GlassCard key={group.id} size="sm" heading={<h3>{group.name}</h3>}>
+              <GlassCard key={group.id} variant="container_compact_2xl" heading={<h3>{group.name}</h3>}>
                 <strong className="account-workspace__balance">{formatCoins(group.balance)}</strong>
               </GlassCard>
             ))}

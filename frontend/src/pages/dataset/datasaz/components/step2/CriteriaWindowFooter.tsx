@@ -38,7 +38,7 @@ export function CriteriaWindowFooter({ onSubmit, onDelete, mode }: CriteriaWindo
   );
 
   return (
-    <div className="s2-criteria-window__footer">
+    <div className="container__footer s2-criteria-window__footer">
       {mobile ? [toggle, actions] : [actions, toggle]}
     </div>
   );

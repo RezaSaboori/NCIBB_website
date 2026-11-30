@@ -33,7 +33,7 @@ export function CriteriaPreview({
             field.rows.map((row) => (
               <div
                 key={row.id}
-                className="s2-criteria-window__row s2-criteria-preview__row"
+                className="container container_compact_md s2-criteria-window__row s2-criteria-preview__row"
               >
                 <span className="s2-criteria-preview__value" dir="auto">
                   {row.inputValue.trim() ? (

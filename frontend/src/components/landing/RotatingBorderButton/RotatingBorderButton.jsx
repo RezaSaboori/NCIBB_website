@@ -81,7 +81,7 @@ const RotatingBorderButton = ({
       to={to}
       {...props}
     >
-      <div ref={borderMaskRef} className="gradient-border-mask"></div>
+      <div ref={borderMaskRef} className="glass-rim gradient-border-mask"></div>
       {children}
     </Link>
   );

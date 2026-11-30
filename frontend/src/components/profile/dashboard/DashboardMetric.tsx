@@ -12,7 +12,7 @@ interface DashboardMetricProps {
 
 export function DashboardMetric({ label, value, icon, action }: DashboardMetricProps) {
   return (
-    <GlassCard size="md" className="account-workspace__metric"
+    <GlassCard variant="container_standard_6xl" className="account-workspace__metric"
       heading={<><Icon icon={icon} width={22} aria-hidden /><h3>{label}</h3></>}
       footer={action && <Link className={`ui-glass-button ${action.primary ? "blue-glass" : "glass"}`} data-control-emphasis={action.primary ? "primary" : undefined} to={action.to}>{action.label}</Link>}>
       <strong>{value === undefined ? "—" : formatCoins(value)}</strong>

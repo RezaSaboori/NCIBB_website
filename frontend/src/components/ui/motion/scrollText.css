@@ -1,3 +1,5 @@
+/* glass-layout-clip: Clip the moving label to its text viewport. */
+
 .ui-scroll-text {
   --dz-scroll-direction: -1;
   position: relative;

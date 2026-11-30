@@ -8,10 +8,10 @@ export function MessageQuoteBlock({ quote, showSender, onJump }: { quote: Messag
     </>
   )
   return onJump ? (
-    <button type="button" className="account-messages__quote account-messages__quote--link" onClick={onJump}>
+    <button type="button" className="grid_container container_compact_sm account-messages__quote account-messages__quote--link" onClick={onJump}>
       {preview}
     </button>
   ) : (
-    <blockquote className="account-messages__quote">{preview}</blockquote>
+    <blockquote className="grid_container container_compact_sm account-messages__quote">{preview}</blockquote>
   )
 }

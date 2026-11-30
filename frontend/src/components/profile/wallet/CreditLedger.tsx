@@ -1,3 +1,4 @@
+import type { ContainerVariant } from "@/components/ui/containerVariant"
 import type { ReactNode } from "react"
 import { GlassTable, type GlassTableColumn } from "@/components/ui/tables/GlassTable"
 import type { LedgerEntry } from "@/types/account"
@@ -27,14 +28,15 @@ const columns: GlassTableColumn<LedgerEntry>[] = [
   { key: "time", label: "زمان", render: (entry) => formatAccountDate(entry.created_at) },
 ]
 
-export function CreditLedger({ entries, controls, footer, showEmpty = true }: {
+export function CreditLedger({ variant, entries, controls, footer, showEmpty = true }: {
+  variant?: ContainerVariant
   entries: LedgerEntry[]
   controls?: ReactNode
   footer?: ReactNode
   showEmpty?: boolean
 }) {
   return (
-    <GlassTable label="تراکنش‌ها" rows={entries} columns={columns} rowKey={(entry) => entry.id}
+    <GlassTable variant={variant} label="تراکنش‌ها" rows={entries} columns={columns} rowKey={(entry) => entry.id}
       controls={controls} footer={footer}
       empty={showEmpty && <p className="account-workspace__muted">تراکنشی ثبت نشده است.</p>} />
   )

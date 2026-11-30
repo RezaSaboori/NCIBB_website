@@ -3,35 +3,24 @@ html:has(.profile-modal) { scrollbar-gutter: auto !important; }
 
 .profile-modal__backdrop,
 .profile-modal__viewport { z-index: 1000000; }
+/* glass-layout-clip: Contain horizontal overhang at the viewport edge. */
 .profile-modal__viewport { overflow-x: clip; }
 .profile-modal__backdrop { background-color: rgb(0 0 0 / 0.24); }
 .dark .profile-modal__backdrop { background-color: rgb(0 0 0 / 0.48); }
 
-.profile-modal:is(.glass, .glass-transparent) {
-  --profile-modal-padding: var(--spacing-lg);
-  isolation: isolate;
-  box-sizing: border-box;
-  min-inline-size: 0;
+.profile-modal {
+  --container-scroll-content-inset: var(--spacing-sm);
+  container-type: inline-size;
   margin: var(--spacing-md);
   max-block-size: calc(var(--visual-viewport-height, 100dvh) - 2 * var(--spacing-md));
-  padding: var(--profile-modal-padding);
-  gap: var(--spacing-md);
-  --profile-modal-default-radius: var(--border-radius-8xl);
-  border-radius: var(--profile-modal-radius, var(--profile-modal-default-radius));
-  color: var(--color-gray12);
   font-size: var(--font-size-base);
   line-height: var(--line-height-relaxed);
 }
 
-.profile-modal.glass-transparent {
-  background: color-mix(in srgb, var(--color-gray1) 96%, transparent);
-  box-shadow: none;
-}
-
 .profile-modal.glass { background-color: var(--color-gray1); }
-.profile-modal.glass-transparent::before { pointer-events: none; }
 
-.profile-modal :is(.profile-modal__title, .profile-modal__body, .profile-modal__footer) { padding: 0; min-inline-size: 0; }
+.profile-modal .profile-modal__title { padding: 0; min-inline-size: 0; }
+.profile-modal .profile-modal__footer { flex-wrap: wrap; }
 
 .profile-modal .profile-modal__header {
   display: flex;
@@ -53,11 +42,6 @@ html:has(.profile-modal) { scrollbar-gutter: auto !important; }
 }
 
 
-.profile-modal--with-navigation:is(.glass, .glass-transparent) {
-  gap: var(--spacing-lg);
-  --profile-modal-radius: calc(var(--profile-detail-radius) + var(--profile-account-group-padding) + var(--profile-modal-padding));
-}
-
 .profile-modal--with-navigation .profile-modal__header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -70,19 +54,9 @@ html:has(.profile-modal) { scrollbar-gutter: auto !important; }
 .profile-modal__navigation .ui-glass-tabs { margin: 0; }
 .profile-modal--with-navigation .ui-glass-tabs__panel { padding-block-start: 0; }
 
-.profile-modal .profile-modal__body {
-  flex: 0 1 auto;
-  min-block-size: 0;
-  gap: 0;
-  margin-inline: calc(-1 * var(--profile-modal-padding));
-  margin-block: calc(-1 * var(--spacing-sm)) calc(-1 * var(--spacing-md));
-  padding-inline: var(--profile-modal-padding);
-  padding-block: var(--spacing-sm) var(--spacing-md);
+.profile-modal > .profile-modal__body {
+  padding-inline: 0;
   scrollbar-gutter: stable both-edges;
-}
-
-@supports selector(::-webkit-scrollbar) {
-  .profile-modal .profile-modal__body { padding-inline: calc(var(--profile-modal-padding) - var(--scrollbar-size)); }
 }
 
 .profile-modal__content { display: flow-root; }
@@ -110,17 +84,22 @@ html:has(.profile-modal) { scrollbar-gutter: auto !important; }
     inset-block-end: auto;
   }
 
-  .profile-modal:is(.glass, .glass-transparent) {
-    --profile-modal-padding: var(--spacing-md);
-    --profile-modal-default-radius: var(--border-radius-4xl);
+  .profile-modal {
     margin: 0;
     max-block-size: 100%;
   }
 
-  .profile-modal--with-navigation:is(.glass, .glass-transparent) { gap: var(--spacing-md); }
+  .profile-modal.container_compact_6xl {
+    --container-radius: var(--border-radius-4xl);
+    --container-padding: var(--spacing-md);
+  }
+
+  .profile-modal--with-navigation.container_compact_8xl {
+    --container-padding: var(--spacing-md);
+    --container-radius: calc(var(--border-radius-4xl) + var(--container-padding) + var(--container-scroll-content-inset));
+  }
+
   .profile-modal .profile-modal__header { gap: var(--spacing-sm); }
-  .profile-modal .profile-modal__body { margin-block: 0; }
-  .profile-modal .profile-modal__footer { flex-wrap: wrap; flex-shrink: 0; gap: var(--spacing-sm); }
   .profile-modal :focus-visible:not(:where(.ui-input-shell, .ui-input-field, .ui-dropdown__list)) {
     outline-width: var(--border-width-normal);
   }

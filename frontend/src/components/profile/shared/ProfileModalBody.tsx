@@ -19,7 +19,7 @@ export function ProfileModalBody({ children, contentKey, resize, pending, estima
   return (
     <ModalBody ref={bodyRef} aria-busy={pending || undefined}>
       <div ref={frameRef}>
-        <div ref={contentRef} className="profile-modal__content ui-optical-content"
+        <div ref={contentRef} className="container-scroll-inset profile-modal__content ui-optical-content"
           style={pending ? { minBlockSize: estimatedBodySize } : undefined}>
           {children}
         </div>

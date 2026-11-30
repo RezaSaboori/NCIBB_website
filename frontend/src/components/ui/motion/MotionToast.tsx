@@ -33,7 +33,7 @@ export const MotionToast = forwardRef<HTMLLIElement, MotionToastProps>(
         onFocus={() => setFocused(true)} onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)
         }}>
-        <div className="glass ui-toast__surface" data-tone={tone}>
+        <div className="glass container container_compact_xl ui-toast__surface" data-tone={tone}>
           <svg className="ui-toast__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />

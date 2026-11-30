@@ -49,7 +49,7 @@ export function ConversationList({
   const searchLabel = "جستجو در موضوع گفتگو"
   return (
     <div className="account-messages__list-pane" ref={listRef}>
-      <GlassCard size="sm" className="account-messages__list"
+      <GlassCard variant="container_compact_3xl" className="account-messages__list"
         heading={<div className="account-workspace__toolbar"><h2 tabIndex={-1}>لیست پیام ها</h2>{newConversation}</div>}
         footer={<PageControls data={data} page={page} onPage={onPage} />}>
         <form onSubmit={(event) => {
@@ -76,41 +76,45 @@ export function ConversationList({
               onChange={(owner) => onChange({ ...filters, owner: owner as ConversationFilters["owner"] })} />
           </label>
         </div>}
-        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Give keyboard users direct access to the scrolling list. */}
-        <div ref={scrollRef} className="account-messages__list-scroll custom-scrollbar" role="region" aria-label="گفتگوها" tabIndex={0}>
-          <AccountStatus loading={loading && !data} error={error} retry={onRetry} />
-          {!loading && !error && data?.results.length === 0 && (
-            <p className="account-workspace__muted" role="status">گفتگویی با این جستجو یا فیلتر پیدا نشد.</p>
-          )}
-          {data?.results.map((item) => (
-            <button type="button" key={item.id} data-thread-id={item.id} aria-pressed={activeId === item.id}
-              className="glass account-messages__thread ui-scroll-text-trigger"
-              onClick={() => onSelect(item)}>
-              <span className="account-messages__panel-heading">
-                <bdi className="account-messages__counterpart" title={item.counterpart}>{item.counterpart}</bdi>
-                <strong className="account-messages__subject"><ScrollText text={item.subject} stopTouchPropagation /></strong>
-                <span className="account-messages__heading-actions">
-                  {item.unread_count > 0 && <span className="red-glass account-messages__unread"
-                    aria-label={`${formatCoins(item.unread_count)} پیام خوانده‌نشده`}>{formatCoins(item.unread_count)}</span>}
-                  <TicketBadge ticket={item.ticket} number={item.id} />
-                </span>
-              </span>
-              {item.preview && (
-                <span className={`account-messages__preview-row${item.preview_sender === userId ? " account-messages__preview-row--mine" : ""}`}>
-                  <span className={`account-messages__preview ${item.preview_sender === userId ? "green-glass" : "glass"}`} dir="auto">{item.preview}</span>
-                  <time dateTime={item.preview_created_at ?? item.updated_at}>
-                    {formatAccountDate(item.preview_created_at ?? item.updated_at)}
-                  </time>
-                </span>
+        <div className="container-scroll-frame container_compact_lg account-messages__scroll-frame">
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Give keyboard users direct access to the scrolling list. */}
+          <div ref={scrollRef} className="account-messages__list-scroll container-scroll-viewport custom-scrollbar" role="region" aria-label="گفتگوها" tabIndex={0}>
+            <div className="container-scroll-stack account-messages__scroll-stack">
+              <AccountStatus loading={loading && !data} error={error} retry={onRetry} />
+              {!loading && !error && data?.results.length === 0 && (
+                <p className="account-workspace__muted" role="status">گفتگویی با این جستجو یا فیلتر پیدا نشد.</p>
               )}
-              {item.ticket?.assignee !== undefined && (
-                <small className="account-messages__thread-owner">
-                  <span>مسئول رسیدگی</span>
-                  <bdi>{item.ticket.assignee?.name ?? "بدون مسئول"}</bdi>
-                </small>
-              )}
-            </button>
-          ))}
+              {data?.results.map((item) => (
+                <button type="button" key={item.id} data-thread-id={item.id} aria-pressed={activeId === item.id}
+                  className="glass container container_standard_sm account-messages__thread ui-scroll-text-trigger"
+                  onClick={() => onSelect(item)}>
+                  <span className="account-messages__panel-heading">
+                    <bdi className="account-messages__counterpart" title={item.counterpart}>{item.counterpart}</bdi>
+                    <strong className="account-messages__subject"><ScrollText text={item.subject} stopTouchPropagation /></strong>
+                    <span className="account-messages__heading-actions">
+                      {item.unread_count > 0 && <span className="red-glass account-messages__unread"
+                        aria-label={`${formatCoins(item.unread_count)} پیام خوانده‌نشده`}>{formatCoins(item.unread_count)}</span>}
+                      <TicketBadge ticket={item.ticket} number={item.id} />
+                    </span>
+                  </span>
+                  {item.preview && (
+                    <span className={`account-messages__preview-row${item.preview_sender === userId ? " account-messages__preview-row--mine" : ""}`}>
+                      <span className={`container container_compact_md account-messages__preview ${item.preview_sender === userId ? "green-glass" : "glass"}`} dir="auto">{item.preview}</span>
+                      <time dateTime={item.preview_created_at ?? item.updated_at}>
+                        {formatAccountDate(item.preview_created_at ?? item.updated_at)}
+                      </time>
+                    </span>
+                  )}
+                  {item.ticket?.assignee !== undefined && (
+                    <small className="account-messages__thread-owner">
+                      <span>مسئول رسیدگی</span>
+                      <bdi>{item.ticket.assignee?.name ?? "بدون مسئول"}</bdi>
+                    </small>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </GlassCard>
     </div>

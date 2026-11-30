@@ -4,8 +4,6 @@
   .header-mobile-nav {
     --menu-button-size: calc(var(--control-touch-target) + 2 * var(--spacing-xs));
     --menu-width: min(17rem, calc(100vw - var(--header-mobile-left) - var(--header-mobile-right)));
-    --menu-radius: var(--border-radius-2xl);
-    --menu-panel-inset: var(--spacing-sm);
     --menu-morph-time: var(--motion-duration-slow);
     --menu-morph-easing: cubic-bezier(0.2, 0.82, 0.24, 1);
     position: relative;
@@ -80,18 +78,18 @@
   }
 
   .header-mobile-nav[data-open="true"] .header-mobile-nav__surface {
-    --glass-backdrop-filter: blur(calc(var(--glass-backdrop-blur) / 2)) saturate(var(--glass-backdrop-saturate));
-    --menu-glass-tint: color-mix(in srgb, var(--color-gray1) calc((1 - var(--glass-opacity-light)) * 100%), transparent);
+    --glass-surface-tint: color-mix(in srgb, var(--color-gray1) calc((1 - var(--glass-opacity-light)) * 100%), transparent);
     grid-template-rows: var(--menu-button-size) 1fr;
     inline-size: var(--menu-width);
-    border-radius: var(--menu-radius);
+    border-radius: var(--border-radius-2xl);
     pointer-events: auto;
   }
 
   .header-mobile-nav__surface::before {
-    background-color: var(--menu-glass-tint, transparent);
     transition: background-color var(--menu-morph-time) var(--menu-morph-easing);
   }
+
+  /* glass-layout-clip: Conceal menu items while the mobile disclosure opens and closes. */
 
   .header-mobile-nav__clip {
     grid-row: 2;
@@ -102,10 +100,9 @@
 
   .header-mobile-nav__panel {
     box-sizing: border-box;
+    padding: var(--spacing-sm);
     inline-size: var(--menu-width);
     max-block-size: max(0px, calc(100dvh - var(--header-mobile-top) - var(--menu-button-size) - max(var(--spacing-md), env(safe-area-inset-bottom, 0px))));
-    padding: var(--menu-panel-inset);
-    overflow-y: auto;
     overscroll-behavior: contain;
     opacity: 0;
     filter: blur(var(--spacing-xs));

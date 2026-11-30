@@ -53,7 +53,7 @@ const PrimaryContentContainer = ({
   }
 
   return (
-    <div className="primary-content-wrapper" style={containerStyle} ref={introRef}>
+    <div className="primary-content-wrapper glass-transparent container container_standard_6xl" style={containerStyle} ref={introRef}>
       <motion.div
         className="primary-content-container"
         initial={animated ? "hidden" : false}

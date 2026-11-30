@@ -93,10 +93,10 @@ export const CriteriaWindow: React.FC<CriteriaWindowProps> = ({
 
   return (
     <div
-      className={`${isAdvanced ? "opal-glass" : "glass"} dz-glass-container dz-glass-container--sm s2-criteria-window${isAdvanced ? " s2-criteria-window--advanced" : ""}`}
+      className={`${isAdvanced ? "opal-glass" : "glass"} container container_compact_2xl s2-criteria-window${isAdvanced ? " s2-criteria-window--advanced" : ""}`}
     >
       {/* Header */}
-      <div className="dz-glass-container__header s2-criteria-window__header">
+      <div className="container__header s2-criteria-window__header">
         <ScrollText className="s2-criteria-window__title" text={label} focusable
           suffix={unit && <span className="s2-criteria-window__unit">{unit}</span>} />
         <div className="s2-criteria-window__header-actions">
@@ -123,7 +123,7 @@ export const CriteriaWindow: React.FC<CriteriaWindowProps> = ({
       </div>
 
       {/* Body */}
-      <div className="dz-glass-container__body s2-criteria-window__body">
+      <div className="container__body container-scroll-viewport container-scroll-pad s2-criteria-window__body">
         {rows.map((row) => (
           <CriteriaWindowRow
             key={row.id}

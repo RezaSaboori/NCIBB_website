@@ -20,7 +20,7 @@ const SecondaryContentContainer = ({ scrollProgress, animated, animateWords, det
 
   return (
     <div
-      className={`secondary-content-wrapper ${animateWords || (animated && isVisible) ? "is-visible" : ""}`}
+      className={`secondary-content-wrapper glass-transparent container container_standard_6xl ${animateWords || (animated && isVisible) ? "is-visible" : ""}`}
       ref={detailsRef}
       style={containerStyle}
     >

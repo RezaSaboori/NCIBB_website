@@ -86,11 +86,11 @@ export function MobileNavigation({
         expanded={open}
         onToggle={() => setOpen((current) => !current)}
       />
-      <div className="header-mobile-nav__surface glass-transparent">
+      <div className={`header-mobile-nav__surface glass-transparent${open ? " glass--navigation-blur" : ""}`}>
         <div className="header-mobile-nav__clip">
           <div
             ref={panel}
-            className="header-mobile-nav__panel custom-scrollbar"
+            className="header-mobile-nav__panel container-scroll-viewport custom-scrollbar"
             id={panelId}
           >
             <nav aria-label="پیمایش اصلی" className="header-mobile-nav__links">

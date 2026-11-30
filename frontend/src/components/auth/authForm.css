@@ -2,33 +2,33 @@
 .auth-form [role="alert"] strong { font-weight: var(--font-weight-control-emphasis); }
 .auth-form a { color: var(--color-blue); }
 
-:is(.auth-form, .modal-container) input[data-slot="input"] {
+:is(.auth-form, .auth-password-reset) input[data-slot="input"] {
   font-family: var(--font-family-control);
   font-size: var(--font-size-control);
   font-weight: var(--font-weight-control-value);
 }
 
-:is(.auth-form, .modal-container) input[data-slot="input"]:is([type="email"], [type="tel"]) {
+:is(.auth-form, .auth-password-reset) input[data-slot="input"]:is([type="email"], [type="tel"]) {
   font-family: var(--font-family-control-latin);
 }
 
-:is(.auth-form, .modal-container) input[data-slot="input"]::placeholder {
+:is(.auth-form, .auth-password-reset) input[data-slot="input"]::placeholder {
   font-size: inherit;
   font-weight: inherit;
 }
 
-:is(.auth-form, .modal-container) label[data-slot="label"] {
+:is(.auth-form, .auth-password-reset) label[data-slot="label"] {
   font-family: var(--font-family-control);
   font-size: var(--font-size-control-sm);
   font-weight: var(--font-weight-control-label);
 }
 
-:is(.auth-form, .modal-container) :is([data-slot="description"], [data-slot="error-message"], .auth-form__error, [role="alert"]) {
+:is(.auth-form, .auth-password-reset) :is([data-slot="description"], [data-slot="error-message"], .auth-form__error, [role="alert"]) {
   font-family: var(--font-family-control);
   font-weight: var(--font-weight-control-value);
 }
 
-:is(.auth-form, .modal-container) [data-slot="input-wrapper"] {
+:is(.auth-form, .auth-password-reset) [data-slot="input-wrapper"] {
   box-sizing: border-box;
   block-size: auto;
   min-block-size: var(--control-height);
@@ -37,7 +37,7 @@
   outline: none;
 }
 
-:is(.auth-form, .modal-container) [data-slot="input-wrapper"]:focus-within {
+:is(.auth-form, .auth-password-reset) [data-slot="input-wrapper"]:focus-within {
   border-color: var(--color-blue);
 }
 
@@ -55,12 +55,17 @@
 }
 
 @media (max-width: 960px), (pointer: coarse) {
-  :is(.auth-form, .modal-container) input[data-slot="input"] {
+  :is(.auth-form, .auth-password-reset) input[data-slot="input"] {
     line-height: var(--line-height-relaxed);
   }
 
-  :is(.auth-form, .modal-container) :is(a, button):focus-visible {
+  :is(.auth-form, .auth-password-reset) :is(a, button):focus-visible {
     outline: var(--border-width-normal) solid var(--color-blue);
     outline-offset: var(--border-width-normal);
   }
+}
+
+.auth-form__notice {
+  display: block;
+  padding-inline: var(--spacing-md);
 }

@@ -3,7 +3,7 @@ import { GlassTable, type GlassTableColumn } from "@/components/ui/tables/GlassT
 import { GlassTabs } from "@/components/ui/GlassTabs"
 import { SearchInput } from "@/components/ui/inputs"
 import { GlassButton } from "@/components/ui/GlassButton"
-import { useCallback, useState } from "react"
+import { useCallback, useId, useState } from "react"
 import { Tab } from "@heroui/react"
 import { accountApi, accountError } from "@/dataset_services/accountApi"
 import type { Group, GroupMember } from "@/types/account"
@@ -21,10 +21,10 @@ function GroupWalletPanel({ group, admin }: { group: Group; admin: boolean }) {
   const wallet = useAccountQuery(useCallback(() => accountApi.groupWallet(group.id, page), [group.id, page]))
   return (
     <div className="account-workspace__stack">
-      {wallet.data && <GlassCard size="sm" heading={<h3>موجودی اشتراکی</h3>}>
+      {wallet.data && <GlassCard variant="container_compact_6xl" heading={<h3>موجودی اشتراکی</h3>}>
         <strong className="account-workspace__balance">{formatCoins(wallet.data.balance)} <bdi>Beat Coin</bdi></strong>
       </GlassCard>}
-      {admin && <GlassCard size="sm" heading={<h3>تنظیم موجودی گروه</h3>}>
+      {admin && <GlassCard variant="container_compact_6xl" heading={<h3>تنظیم موجودی گروه</h3>}>
         <AdjustmentForm shared save={(data) => accountApi.adjustGroup(group.id, data)} onSaved={() => {
           if (page === 1) void wallet.refresh()
           else setPage(1)
@@ -41,6 +41,7 @@ function GroupWalletPanel({ group, admin }: { group: Group; admin: boolean }) {
 export function GroupDetails({ group, admin }: { group: Group; admin: boolean }) {
   const [page, setPage] = useState(1)
   const [section, setSection] = useState("members")
+  const searchId = useId()
   const [search, setSearch] = useState("")
   const [error, setError] = useState("")
   const [busy, setBusy] = useState<number>()
@@ -79,7 +80,7 @@ export function GroupDetails({ group, admin }: { group: Group; admin: boolean })
           <GlassTable label="اعضای گروه" rows={members.data?.results ?? []} columns={columns} rowKey={(member) => member.id}
             controls={<div className="account-workspace__section">
               <div className="account-workspace__toolbar">
-                <label className="account-workspace__form">جستجوی اعضا<SearchInput className="ui-input-shell--persian" inputProps={{ type: "search" }} value={search} onChange={(value) => {
+                <label className="account-workspace__form" htmlFor={searchId}>جستجوی اعضا<SearchInput className="ui-input-shell--persian" inputProps={{ id: searchId, type: "search" }} value={search} onChange={(value) => {
                   setSearch(value)
                   setPage(1)
                 }} /></label>

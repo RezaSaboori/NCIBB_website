@@ -1,19 +1,19 @@
 .sidebar-nav-frame { display: contents; }
 .sidebar-nav-frame::before { display: none; }
 
+/* glass-layout-clip: Scroll the fixed desktop rail on short screens. */
+
 .sidebar-nav.glass {
   position: fixed;
   inset-block: var(--spacing-xl);
   inset-inline-start: var(--spacing-lg);
   z-index: 10;
   width: 260px;
+  padding-inline: var(--spacing-sm);
   max-inline-size: 100%;
   display: flex;
   flex-direction: column;
   overflow: auto;
-  padding: var(--spacing-md) var(--spacing-sm);
-  gap: var(--spacing-lg);
-  border-radius: var(--border-radius-8xl);
   transition: width var(--motion-duration-slow) var(--motion-easing-easeInOut);
 }
 
@@ -76,15 +76,16 @@
     block-size: var(--profile-island-height);
     min-block-size: var(--profile-island-height);
     margin-inline: auto;
-    --glass-backdrop-filter: blur(calc(var(--glass-backdrop-blur) / 2)) saturate(var(--glass-backdrop-saturate));
+    --glass-surface-tint: color-mix(in srgb, var(--color-gray1) 62%, transparent);
   }
 
   .sidebar-nav-frame::before {
     display: block;
-    background-color: color-mix(in srgb, var(--color-gray1) 62%, transparent);
   }
 
   :root[data-profile-keyboard] .sidebar-nav-frame { visibility: hidden; }
+
+  /* glass-layout-clip: Scroll the mobile rail and fade where more items are available. */
 
   .sidebar-nav.glass, .sidebar-nav.glass.sidebar-nav--collapsed {
     --rail-edge-fade: calc(var(--spacing-sm) + var(--spacing-xs));
@@ -94,15 +95,15 @@
     align-items: center;
     width: auto;
     block-size: 100%;
-    padding: var(--spacing-xs);
-    gap: var(--spacing-xs);
-    border-radius: var(--border-radius-pill);
     background: transparent;
     box-shadow: none;
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-inline: contain;
     scroll-padding-inline: var(--spacing-md);
+    border-radius: var(--border-radius-pill);
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
     scrollbar-width: none;
     mask-image: linear-gradient(to right, transparent, #000 var(--rail-fade-left, 0px), #000 calc(100% - var(--rail-fade-right, 0px)), transparent);
   }

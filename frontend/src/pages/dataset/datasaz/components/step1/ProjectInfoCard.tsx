@@ -48,8 +48,8 @@ export const ProjectInfoCard: React.FC<ProjectInfoCardProps> = ({
   useGlassTabIndicator(modeToggleRef, '[aria-pressed="true"]', showModeToggle);
 
   return (
-    <div className="glass dz-glass-container dz-glass-container--lg">
-      <div className={`dz-glass-container__header s1-card-header${showModeToggle ? "" : " s1-card-header--no-toggle"}`}>
+    <div className="glass container container_compact_6xl">
+      <div className={`container__header s1-card-header${showModeToggle ? "" : " s1-card-header--no-toggle"}`}>
         {showModeToggle && (
           <div
             ref={modeToggleRef}
@@ -79,7 +79,7 @@ export const ProjectInfoCard: React.FC<ProjectInfoCardProps> = ({
         <h2 className="s1-card-header__title">اطلاعات پروژه</h2>
       </div>
 
-      <div className="dz-glass-container__body">
+      <div className="container__body">
         {/* Existing project: show dropdown first */}
         {mode === "existing" && (
           <div className="s1-field">
@@ -134,7 +134,7 @@ export const ProjectInfoCard: React.FC<ProjectInfoCardProps> = ({
         )}
       </div>
 
-      <div className="dz-glass-container__footer">
+      <div className="container__footer">
         {submitError && <p className="s1-form-error" role="alert">{submitError}</p>}
         <button
           className={`s1-create-btn blue-glass s1-create-btn--${btnState}`}

@@ -1,5 +1,7 @@
 @import "./inter/Inter.css";
 @import "./glass.css";
+@import "./containers.css";
+@import "./page-layout.css";
 
 /* Balance IRANSansX within each line while keeping its 1.5em total font height. */
 @font-face {
@@ -94,8 +96,6 @@
   --button-padding-block-compact: var(--spacing-xs);
   --button-padding-inline-micro: var(--spacing-sm);
   --button-padding-block-micro: calc(var(--spacing-xs) / 2);
-  --tab-rail-inset: var(--spacing-xs);
-  --tab-rail-gap: var(--spacing-xs);
   --switch-track-height: calc(1.25rem + 2 * var(--spacing-xs));
   --control-height-compact: var(--button-height-compact);
 
@@ -305,54 +305,10 @@ body {
   text-align: justify !important;
 }
 
-/*
- * ========================================
- * Page containers
- * ========================================
- */
-:root {
-  --page-max-width: 96rem;
-  /* Keep mobile gutters fixed, then grow to 32px at 1024px and 48px at 1440px. */
-  --page-gutter: calc(
-    clamp(var(--spacing-md), var(--spacing-md) + (100vw - 960px) / 4, var(--spacing-xl)) +
-    clamp(0px, (100vw - 1280px) / 10, var(--spacing-md))
-  );
-  --page-gutter-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
-  --page-gutter-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
-}
-
-.page-container,
-.page-content {
-  inline-size: 100%;
-  max-inline-size: calc(var(--page-max-width) + var(--page-gutter-left) + var(--page-gutter-right));
-  box-sizing: border-box;
-  margin-inline: auto;
-  padding-left: var(--page-gutter-left);
-  padding-right: var(--page-gutter-right);
-}
-
-.page-content {
-  padding-block: var(--spacing-xl);
-}
-
-/* Fluid variant — no max-width cap, for full-bleed sections */
-.page-content--fluid {
-  max-inline-size: none;
-}
-
-/* Narrow variant — for forms, single-column reading content */
-.page-content--narrow {
-  max-inline-size: 760px;
-}
-
 @media (max-width: 960px) {
   :root {
     --spacing-lg: 20px;
     --spacing-xl: 24px;
-  }
-
-  .page-content {
-    padding-block: var(--spacing-lg);
   }
 
   :where(.page-content, .profile-modal) a:focus-visible {
@@ -360,6 +316,8 @@ body {
     outline-offset: 2px;
   }
 }
+
+/* glass-layout-clip: Establish the native scrollport where the scrollbar utility is applied. */
 
 :where(.custom-scrollbar) {
   --scrollbar-size: 6px;
@@ -392,8 +350,8 @@ body {
 /* Invisible track with top/bottom padding */
 ::-webkit-scrollbar-track {
     background: transparent;
-    margin-block: 9px; /* Adds padding to the top and bottom */
-    margin-inline: 9px; /* Adds padding to the left and right (for horizontal scrollbars) */
+    margin-block: calc(var(--spacing-sm) + var(--border-width-thin)); /* Adds padding to the top and bottom */
+    margin-inline: calc(var(--spacing-sm) + var(--border-width-thin)); /* Adds padding to the left and right (for horizontal scrollbars) */
 }
 
 /* Floating pill thumb */

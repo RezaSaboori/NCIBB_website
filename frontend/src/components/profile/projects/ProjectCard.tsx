@@ -25,20 +25,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   onOpen,
 }) => {
   return (
-    <GlassCard size="sm" className="project-card"
+    <GlassCard variant="container_compact_6xl" className="project-card"
       heading={<h3 className="project-card__title">{project.name}</h3>}
       footer={<>
         <GlassButton className="project-card__action-btn" variant="flat" onPress={() => onDelete(project)}>حذف</GlassButton>
         <GlassButton className="project-card__action-btn" emphasis="primary" color="primary" onPress={() => onOpen(project)}>باز کردن</GlassButton>
       </>}>
       <div className="project-card__dates">
-        <div className="glass project-card__date-item">
+        <div className="glass container container_compact_2xl project-card__date-item">
           <span className="project-card__date-label">تاریخ ایجاد پروژه:</span>
           <span className="project-card__date-value">
             {formatPersianDate(project.createdAt)}
           </span>
         </div>
-        <div className="glass project-card__date-item">
+        <div className="glass container container_compact_2xl project-card__date-item">
           <span className="project-card__date-label">تاریخ آخرین تغییر:</span>
           <span className="project-card__date-value">
             {formatPersianDate(project.updatedAt)}

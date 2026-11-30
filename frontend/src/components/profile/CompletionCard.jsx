@@ -18,7 +18,7 @@ export default function CompletionCard({ data }) {
   const missing = missing_fields.map(({ field, label }) => fieldLabels[field] || label)
 
   return (
-    <GlassCard size="sm"
+    <GlassCard variant="container_compact_6xl"
       heading={<div className="account-workspace__toolbar"><h2>تکمیل اطلاعات</h2><span>{formatCoins(completion_percentage)}٪</span></div>}
       footer={missing.length > 0 && <p className="account-workspace__muted">اطلاعات ناقص: {missing.join("، ")}</p>}>
       <Progress value={completion_percentage} color="primary" aria-label="درصد تکمیل اطلاعات" />

@@ -9,6 +9,7 @@ import { CriteriaButton } from "./CriteriaButton";
 import { AddCriteriaTab } from "./AddCriteriaTab";
 import { CriteriaWindowMini } from "./CriteriaWindowMini";
 import { CriteriaWindowTransition } from "./CriteriaWindowTransition";
+import { CriteriaScrollArea } from "./CriteriaScrollArea";
 import { FieldSearchSpotlight } from "./FieldSearchSpotlight";
 import { TextInput } from "../../../../../components/ui/inputs";
 import { CriteriaRequiredControl } from "./CriteriaRequiredControl";
@@ -209,9 +210,9 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
   const helpEntry = activeEntry ?? entries[0];
 
   return (
-    <div className={`opal-glass dz-glass-container dz-glass-container--sm s2-criteria-window s2-criteria-window--advanced s2-adv-group${spotlightOpen ? " s2-adv-group--spotlight-open" : ""}`}>
+    <div className={`opal-glass container container_compact_2xl s2-criteria-window s2-criteria-window--advanced s2-adv-group${spotlightOpen ? " s2-adv-group--spotlight-open" : ""}`}>
       {/* Header */}
-      <div className="dz-glass-container__header s2-criteria-window__header">
+      <div className="container__header s2-criteria-window__header">
         <TextInput
           value={groupName}
           onChange={onGroupNameChange}
@@ -244,46 +245,45 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
       </div>
 
       {/* Tabs row */}
-      <div className="s2-criteria-tabs-anchor">
-        <div className="dz-criteria-tabs s2-adv-group__tabs">
-          {entries.map((entry) => (
-            <CriteriaButton
-              key={entry.entryId}
-              id={`${tabsId}-tab-${entry.entryId}`}
-              label={entry.label}
-              isSelected={activeEntryId !== null && activeEntryId === entry.entryId}
-              isExpanded={expandedEntryIds.has(entry.entryId)}
-              isAdvanced={false}
-              getPreview={() => ({
-                fields: [{
-                  ...entry,
-                  rows: entryRowsRef.current.get(entry.entryId),
-                }],
-              })}
-              onSelect={() => {
-                setActiveEntryId((prev) =>
-                  prev === entry.entryId ? null : entry.entryId
-                );
-                scrollToEntry(entry.entryId);
-              }}
-              onExpand={() => {
-                setActiveEntryId(entry.entryId);
-                handleToggleExpand(entry.entryId);
-              }}
-              onDelete={() => handleDeleteEntry(entry.entryId)}
-            />
-          ))}
-          <AddCriteriaTab
-            label="Add criteria"
-            isActive={spotlightOpen}
-            onClick={handleOpenSpotlight}
+      <CriteriaScrollArea frameVariant="container_compact_lg" variant="tabs">
+        {entries.map((entry) => (
+          <CriteriaButton
+            key={entry.entryId}
+            id={`${tabsId}-tab-${entry.entryId}`}
+            label={entry.label}
+            isSelected={activeEntryId !== null && activeEntryId === entry.entryId}
+            isExpanded={expandedEntryIds.has(entry.entryId)}
+            isAdvanced={false}
+            getPreview={() => ({
+              fields: [{
+                ...entry,
+                rows: entryRowsRef.current.get(entry.entryId),
+              }],
+            })}
+            onSelect={() => {
+              setActiveEntryId((prev) =>
+                prev === entry.entryId ? null : entry.entryId
+              );
+              scrollToEntry(entry.entryId);
+            }}
+            onExpand={() => {
+              setActiveEntryId(entry.entryId);
+              handleToggleExpand(entry.entryId);
+            }}
+            onDelete={() => handleDeleteEntry(entry.entryId)}
           />
-        </div>
-      </div>
+        ))}
+        <AddCriteriaTab
+          label="Add criteria"
+          isActive={spotlightOpen}
+          onClick={handleOpenSpotlight}
+        />
+      </CriteriaScrollArea>
 
       {/* Pane — renders all expanded entries stacked, not just the active one */}
       <div
-        className="s2-criteria-body s2-adv-group__pane"
+        className="s2-criteria-body"
+        data-spotlight-open={spotlightOpen || undefined}
         style={{ minHeight: spotlightMinHeight > 0 ? spotlightMinHeight : undefined }}
       >
         <FieldSearchSpotlight

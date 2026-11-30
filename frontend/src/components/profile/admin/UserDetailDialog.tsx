@@ -67,7 +67,7 @@ export function UserDetailDialog({ id, initialTitle, roles, viewerId, isOpen, on
     }
   }
   return (
-    <ProfileModal isOpen={isOpen} size="4xl" animateSize bodyKey={selectedTab} title={user ? accountName(user) : initialTitle}
+    <ProfileModal isOpen={isOpen} size="4xl" variant="container_compact_8xl" animateSize bodyKey={selectedTab} title={user ? accountName(user) : initialTitle}
       contentPending={preparing} estimatedBodySize="min(32rem, 57dvh)" headerNavigationRef={setTabRail} onClose={onClose}>
       <AccountStatus loading={preparing} error={detail.error} retry={detail.refresh} />
       {user && tabRail && !preparing && (
@@ -84,11 +84,11 @@ export function UserDetailDialog({ id, initialTitle, roles, viewerId, isOpen, on
               </>} />
           </Tab>
           <Tab key="projects" title="پروژه‌ها"><UserProjectsSection id={id} /></Tab>
-          <Tab key="messages" title="پیام‌ها"><GlassCard size="sm"><UserMessagesSection id={id} /></GlassCard></Tab>
+          <Tab key="messages" title="پیام‌ها"><GlassCard variant="container_compact_3xl"><UserMessagesSection id={id} /></GlassCard></Tab>
           <Tab key="wallet" title="اعتبار">
             <div className="account-workspace__stack">
               <WalletBalanceCards wallet={user.wallet} />
-              <GlassCard size="sm" heading={<h3>تنظیم موجودی حساب</h3>}>
+              <GlassCard variant="container_compact_3xl" heading={<h3>تنظیم موجودی حساب</h3>}>
                 <AdjustmentForm save={(data) => accountApi.adjustUser(id, data)} onSaved={() => {
                   setLedgerRevision((value) => value + 1)
                   void detail.refresh()

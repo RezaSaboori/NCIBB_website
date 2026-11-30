@@ -2,7 +2,6 @@
 @import "./components/step2/step2.css";
 @import "./components/step2/criteriaAdvanced.css";
 @import "./components/step2/fieldSearchSpotlight.css";
-@import "../../../components/ui/GlassCard.css";
 @import "../../../components/ui/GlassTabs.css";
 
 /* ── Step Content Panel ────────────────────────────────────────── */
@@ -10,6 +9,10 @@
 .datasaz-step-panel {
   width: 100%;
   margin: var(--spacing-md) 0;
+}
+
+@media (width > 960px) {
+  .datasaz-step-panel:has(> .s2-criteria-row) { margin-block-start: 0; }
 }
 
 .datasaz-step-placeholder {
@@ -62,131 +65,17 @@
 /* ── Per-icon optical adjustments ──────────────────────────────── */
 
 .dz-icon-btn__icon--search {
-  margin-left:1.5px; 
+  /* glass-layout-spacing: Center the asymmetric search glyph optically. */
+  margin-left: 1.5px;
 }
 
 
 
-
-/* ── Datasaz Delete Confirm Modal ──────────────────────────────── */
-
-.dz-modal-overlay {
-  position: fixed;
-  inset: 0;
-  margin: 0;
-  inline-size: 100%;
-  max-inline-size: none;
-  block-size: 100%;
-  max-block-size: none;
-  overflow: auto;
-  padding: var(--spacing-sm);
-  background: transparent;
-  color: inherit;
-}
-
-.dz-modal-overlay[open] {
-  display: grid;
-  align-items: center;
-  justify-content: center;
-}
-
-.dz-modal-overlay::backdrop {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  background-color: color-mix(in srgb, #000 30%, transparent);
-}
-
-.dz-modal {
-  display: flex;
-  flex-direction: column;
-  width: clamp(280px, 90vw, 420px);
-  border-radius: var(--border-radius-6xl);
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-/* Header */
-.dz-modal__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--spacing-lg);
-  flex-shrink: 0;
-}
-
-.dz-modal__title {
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-gray12);
-}
-
-.dark .dz-modal__title {
-  color: var(--color-gray1);
-}
-
-/* Body */
-.dz-modal__body {
-  padding: var(--spacing-lg);
-  flex: 1;
-}
-
-.dz-modal__message {
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-sm);
-  color: var(--color-gray11);
-  line-height: 1.6;
-  margin: 0;
-  text-align: start;
-}
-
-.dark .dz-modal__message {
-  color: var(--color-gray4);
-}
-
-.dz-modal__item-name {
-  color: var(--color-gray12);
-  font-weight: var(--font-weight-semibold);
-}
-
-.dark .dz-modal__item-name {
-  color: var(--color-gray1);
-}
-
-/* Footer */
-.dz-modal__footer {
-  display: flex;
-  justify-content: flex-start;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-lg);
-  flex-shrink: 0;
-}
-
-.dz-modal__btn {
-  border: none;
-  border-radius: var(--border-radius-pill);
-  cursor: pointer;
-  transition: opacity var(--motion-duration-fast) ease;
-}
-
-.dz-modal__btn:hover {
-  opacity: 0.85;
-}
-
-.dz-modal__btn--cancel {
-  color: var(--color-gray11);
-}
-
-.dark .dz-modal__btn--cancel {
-  color: var(--color-gray4);
-}
-
-.dz-modal__btn--delete {
-  color: var(--color-gray1);
-}
 
 /* ── Save Spinner (iOS-style, lives inside the step tab bar) ───── */
 /* Always mounted; blurs/fades in only when a save exceeds the delay. */
+
+/* glass-layout-clip: Hide the busy indicator as its reserved width closes. */
 
 .dz-save-spinner {
   position: relative;
@@ -255,6 +144,8 @@
   max-inline-size: 100%;
 }
 
+/* glass-layout-clip: Keep the step rail scrollable when its tabs overflow. */
+
 .datasaz-step-viewport {
   min-inline-size: 0;
   border-radius: var(--border-radius-pill);
@@ -297,7 +188,4 @@
   .datasaz-mode-wrapper :is(button, [tabindex]):focus-visible:not(:where(.ui-input-shell)) {
     outline-color: var(--color-blue);
   }
-
-  .dz-modal { width: min(100%, 26.25rem); border-radius: var(--border-radius-4xl); }
-  .dz-modal :is(.dz-modal__header, .dz-modal__body, .dz-modal__footer) { padding: var(--spacing-md); }
 }

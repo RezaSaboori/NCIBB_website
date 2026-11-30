@@ -1,6 +1,5 @@
 /* ============================================================
    Profile — Projects section styles
-   Modal styles come from datasaz styles.css (.dz-modal-*).
    ============================================================ */
 
 /* Grid layout */
@@ -26,7 +25,6 @@
   text-overflow: ellipsis;
   color: var(--color-gray12);
   text-align: center !important;
-  padding: var(--spacing-sm);
 }
 
 /* Body */
@@ -41,19 +39,16 @@
 
 .project-card__dates {
   display: flex;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-sm);
+  gap: var(--container-padding);
   justify-content: space-between;
-  padding-bottom: var(--spacing-sm);
 }
 
 .project-card__date-item {
   display: flex;
   flex-direction: row;
-  gap: var(--spacing-xs);
-  padding: var(--spacing-xs) var(--spacing-sm);
+  column-gap: var(--spacing-xs);
   width: 100%;
-  border-radius: var(--border-radius-4xl);
+  flex-wrap: wrap;
 }
 
 .project-card__date-label {

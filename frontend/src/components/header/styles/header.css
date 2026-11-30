@@ -62,11 +62,13 @@
   height: 100%;
 }
 
+/* glass-layout-clip: Visually hide the accessible navigation legend. */
+
 .header-nav__legend {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
+  margin: calc(-1 * var(--border-width-thin));
   border: 0;
   padding: 0;
   white-space: nowrap;

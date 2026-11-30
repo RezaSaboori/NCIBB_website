@@ -26,6 +26,7 @@
 }
 
 /* The shared indicator follows the selected tab inside the rail. */
+/* glass-layout-clip: Scroll a horizontal control rail when its tabs exceed the available width. */
 .ui-glass-tabs {
   display: block;
   flex: none;
@@ -38,7 +39,6 @@
 .datasaz-step-tabs.ui-glass-tabs__list {
   background: transparent;
   block-size: auto;
-  padding: var(--tab-rail-inset);
 }
 .ui-glass-tabs__list--animated::after { transition-timing-function: var(--motion-easing-settle); }
 .ui-glass-tabs__label { color: inherit; font-size: inherit; font-weight: inherit; white-space: nowrap; }

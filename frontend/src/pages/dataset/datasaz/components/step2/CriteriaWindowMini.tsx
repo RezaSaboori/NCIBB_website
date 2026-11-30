@@ -1,7 +1,7 @@
 /* CriteriaWindowMini.tsx
  * A compact (--xs) criteria window used as a tab pane inside CriteriaWindowAdvanced.
  * Mirrors CriteriaWindow body+footer but:
- *   - uses dz-glass-container--xs
+ *   - uses container_compact_lg
  *   - no "Enter Advanced Mode" button
  *   - header shows field label + unit + action icons
  */
@@ -83,9 +83,9 @@ export const CriteriaWindowMini: React.FC<CriteriaWindowMiniProps> = ({
   })();
 
   return (
-    <div className="glass-transparent dz-glass-container dz-glass-container--xs s2-criteria-window s2-criteria-window--mini">
+    <div className="glass-transparent glass--rim container container_compact_lg s2-criteria-window s2-criteria-window--mini">
       {/* Header */}
-      <div className="dz-glass-container__header s2-criteria-window__header">
+      <div className="container__header s2-criteria-window__header">
         <ScrollText
           focusable
           className="s2-criteria-window__title"
@@ -116,7 +116,7 @@ export const CriteriaWindowMini: React.FC<CriteriaWindowMiniProps> = ({
       </div>
 
       {/* Body */}
-      <div className="dz-glass-container__body s2-criteria-window__body">
+      <div className="container__body container-scroll-viewport container-scroll-pad s2-criteria-window__body">
         {rows.map((row) => (
           <CriteriaWindowRow
             key={row.id}

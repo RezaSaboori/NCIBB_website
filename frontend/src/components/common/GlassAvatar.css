@@ -1,3 +1,5 @@
+/* glass-layout-clip: Mask the avatar artwork to its circular edge. */
+
 .glass-avatar {
   --glass-avatar-edge: radial-gradient(
     circle closest-side,

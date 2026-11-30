@@ -49,8 +49,3 @@
   will-change: transform, opacity;
   transform: translateZ(0);
 }
-
-.contain-paint {
-  contain: paint;
-}
-

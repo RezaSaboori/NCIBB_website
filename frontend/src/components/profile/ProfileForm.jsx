@@ -161,7 +161,7 @@ const ProfileForm = ({ profileData, onUpdate, onRefresh }) => {
 
   return (
     <div className="account-workspace__stack">
-      <GlassCard className="account-workspace__identity" size="sm" heading={<h2>تصویر پروفایل</h2>}
+      <GlassCard className="account-workspace__identity" variant="container_compact_6xl" heading={<h2>تصویر پروفایل</h2>}
         footer={<>
           <GlassButton emphasis="primary" color="primary" onPress={() => fileInputRef.current?.click()}>تغییر عکس</GlassButton>
           {profile?.profile_picture_url && <GlassButton onPress={onDeleteOpen}>حذف عکس</GlassButton>}

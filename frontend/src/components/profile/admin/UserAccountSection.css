@@ -1,6 +1,6 @@
 .profile-user-account {
   display: grid;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-md);
 }
 
 .account-workspace__options.profile-user-account__roles {

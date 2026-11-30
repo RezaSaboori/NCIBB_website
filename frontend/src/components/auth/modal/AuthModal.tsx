@@ -58,24 +58,23 @@ export const AuthModal = ({ isOpen, onOpenChange }: AuthModalProps) => {
       hideCloseButton
       classNames={{
         wrapper: "modal-wrapper",
-        base: "glass-transparent auth-modal-panel",
+        base: "glass-transparent modal_container container_compact_6xl auth-modal-panel",
       }}
       backdrop="blur"
     >
       <ModalContent>
         {(onClose) => (
           <>
-            <ModalHeader className="auth-modal-header">
+            <ModalHeader className="container__header auth-modal-header">
               <span className="auth-modal-title">ورود یا ثبت نام</span>
               <CloseButton
                 size="var(--control-height)"
                 inset
-                className="auth-modal-close-btn"
                 aria-label="بستن"
                 onClick={onClose}
               />
             </ModalHeader>
-            <ModalBody className="auth-modal-body">
+            <ModalBody className="container__body container-scroll-viewport container-scroll-pad custom-scrollbar">
               <div ref={tabRail} className="auth-modal-tablist glass-navigation glass-tab-rail glass-navigation__indicator glass-transparent" role="tablist" aria-label="ورود و ثبت نام" onKeyDown={moveTabFocus}>
                 {authTabs.map(({ key, label }) => (
                   <button

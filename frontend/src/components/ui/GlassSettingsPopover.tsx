@@ -76,7 +76,7 @@ export function GlassSettingsPopover({
   return (
     <Popover
       isNonModal
-      classNames={{ base: "glass-settings", content: `glass-settings__surface ${surfaceClassName}` }}
+      classNames={{ base: "glass-settings", content: `container container_compact_3xl glass-settings__surface ${surfaceClassName}` }}
       dialogProps={{ "aria-label": label }}
       isOpen={open}
       motionProps={{
@@ -132,7 +132,7 @@ function SettingsSurface({ dir, reducedMotion, triggerRef, children }: {
         initial="initial"
         variants={reducedMotion ? undefined : surfaceMotion}
       />
-      <div ref={fieldsRef} className="glass-settings__fields custom-scrollbar" dir={dir}>
+      <div ref={fieldsRef} className="glass-settings__fields container-scroll-viewport custom-scrollbar" dir={dir}>
         <motion.div
           animate="enter"
           className="glass-settings__controls"

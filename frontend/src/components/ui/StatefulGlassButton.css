@@ -18,6 +18,8 @@
 .ui-state-button__surfaces > [data-active="true"] { opacity: 0.7; }
 .dark .ui-state-button__surfaces > [data-active="true"] { opacity: 0.62; }
 
+/* glass-layout-clip: Constrain the label during its width animation. */
+
 .ui-state-button__size {
   position: relative;
   display: inline-flex;

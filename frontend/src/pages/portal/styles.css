@@ -3,6 +3,8 @@
   inline-size: 100%;
 }
 
+/* glass-layout-clip: Keep decorative WebGL paint within the scene layer. */
+
 .portal-finder__scene {
   position: absolute;
   inset-block-start: -15rem;
@@ -122,7 +124,8 @@
 
 .glass-settings__fields[dir="rtl"] { font-family: var(--font-family-persian); }
 .dataset-options__method { margin-block-end: var(--spacing-sm); }
-.dataset-options__manual-frame { overflow: clip; }
+/* glass-layout-clip: Conceal fields while the manual options frame changes height. */
+.dataset-options__manual-frame[data-revealing="true"] { overflow: clip; }
 
 .dataset-options__manual-fields {
   display: grid;
@@ -224,7 +227,7 @@
 .dataset-results__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-4xl);
+  gap: var(--spacing-lg);
   transition: opacity 160ms var(--motion-easing-settle);
 }
 
@@ -247,7 +250,6 @@
 @media (max-width: 960px) {
   .dataset-results__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-md);
   }
 }
 

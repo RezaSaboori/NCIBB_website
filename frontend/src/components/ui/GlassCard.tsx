@@ -1,21 +1,21 @@
 import type { ReactNode } from "react"
+import type { ContainerVariant } from "./containerVariant"
 import "./GlassButton.css"
-import "./GlassCard.css"
 
 interface GlassCardProps {
-  children: ReactNode
+  children?: ReactNode
   heading?: ReactNode
   footer?: ReactNode
-  size?: "xs" | "sm" | "md" | "lg"
+  variant?: ContainerVariant
   className?: string
 }
 
-export function GlassCard({ children, heading, footer, size = "md", className = "" }: GlassCardProps) {
+export function GlassCard({ children, heading, footer, variant = "container_standard_6xl", className = "" }: GlassCardProps) {
   return (
-    <section className={`glass dz-glass-container dz-glass-container--${size} ui-glass-card ${className}`}>
-      <header className="dz-glass-container__header">{heading}</header>
-      <div className="dz-glass-container__body">{children}</div>
-      <footer className="dz-glass-container__footer ui-button-row">{footer}</footer>
+    <section className={`glass card_container ${variant} ${className}`}>
+      {heading != null && <header className="container__header">{heading}</header>}
+      {children != null && <div className="container__body">{children}</div>}
+      {footer != null && <footer className="container__footer ui-button-row">{footer}</footer>}
     </section>
   )
 }

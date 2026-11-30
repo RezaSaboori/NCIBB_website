@@ -7,10 +7,10 @@
   bottom: 2rem;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--spacing-sm);
   width: 260px;
   box-sizing: border-box;
-  padding: 10px;
+  padding: calc(var(--spacing-sm) + var(--spacing-xs) / 2);
   border: none;
   border-radius: var(--border-radius-4xl);
   font-size: 15px;
@@ -40,11 +40,12 @@
     background-color 400ms cubic-bezier(1, 0, 0.4, 1),
     box-shadow 400ms cubic-bezier(1, 0, 0.4, 1);
 }
+/* glass-layout-clip: Visually hide the legend while keeping its accessible text. */
 .sidebar-nav__legend {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
+  margin: calc(-1 * var(--border-width-thin));
   border: 0;
   padding: 0;
   white-space: nowrap;
@@ -52,6 +53,7 @@
   clip: rect(0 0 0 0);
   overflow: hidden;
 }
+/* glass-layout-clip: Visually hide the input while its labeled item remains available. */
 .sidebar-nav__input {
   clip: rect(0 0 0 0);
   clip-path: inset(100%);
@@ -65,7 +67,7 @@
 .sidebar-nav__menu {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--spacing-xs);
   position: relative; /* Needed for the ::after element to be positioned correctly */
   z-index: 0;
 }
@@ -74,11 +76,11 @@
   --c: var(--color-gray9); /* Default color for text and icon */
   display: flex;
   align-items: center;
-  padding: 12px 20px;
+  padding: calc(var(--spacing-sm) + var(--spacing-xs)) calc(var(--spacing-md) + var(--spacing-xs));
   border-radius: var(--border-radius-lg);
   opacity: 1;
   transition: all 160ms;
-  gap: 16px;
+  gap: var(--spacing-md);
   color: var(--c);
   font-weight: 500;
 }

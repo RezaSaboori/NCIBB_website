@@ -1,9 +1,19 @@
 .data-card {
   border: none;
-  border-radius: var(--border-radius-8xl);
   font-size: 15px;
 }
 
-@media (max-width: 960px) {
-  .data-card { border-radius: var(--border-radius-6xl); }
+.data-card > :is(.data-card__header, .data-card__body, .container__footer) {
+  padding: 0;
+}
+
+.data-card__header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.data-card__body {
+  overflow: visible;
+  overflow-wrap: anywhere;
 }

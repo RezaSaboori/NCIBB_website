@@ -4,6 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import { DeleteConfirmModal } from "./DeleteConfirmModal";
 import "./step2.css";
 import { CriteriaButton } from "./CriteriaButton";
+import { CriteriaScrollArea } from "./CriteriaScrollArea";
 import { AddCriteriaTab } from "./AddCriteriaTab";
 import { CriteriaWindow } from "./CriteriaWindow";
 import { CriteriaWindowAdvanced } from "./CriteriaWindowAdvanced";
@@ -167,7 +168,7 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ id, type, onCountC
     reset();
   }, [reset]);
 
-  const windowsContainerRef = useRef<HTMLDivElement | null>(null);
+  const windowsContainerRef = useRef<HTMLDivElement>(null);
 
   const { scrollToWindow, queueWindowScroll, suppressNextCollapseRef } = useTabFocusScroll({
     setSelectedId,
@@ -291,9 +292,9 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ id, type, onCountC
   }, []);
 
   return (
-    <section id={id} tabIndex={-1} dir="ltr" lang="en" aria-labelledby={headingId} className={`glass dz-glass-container dz-glass-container--md s2-criteria-panel${spotlightOpen ? " s2-criteria-panel--spotlight-open" : ""}`}>
+    <section id={id} tabIndex={-1} dir="ltr" lang="en" aria-labelledby={headingId} className={`glass container container_compact_6xl s2-criteria-panel${spotlightOpen ? " s2-criteria-panel--spotlight-open" : ""}`}>
       {/* Header */}
-      <div className="dz-glass-container__header">
+      <div className="container__header">
         <h2 id={headingId} className={`s2-panel-header__title ${titleClass}`}>{title}</h2>
 
         <div className="s2-panel-header__search">
@@ -308,40 +309,39 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ id, type, onCountC
       </div>
 
       {/* Tabs row */}
-      <div className="s2-criteria-tabs-anchor">
-        <div className="dz-criteria-tabs">
-          {filteredCriteria.map((c) => (
-            <CriteriaButton
-              key={c.id}
-              id={`${headingId}-tab-${c.id}`}
-              label={advancedIds.has(c.id) ? (groupNames.get(c.id) ?? c.label) : c.label}
-              isSelected={selectedId === c.id}
-              isExpanded={expandedIds.has(c.id)}
-              isAdvanced={advancedIds.has(c.id)}
-              getPreview={() => {
-                const field = { ...c, rows: simpleRowsRef.current.get(c.id) };
-                if (!advancedIds.has(c.id)) return { fields: [field] };
-                const entries = advancedEntriesRef.current.get(c.id);
-                return {
-                  fields: entries?.length ? entries : [field],
-                  groupRequired: groupRequired.get(c.id) ?? false,
-                };
-              }}
-              onSelect={() => handleSelect(c.id)}
-              onExpand={() => handleToggleExpand(c.id)}
-              onDelete={() => handleRequestDelete(c.id)}
-            />
-          ))}
-          {isFiltering && filteredCriteria.length === 0 && (
-            <span className="s2-search-empty">No criteria match</span>
-          )}
-          <AddCriteriaTab label={btnLabel} isActive={spotlightOpen} onClick={handleOpenSpotlight} />
-        </div>
-      </div>
+      <CriteriaScrollArea variant="tabs">
+        {filteredCriteria.map((c) => (
+          <CriteriaButton
+            key={c.id}
+            id={`${headingId}-tab-${c.id}`}
+            label={advancedIds.has(c.id) ? (groupNames.get(c.id) ?? c.label) : c.label}
+            isSelected={selectedId === c.id}
+            isExpanded={expandedIds.has(c.id)}
+            isAdvanced={advancedIds.has(c.id)}
+            getPreview={() => {
+              const field = { ...c, rows: simpleRowsRef.current.get(c.id) };
+              if (!advancedIds.has(c.id)) return { fields: [field] };
+              const entries = advancedEntriesRef.current.get(c.id);
+              return {
+                fields: entries?.length ? entries : [field],
+                groupRequired: groupRequired.get(c.id) ?? false,
+              };
+            }}
+            onSelect={() => handleSelect(c.id)}
+            onExpand={() => handleToggleExpand(c.id)}
+            onDelete={() => handleRequestDelete(c.id)}
+          />
+        ))}
+        {isFiltering && filteredCriteria.length === 0 && (
+          <span className="s2-search-empty">No criteria match</span>
+        )}
+        <AddCriteriaTab label={btnLabel} isActive={spotlightOpen} onClick={handleOpenSpotlight} />
+      </CriteriaScrollArea>
 
       {/* Body: spotlight floats in front; windows in flow below; body grows to fit whichever is taller */}
       <div
         className="s2-criteria-body"
+        data-spotlight-open={spotlightOpen || undefined}
         style={{ minHeight: spotlightMinHeight > 0 ? spotlightMinHeight : undefined }}
       >
         <FieldSearchSpotlight
@@ -355,7 +355,11 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ id, type, onCountC
           onSelect={handleSelectSuggestion}
           onClose={handleCloseSpotlight}
         />
-        <div className="s2-criteria-windows" ref={windowsContainerRef}>
+        <CriteriaScrollArea
+          variant="windows"
+          scrollRef={windowsContainerRef}
+          label={isInclusion ? "Inclusion rules" : "Exclusion rules"}
+        >
           <AnimatePresence initial={false}>
             {(isFiltering ? filteredCriteria : criteria)
               .filter((c) => expandedIds.has(c.id))
@@ -407,7 +411,7 @@ export const CriteriaPanel: React.FC<CriteriaPanelProps> = ({ id, type, onCountC
                 </CriteriaWindowTransition>
               ))}
           </AnimatePresence>
-        </div>
+        </CriteriaScrollArea>
       </div>
       {pendingDeleteId !== null && (
         <DeleteConfirmModal

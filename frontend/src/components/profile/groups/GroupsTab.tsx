@@ -2,7 +2,7 @@ import { GlassCard } from "@/components/ui/GlassCard"
 import { GlassTable, type GlassTableColumn } from "@/components/ui/tables/GlassTable"
 import { SearchInput } from "@/components/ui/inputs"
 import { GlassButton } from "@/components/ui/GlassButton"
-import { useCallback, useState } from "react"
+import { useCallback, useId, useState } from "react"
 import { accountApi } from "@/dataset_services/accountApi"
 import type { AccountGroup, Group } from "@/types/account"
 import { AccountStatus } from "../shared/AccountStatus"
@@ -12,6 +12,7 @@ import { GroupDetails } from "./GroupDetails"
 import { GroupForm } from "./GroupForm"
 
 export function GroupsTab({ admin, memberships }: { admin: boolean; memberships: AccountGroup[] }) {
+  const searchId = useId()
   const [search, setSearch] = useState("")
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState<Group>()
@@ -38,13 +39,13 @@ export function GroupsTab({ admin, memberships }: { admin: boolean; memberships:
           <h1>{admin ? "گروه‌ها" : "مدیریت گروه من"}</h1>
           {admin && <GlassButton emphasis="primary" color="primary" onPress={() => setEditing(null)}>گروه جدید</GlassButton>}
         </div>
-        {editing !== undefined && <GlassCard size="sm">
+        {editing !== undefined && <GlassCard variant="container_compact_6xl">
           <GroupForm key={editing?.id ?? "new"} group={editing} close={() => setEditing(undefined)}
             onSaved={() => { setSelected(undefined); void results.refresh() }} />
         </GlassCard>}
         <GlassTable label="گروه‌ها" rows={groups ?? []} columns={columns} rowKey={(group) => group.id}
           controls={<>
-            {admin && <label className="account-workspace__form">جستجوی گروه<SearchInput className="ui-input-shell--persian" inputProps={{ type: "search" }} value={search}
+            {admin && <label className="account-workspace__form" htmlFor={searchId}>جستجوی گروه<SearchInput className="ui-input-shell--persian" inputProps={{ id: searchId, type: "search" }} value={search}
               onChange={(value) => { setSearch(value); setPage(1) }} /></label>}
             <AccountStatus loading={results.loading} error={results.error} retry={results.refresh} />
           </>}

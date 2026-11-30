@@ -1,13 +1,9 @@
 .footer-nav {
-  display: grid;
   grid-template:
     "contact map newsletter" auto
     "address map newsletter" 1fr
     "social   map copyright" auto / minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
-  gap: var(--spacing-md) var(--spacing-xl);
   min-block-size: 20.5rem;
-  padding: var(--spacing-xl);
-  border-radius: var(--border-radius-9xl);
   color: var(--color-gray12);
 }
 
@@ -23,22 +19,20 @@
 }
 
 .footer-newsletter {
-  --footer-newsletter-gap: var(--spacing-md);
-
   display: grid;
   grid-area: newsletter;
-  grid-template-rows: auto auto 1fr;
-  gap: var(--footer-newsletter-gap);
+  grid-template-rows: auto 1fr;
+  gap: var(--spacing-md);
 }
 
-.footer-newsletter .footer-title {
-  margin-block-end: var(--spacing-sm);
+.footer-newsletter__form {
+  display: grid;
+  gap: var(--spacing-md);
 }
 
 .footer-nav .footer-newsletter-field {
   border-radius: var(--border-radius-pill);
   background-color: var(--color-gray12);
-  padding-inline-end: var(--spacing-xs);
 }
 
 .footer-newsletter-field .ui-input-field {
@@ -98,21 +92,17 @@
 }
 
 .footer-map {
-  --footer-map-inset: var(--spacing-xs);
-  --footer-map-radius: var(--border-radius-2xl);
-
-  position: relative;
+  --container-padding: var(--spacing-xs);
   grid-area: map;
   inline-size: 100%;
   min-block-size: 11.25rem;
-  border-radius: var(--footer-map-radius);
 }
 
 .footer-map__viewport {
-  position: absolute;
-  inset: var(--footer-map-inset);
-  overflow: hidden;
-  border-radius: calc(var(--footer-map-radius) - var(--footer-map-inset));
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border-radius: max(0px, calc(var(--container-radius) - var(--container-padding)));
   background-color: var(--color-gray3);
 }
 
@@ -203,30 +193,22 @@
 
 @media (max-width: 960px) {
   .footer-nav {
-    --footer-group-gap: calc(2 * var(--spacing-md));
-
     grid-template: none / minmax(0, 30rem);
+    padding-inline: clamp(var(--spacing-sm), 25vw - 4.5rem, var(--spacing-md));
     justify-content: center;
-    gap: var(--footer-group-gap);
     min-block-size: 0;
-    padding: var(--footer-group-gap) clamp(var(--spacing-sm), 25vw - 4.5rem, var(--spacing-md));
-    border-radius: var(--border-radius-6xl);
   }
 
   :is(.footer-newsletter, .footer-social, .footer-map, .footer-address, .footer-contact, .footer-copyright) {
     grid-area: auto;
   }
 
-  .footer-newsletter { grid-template-rows: none; }
-
-  .footer-newsletter .footer-title {
-    margin-block-end: 0;
-    text-align: center;
+  .footer-newsletter {
+    grid-template-rows: none;
+    gap: var(--container-padding);
   }
 
-  .footer-account {
-    margin-block-start: calc(var(--footer-group-gap) - var(--footer-newsletter-gap));
-  }
+  .footer-newsletter .footer-title { text-align: center; }
 
   .footer-social {
     display: grid;

@@ -23,17 +23,18 @@ export const ForgotPasswordModal = ({
     <Modal
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      className="modal-container"
+      scrollBehavior="inside"
+      className="glass-transparent modal_container container_compact_6xl auth-modal-panel auth-password-reset"
       hideCloseButton
     >
       <ModalContent>
         {(onClose) => (
           <>
-            <ModalHeader className="justify-between items-center">
+            <ModalHeader className="container__header auth-modal-header">
               Forgot Password
               <CloseButton size="var(--control-height)" inset aria-label="Close" onClick={onClose} />
             </ModalHeader>
-            <ModalBody>
+            <ModalBody className="container__body container-scroll-viewport container-scroll-pad custom-scrollbar">
               <p>
                 Enter your email address and we&apos;ll send you a link to reset your
                 password.
@@ -53,7 +54,7 @@ export const ForgotPasswordModal = ({
                 }}
               />
             </ModalBody>
-            <ModalFooter className="ui-button-row">
+            <ModalFooter className="container__footer ui-button-row">
               <Button className="ui-control-button" variant="light" onPress={onClose}>
                 Cancel
               </Button>

@@ -44,7 +44,6 @@
 .landing-hero {
   width: 100%;
   position: relative;
-  overflow: hidden;
   max-width: 100%;
 }
 
@@ -59,6 +58,9 @@
   position: absolute;
   inset: 0;
 }
+
+/* glass-layout-clip: Keep the canvas inside its track while foreground cards paint freely. */
+.landing-hero__track { overflow: clip; }
 
 .landing-services {
   width: 100%;
@@ -79,7 +81,6 @@
   display: grid;
   grid-template-columns: minmax(var(--page-gutter-right), 1fr) minmax(0, var(--landing-content-width)) minmax(var(--page-gutter-left), 1fr);
   grid-template-rows: [visual] calc(var(--landing-visual-height) + var(--spacing-xl)) [intro] auto [gap] var(--landing-card-gap) [details] auto;
-  overflow: clip;
   isolation: isolate;
   margin-block-end: var(--spacing-lg);
 }
@@ -106,6 +107,8 @@
   min-height: 100vh;
   min-height: 100lvh;
 }
+
+/* glass-layout-clip: Fade the edges of the decorative scene poster. */
 
 .landing-hero__poster {
   display: block;

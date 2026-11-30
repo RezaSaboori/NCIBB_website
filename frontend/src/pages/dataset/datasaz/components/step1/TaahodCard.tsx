@@ -3,11 +3,11 @@ import React from "react";
 
 export const TaahodCard: React.FC = () => {
   return (
-    <div className="glass dz-glass-container dz-glass-container--lg">
-      <div className="dz-glass-container__header">
+    <div className="glass container container_standard_6xl">
+      <div className="container__header">
         <h2 className="s1-card-header__title">تعهدنامه</h2>
       </div>
-      <div className="dz-glass-container__body s1-taahod-body custom-scrollbar scrollbar-inline-start">
+      <div className="container__body s1-taahod-body container-scroll-viewport custom-scrollbar scrollbar-inline-start">
         <p className="s1-taahod-intro">
           اینجانب با آگاهی کامل از مفاد این تعهدنامه و به‌منظور استفاده از خدمات
           سامانه دیتابیس، موارد زیر را متعهد می‌شوم:

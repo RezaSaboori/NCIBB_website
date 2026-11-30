@@ -6,36 +6,34 @@
   width: 100%;
   max-width: 28rem;
   min-width: 0;
-  border-radius: var(--border-radius-4xl);
-  padding: var(--spacing-xl);
-  box-sizing: border-box;
 }
+
+/* glass-layout-clip: Keep the form reachable when the screen height is constrained. */
 
 .auth-page-card-scroll {
   width: 100%;
   max-width: 28rem;
   min-width: 0;
-  border-radius: var(--border-radius-4xl);
-  padding: var(--spacing-xl);
-  box-sizing: border-box;
   overflow-y: auto;
   max-height: calc(100vh - var(--spacing-5xl));
   max-height: calc(100dvh - var(--spacing-5xl));
-}
-
-@media (max-width: 960px) {
-  :is(.auth-page-card, .auth-page-card-scroll) { padding: var(--spacing-md); }
 }
 
 .auth-page-title {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
-  margin-bottom: var(--spacing-lg);
   text-align: right;
   color: var(--color-gray11);
 }
 
 .dark .auth-page-title {
   color: var(--color-gray12);
+}
+
+@media (max-width: 960px) {
+  :is(.auth-page-card, .auth-page-card-scroll) {
+    --container-radius: var(--border-radius-4xl);
+    --container-padding: var(--spacing-md);
+  }
 }

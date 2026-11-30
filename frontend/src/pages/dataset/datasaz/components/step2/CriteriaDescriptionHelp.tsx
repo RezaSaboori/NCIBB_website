@@ -48,7 +48,7 @@ export const CriteriaDescriptionHelp: React.FC<CriteriaDescriptionHelpProps> = (
       shadow="none"
       classNames={{
         base: "s2-criteria-description-frame",
-        content: "glass-transparent s2-criteria-description",
+        content: "glass-transparent container container_standard_xl s2-criteria-description",
       }}
     >
       <PopoverTrigger>
@@ -69,7 +69,7 @@ export const CriteriaDescriptionHelp: React.FC<CriteriaDescriptionHelpProps> = (
       >
         {(titleProps) => (
           <>
-            <div className="s2-criteria-description__header">
+            <div className="container__header s2-criteria-description__header">
               <h3
                 {...titleProps}
                 className="s2-criteria-description__title"
@@ -86,7 +86,7 @@ export const CriteriaDescriptionHelp: React.FC<CriteriaDescriptionHelpProps> = (
               />
             </div>
 
-            <div className="s2-criteria-description__body">
+            <div className="container__body container-scroll-viewport container-scroll-pad s2-criteria-description__body">
               {renderPreview ? renderPreview() : (
                 <p id={descriptionId} className="s2-criteria-description__text">
                   {description?.trim() || "No description is available for this field."}

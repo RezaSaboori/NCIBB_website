@@ -57,7 +57,7 @@ export function TicketControls({ thread, userId, onUpdated, onConflict }: {
   }
 
   return (
-    <div className="account-messages__triage" aria-busy={busy}>
+    <div className="grid_container container_compact_lg account-messages__triage" aria-busy={busy}>
       <label className="account-messages__field account-messages__triage-status" htmlFor={`${id}-status`}>وضعیت تیکت
         <SelectInput id={`${id}-status`} value={ticket.status} disabled={busy} options={ticketStatusOptions}
           onChange={(value) => void update({ status: value as TicketStatus })} />

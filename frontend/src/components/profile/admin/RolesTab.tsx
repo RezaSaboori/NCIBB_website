@@ -2,7 +2,7 @@ import { GlassCard } from "@/components/ui/GlassCard"
 import { GlassTable, type GlassTableColumn } from "@/components/ui/tables/GlassTable"
 import { GlassChoice, SingleLineInput } from "@/components/ui/inputs"
 import { GlassButton } from "@/components/ui/GlassButton"
-import { useCallback, useState, type FormEvent } from "react"
+import { useCallback, useId, useState, type FormEvent } from "react"
 import { accountApi, accountError, type ScopedCatalog } from "@/dataset_services/accountApi"
 import type { Role } from "@/types/account"
 import { AccountStatus } from "../shared/AccountStatus"
@@ -17,6 +17,7 @@ const roleScopes = [
 function RoleForm({ role, catalog, close, onSave }: {
   role: Role | null; catalog: ScopedCatalog; close: () => void; onSave: () => void
 }) {
+  const formId = useId()
   const [scope, setScope] = useState<Role["scope"]>(role?.scope ?? "platform")
   const [code, setCode] = useState(role?.code ?? "")
   const [label, setLabel] = useState(role?.label ?? "")
@@ -41,8 +42,8 @@ function RoleForm({ role, catalog, close, onSave }: {
   return (
     <form className="account-workspace__form" onSubmit={submit}>
       <div className="account-workspace__fields">
-        <label>نام نقش<SingleLineInput required maxLength={100} value={label} onChange={(event) => setLabel(event.target.value)} /></label>
-        <label>شناسه نقش<SingleLineInput required dir="ltr" maxLength={48} pattern="[a-zA-Z0-9_\-]+" disabled={!!role} value={code} onChange={(event) => setCode(event.target.value)} /></label>
+        <label htmlFor={`${formId}-name`}>نام نقش<SingleLineInput id={`${formId}-name`} required maxLength={100} value={label} onChange={(event) => setLabel(event.target.value)} /></label>
+        <label htmlFor={`${formId}-code`}>شناسه نقش<SingleLineInput id={`${formId}-code`} required dir="ltr" maxLength={48} pattern="[a-zA-Z0-9_\-]+" disabled={!!role} value={code} onChange={(event) => setCode(event.target.value)} /></label>
         <fieldset className="account-workspace__scope" disabled={!!role}>
           <legend>دامنه</legend>
           {roleScopes.map(({ value, label }) => (
@@ -84,7 +85,7 @@ export function RolesTab() {
   return (
     <section className="account-workspace__stack">
       <div className="account-workspace__toolbar"><h1>نقش‌ها و مجوزها</h1><GlassButton emphasis="primary" color="primary" onPress={() => setEditing(null)}>نقش جدید</GlassButton></div>
-      {editing !== undefined && catalog.data && <GlassCard size="md">
+      {editing !== undefined && catalog.data && <GlassCard variant="container_compact_6xl">
         <RoleForm key={editing?.id ?? "new"} role={editing} catalog={catalog.data}
           close={() => setEditing(undefined)} onSave={() => void roles.refresh()} />
       </GlassCard>}

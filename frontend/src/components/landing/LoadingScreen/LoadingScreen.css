@@ -1,3 +1,5 @@
+/* glass-layout-clip: Hold the full-viewport loading scene within the screen. */
+
 .loading-screen-overlay {
   position: fixed;
   top: 0;

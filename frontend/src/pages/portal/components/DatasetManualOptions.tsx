@@ -1,5 +1,5 @@
 import { motion, useIsPresent, type Variants } from "framer-motion";
-import { useId, useLayoutEffect, useRef } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 
 import { searchSubjects, type ManualSearchOptions } from "../datasetSearchOptions";
 
@@ -44,6 +44,7 @@ export function DatasetManualOptions({
   const id = useId();
   const frameRef = useRef<HTMLDivElement>(null);
   const isPresent = useIsPresent();
+  const [animating, setAnimating] = useState(!reduceMotion);
 
   useLayoutEffect(() => {
     if (frameRef.current) frameRef.current.inert = !isPresent;
@@ -54,9 +55,12 @@ export function DatasetManualOptions({
       ref={frameRef}
       animate="expanded"
       className="dataset-options__manual-frame"
+      data-revealing={!reduceMotion && (animating || !isPresent) ? "true" : undefined}
       exit="exit"
       initial="collapsed"
       variants={reduceMotion ? undefined : sizeMotion}
+      onAnimationComplete={() => setAnimating(false)}
+      onAnimationStart={() => setAnimating(true)}
     >
       <motion.div
         className="dataset-options__manual-fields"
