@@ -77,24 +77,11 @@
 .s2-criteria-tabs,
 .s2-criteria-windows {
   --s2-scroll-fade: var(--spacing-sm);
+  --s2-scroll-fade-inset: 0px;
   --s2-scroll-start: black;
   --s2-scroll-end: black;
   --s2-scrollbar-mask-width: var(--spacing-sm);
-  scroll-padding-block: var(--s2-scroll-fade);
-}
-
-:is(.s2-criteria-tabs, .s2-criteria-windows)::-webkit-scrollbar-thumb {
-  background-color: var(--color-gray7);
-}
-
-:is(.s2-criteria-tabs, .s2-criteria-windows)::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-gray8);
-}
-
-@supports (-moz-appearance: none) {
-  :is(.s2-criteria-tabs, .s2-criteria-windows) {
-    scrollbar-color: var(--color-gray7) transparent;
-  }
+  scroll-padding-block: calc(var(--s2-scroll-fade-inset) + var(--s2-scroll-fade));
 }
 
 .s2-criteria-scroll-frame {
@@ -110,10 +97,10 @@
 :is(.s2-criteria-tabs, .s2-criteria-windows):is([data-scroll-before], [data-scroll-after]) {
   mask: linear-gradient(
     to bottom,
-    var(--s2-scroll-start),
-    black var(--s2-scroll-fade),
-    black calc(100% - var(--s2-scroll-fade)),
-    var(--s2-scroll-end)
+    var(--s2-scroll-start) var(--s2-scroll-fade-inset),
+    black calc(var(--s2-scroll-fade-inset) + var(--s2-scroll-fade)),
+    black calc(100% - var(--s2-scroll-fade-inset) - var(--s2-scroll-fade)),
+    var(--s2-scroll-end) calc(100% - var(--s2-scroll-fade-inset))
   ) center / 100% 100% no-repeat,
   linear-gradient(black, black) right / var(--s2-scrollbar-mask-width) 100% no-repeat;
 }
@@ -201,6 +188,8 @@
 
 .s2-criteria-windows {
   --container-scroll-content-limit: calc(30rem - 2 * var(--spacing-sm));
+  /* At a scrolling edge, stop painting cards before the borrowed shadow space. */
+  --s2-scroll-fade-inset: var(--container-scroll-clearance);
 }
 
 .s2-criteria-scroll-frame--windows:has(.s2-criteria-windows__stack:empty) {
@@ -239,7 +228,7 @@
     inset-block-start: calc((100% - var(--s2-scroll-thumb-size)) * var(--s2-scroll-progress));
     block-size: var(--s2-scroll-thumb-size);
     border-radius: var(--border-radius-pill);
-    background-color: var(--color-gray7);
+    background-color: var(--scrollbar-thumb-color);
   }
 }
 

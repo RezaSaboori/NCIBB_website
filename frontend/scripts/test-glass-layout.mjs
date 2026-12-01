@@ -256,6 +256,46 @@ async function checkCriteria(page, path) {
   assert.ok(first.scrollHeight > first.list.height, "rules overflow the viewport");
   assert.equal(await windows.getAttribute("data-scroll-fit"), null, "an overflowing window keeps its clip");
 
+  await page.mouse.move(-1, -1);
+  const scrollbarColors = await windows.evaluate((el) => {
+    const root = document.documentElement;
+    const scrollbarColor = (node) => CSS.supports("-moz-appearance", "none")
+      ? getComputedStyle(node).scrollbarColor
+      : getComputedStyle(node, "::-webkit-scrollbar-thumb").backgroundColor;
+    const touchThumb = el.nextElementSibling.firstElementChild;
+    return {
+      page: scrollbarColor(root),
+      rules: scrollbarColor(el),
+      ruleList: scrollbarColor(el.querySelector(".s2-criteria-window__body")),
+      touch: matchMedia("(hover: none) and (pointer: coarse)").matches
+        ? getComputedStyle(touchThumb).backgroundColor
+        : null,
+      standard: getComputedStyle(root).getPropertyValue("--scrollbar-thumb-color").trim(),
+    };
+  });
+  assert.ok(scrollbarColors.page.startsWith(scrollbarColors.standard), "page scrollbar uses the standard color");
+  assert.equal(scrollbarColors.rules, scrollbarColors.page, "page and criteria scrollbars share a color");
+  assert.equal(scrollbarColors.ruleList, scrollbarColors.page, "nested rule scrollbars share the page color");
+  if (scrollbarColors.touch) assert.equal(scrollbarColors.touch, scrollbarColors.standard, "touch indicators share the standard color");
+
+  if (page.viewportSize().width === 390) {
+    await windows.scrollIntoViewIfNeeded();
+    const clip = await windows.evaluate((el) => {
+      const { left, width, bottom } = el.parentElement.getBoundingClientRect();
+      return {
+        x: Math.ceil(left + width / 4),
+        y: Math.ceil(bottom + 2),
+        width: Math.floor(width / 2),
+        height: 8,
+      };
+    });
+    const paint = await page.screenshot({ clip });
+    await windows.evaluate((el) => { el.style.opacity = "0"; });
+    const empty = await page.screenshot({ clip });
+    await windows.evaluate((el) => { el.style.removeProperty("opacity"); });
+    assert.deepEqual(paint, empty, "overflowing cards leave the panel's bottom padding clear");
+  }
+
   await windows.focus();
   await page.keyboard.press("End");
   await page.waitForFunction(() => {

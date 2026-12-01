@@ -56,6 +56,10 @@
   min-inline-size: 0;
 }
 
+.footer-newsletter-submit > .ui-glass-button__inset {
+  margin-inline-end: calc((var(--glass-button-size) - var(--glass-button-paint-height)) / 2);
+}
+
 .footer-account {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
