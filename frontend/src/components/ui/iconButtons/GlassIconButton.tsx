@@ -3,7 +3,8 @@ import "./GlassIconButton.css"
 
 export type IconButtonProps = Omit<ComponentPropsWithoutRef<"button">, "children" | "aria-label"> & {
   /** A pixel count or CSS length used for both sides of the button. */
-  size: number | string
+  size?: number | string
+  density?: "mini" | "micro"
   inset?: boolean
   "aria-label": string
 }
@@ -22,11 +23,13 @@ const actions = {
 type GlassIconButtonProps = IconButtonProps & { action: keyof typeof actions }
 
 export const GlassIconButton = forwardRef<HTMLButtonElement, GlassIconButtonProps>(
-  function GlassIconButton({ action, size, inset, className = "", style, type = "button", ...props }, ref) {
+  function GlassIconButton({ action, size, density, inset, className = "", style, type = "button", ...props }, ref) {
     const { surface, path } = actions[action]
+    const isInset = inset || Boolean(density)
+    const targetSize = size ?? (density === "micro" ? "var(--control-height-compact)" : "var(--control-height)")
     const buttonStyle = {
       ...style,
-      "--glass-icon-button-size": typeof size === "number" ? `${size}px` : size,
+      "--glass-icon-button-size": typeof targetSize === "number" ? `${targetSize}px` : targetSize,
     } as CSSProperties
 
     const icon = (
@@ -46,11 +49,12 @@ export const GlassIconButton = forwardRef<HTMLButtonElement, GlassIconButtonProp
       <button
         {...props}
         ref={ref}
-        className={`ui-glass-icon-button ${inset ? "ui-glass-icon-button--inset" : surface} ${className}`}
+        className={`ui-glass-icon-button ${isInset ? "ui-glass-icon-button--inset" : surface} ${className}`}
+        data-icon-density={density}
         style={buttonStyle}
         type={type}
       >
-        {inset ? <span className={`ui-glass-icon-button__inset ${surface}`}>{icon}</span> : icon}
+        {isInset ? <span className={`ui-glass-icon-button__inset ${surface}`}>{icon}</span> : icon}
       </button>
     )
   },

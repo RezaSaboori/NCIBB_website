@@ -1,0 +1,109 @@
+import gzip
+from unittest.mock import patch
+
+import httpx
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from rest_framework.test import APIClient
+from rest_framework_simplejwt.tokens import AccessToken
+
+from .session import COOKIE_NAME
+from .ui_assets import ATLAS_BUNDLE_PATH
+
+
+class AtlasGatewayTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="atlas-check", email="atlas-check@example.test", password="test-password",
+        )
+        self.client = APIClient()
+
+    def open_session(self):
+        return self.client.post(
+            "/api/atlas/session/",
+            HTTP_AUTHORIZATION=f"Bearer {AccessToken.for_user(self.user)}",
+        )
+
+    def test_signed_in_session_and_fixed_service_routes(self):
+        requests = []
+
+        def service(request):
+            requests.append(request)
+            if request.url.path == "/atlas/js/config-local.js":
+                return httpx.Response(200, text="var api = location.origin + '/WebAPI/';")
+            return httpx.Response(200, json={"ready": True})
+
+        with httpx.Client(base_url="http://atlas.test", transport=httpx.MockTransport(service)) as client, patch(
+            "atlas.upstream._client", client,
+        ):
+            self.assertEqual(self.client.post("/api/atlas/session/").status_code, 401)
+            self.assertEqual(self.client.get("/api/atlas/ui/").status_code, 403)
+            self.assertEqual(self.client.get("/api/atlas/WebAPI/info").status_code, 403)
+            session = self.open_session()
+            self.assertEqual(session.json(), {"url": "/api/atlas/ui/"})
+            cookie = session.cookies[COOKIE_NAME]
+            self.assertTrue(cookie["httponly"])
+            self.assertEqual(cookie["samesite"], "Strict")
+            self.assertEqual(cookie["path"], "/api/atlas/")
+            ui = self.client.get("/api/atlas/ui/js/config-local.js", HTTP_AUTHORIZATION="Bearer private")
+            self.assertContains(ui, "'/api/atlas/WebAPI/'")
+            self.assertEqual(ui.headers["X-Frame-Options"], "SAMEORIGIN")
+            self.assertEqual(self.client.post("/api/atlas/WebAPI/query/").status_code, 403)
+            self.assertEqual(self.client.post(
+                "/api/atlas/WebAPI/query/", HTTP_ORIGIN="https://another.example",
+            ).status_code, 403)
+            result = self.client.post(
+                "/api/atlas/WebAPI/query/?x=a%2Bb", {"id": 5}, format="json", HTTP_ORIGIN="http://testserver",
+            )
+            self.assertEqual(result.status_code, 200)
+            self.assertEqual(requests[-1].url.path, "/WebAPI/query/")
+            self.assertEqual(requests[-1].url.query, b"x=a%2Bb")
+            self.assertEqual(requests[-1].content, b'{"id":5}')
+            for request in requests:
+                self.assertNotIn("Cookie", request.headers)
+                self.assertNotIn("Authorization", request.headers)
+            self.user.is_active = False
+            self.user.save(update_fields=["is_active"])
+            self.assertEqual(self.client.get("/api/atlas/WebAPI/info").status_code, 403)
+
+    @patch("atlas.views.atlas_is_ready", return_value=False)
+    def test_unavailable_atlas_does_not_issue_cookie(self, _ready):
+        response = self.open_session()
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn(COOKIE_NAME, response.cookies)
+
+    def test_ui_uses_the_precompressed_bundle_with_private_caching(self):
+        compressed = gzip.compress(b"atlas javascript")
+        html = (
+            '<script data-main="js/main" src="js/require.js"></script>'
+            '<!-- <script data-main="js/assets/bundle/bundle" src="js/require.js"></script>-->'
+        )
+
+        def service(request):
+            if request.url.path == f"/atlas/{ATLAS_BUNDLE_PATH}":
+                self.assertEqual(request.headers["Accept-Encoding"], "gzip")
+                return httpx.Response(
+                    200, headers={"Content-Encoding": "gzip"}, stream=httpx.ByteStream(compressed),
+                )
+            return httpx.Response(200, text=html)
+
+        with httpx.Client(base_url="http://atlas.test", transport=httpx.MockTransport(service)) as client, patch(
+            "atlas.upstream._client", client,
+        ):
+            bundle_url = f"/api/atlas/ui/{ATLAS_BUNDLE_PATH}"
+            guest = self.client.get(bundle_url)
+            self.assertEqual(guest.status_code, 403)
+            self.assertIn("no-store", guest.headers["Cache-Control"])
+
+            self.assertEqual(self.open_session().status_code, 200)
+            page = self.client.get("/api/atlas/ui/")
+            self.assertContains(page, '<script data-main="js/assets/bundle/bundle" src="js/require.js"></script>')
+            self.assertNotContains(page, 'data-main="js/main"')
+            self.assertIn("no-store", page.headers["Cache-Control"])
+
+            bundle = self.client.get(bundle_url, HTTP_ACCEPT_ENCODING="gzip")
+            self.assertEqual(bundle.content, compressed)
+            self.assertEqual(bundle.headers["Content-Encoding"], "gzip")
+            self.assertIn("Accept-Encoding", bundle.headers["Vary"])
+            self.assertIn("private", bundle.headers["Cache-Control"])
+            self.assertNotIn("no-store", bundle.headers["Cache-Control"])

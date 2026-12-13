@@ -19,8 +19,8 @@ import "./styles.css";
 type FinderMode = "datasets" | "database";
 
 const finderModes = [
-  { id: "datasets", label: "پکیج آماده" },
-  { id: "database", label: "پکیج شخصی" },
+  { id: "datasets", label: "داده عمومی" },
+  { id: "database", label: "داده اختصاصی" },
 ] as const;
 
 const ignoreIntro = () => {};

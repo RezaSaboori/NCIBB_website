@@ -6,12 +6,6 @@
   inset-block-start: var(--info-modal-offset);
 }
 
-.info-modal > .info-modal__header {
-  justify-content: space-between;
-  font-weight: var(--font-weight-medium);
-  overflow-wrap: anywhere;
-}
-
 .info-modal > .container__body {
   padding-inline: 0;
   scrollbar-gutter: stable both-edges;

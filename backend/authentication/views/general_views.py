@@ -8,6 +8,7 @@ from rest_framework_simplejwt.exceptions import TokenError
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import update_last_login
 from django.db import transaction
+from atlas.session import clear_atlas_session
 from authentication.models import User, UserProfile
 from ..serializers import (
     UserRegistrationSerializer, 
@@ -108,7 +109,9 @@ def logout_view(request):
         token.blacklist()
     except TokenError as error:
         raise ValidationError({"refresh": "Invalid session token."}) from error
-    return Response(status=status.HTTP_204_NO_CONTENT)
+    response = Response(status=status.HTTP_204_NO_CONTENT)
+    clear_atlas_session(response)
+    return response
 
 
 @api_view(['GET'])

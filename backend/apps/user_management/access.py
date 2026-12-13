@@ -7,7 +7,7 @@ ADMIN = "platform.admin"
 SUPPORT = "messaging.support_queue"
 GROUP_WALLET = "group.manage_wallet"
 PUBLIC_CAPABILITIES = {"profile.research_groups": "گروه‌های پژوهشی"}
-BASE_CAPABILITIES = frozenset({"profile.learning", "profile.projects"})
+BASE_CAPABILITIES = frozenset({"profile.atlas", "profile.learning", "profile.projects"})
 GROUP_CAPABILITIES = {"group.mentor": "ارتباط با دانشجویان", "group.student": "ارتباط با استاد"}
 
 

@@ -1,0 +1,61 @@
+from django.http import HttpResponseNotAllowed, JsonResponse
+from django.urls import reverse
+from django.utils.cache import add_never_cache_headers, patch_cache_control
+from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import csrf_exempt
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework_simplejwt.authentication import JWTAuthentication
+
+from .session import has_atlas_session, set_atlas_session
+from .ui_assets import ATLAS_BUNDLE_PATH
+from .upstream import atlas_is_ready, forward_atlas_request, valid_path
+
+
+@never_cache
+@api_view(["POST"])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def session(request):
+    if not atlas_is_ready():
+        return Response({"detail": "اطلس موقتاً در دسترس نیست."}, status=503)
+    response = Response({"url": reverse("atlas:ui", kwargs={"path": ""})})
+    set_atlas_session(request, response)
+    return response
+
+
+@csrf_exempt
+def proxy(request, path, service):
+    response = _proxy(request, path, service)
+    if service == "ui" and path == ATLAS_BUNDLE_PATH and response.status_code == 200:
+        patch_cache_control(response, private=True, max_age=300)
+    else:
+        add_never_cache_headers(response)
+    return response
+
+
+def _proxy(request, path, service):
+    if not valid_path(path) or not has_atlas_session(request):
+        return JsonResponse({"detail": "ATLAS access denied."}, status=403)
+
+    read_methods = ("GET", "HEAD")
+    allowed_methods = read_methods if service == "ui" else (*read_methods, "POST", "PUT", "PATCH", "DELETE")
+    if request.method not in allowed_methods:
+        return HttpResponseNotAllowed(allowed_methods)
+
+    # The iframe uses a cookie, so writes must come from the NCIBB origin.
+    if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
+        return JsonResponse({"detail": "ATLAS access denied."}, status=403)
+    if request.method not in read_methods:
+        origin = f"{request.scheme}://{request.get_host()}"
+        if request.headers.get("Origin") != origin:
+            return JsonResponse({"detail": "ATLAS access denied."}, status=403)
+
+    response = forward_atlas_request(request, service, path)
+    if service == "ui":
+        response.headers["X-Frame-Options"] = "SAMEORIGIN"
+        response.headers["Content-Security-Policy"] = "frame-ancestors 'self'"
+    else:
+        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'; sandbox"
+    return response

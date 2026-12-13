@@ -7,7 +7,7 @@ import {
   Button,
   Input,
 } from "@heroui/react"
-import { CloseButton } from "@/components/ui/iconButtons"
+import { ModalCloseButton } from "@/components/ui/iconButtons"
 import "./modal.css"
 
 interface ForgotPasswordModalProps {
@@ -30,9 +30,9 @@ export const ForgotPasswordModal = ({
       <ModalContent>
         {(onClose) => (
           <>
-            <ModalHeader className="container__header auth-modal-header">
-              Forgot Password
-              <CloseButton size="var(--control-height)" inset aria-label="Close" onClick={onClose} />
+            <ModalHeader className="container__header modal-heading">
+              <span className="modal-heading__title">Forgot Password</span>
+              <ModalCloseButton aria-label="Close" onClick={onClose} />
             </ModalHeader>
             <ModalBody className="container__body container-scroll-viewport container-scroll-pad custom-scrollbar">
               <p>

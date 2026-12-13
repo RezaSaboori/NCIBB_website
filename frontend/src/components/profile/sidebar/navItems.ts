@@ -18,6 +18,7 @@ export function profileNavigation(profile: AccountProfile) {
     { id: "messages", label: "پیام‌ها", icon: profileNavIcons.messages },
   ]
   if (has("profile.projects")) primary.push({ id: "projects", label: "پروژه‌ها", icon: profileNavIcons.projects })
+  if (has("profile.atlas")) primary.push({ id: "atlas", label: "اطلس", icon: profileNavIcons.atlas })
   if (has("messaging.support_queue")) primary.push({ id: "support", label: "صف پشتیبانی", icon: profileNavIcons.support })
   if (has("platform.admin")) {
     primary.push({ id: "users", label: "کاربران", icon: profileNavIcons.users })

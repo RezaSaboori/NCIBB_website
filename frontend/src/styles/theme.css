@@ -89,9 +89,12 @@
   --control-touch-target: 44px;
   --control-height: 40px;
   --button-height-compact: 32px;
+  --button-height-mini: calc(var(--spacing-md) + var(--spacing-sm));
   --button-height-micro: 20px;
   --button-height-inset: calc(var(--control-height) - 2 * var(--spacing-xs));
   --button-icon-size: 20px;
+  /* Dense icon controls share the circle size and use narrower hit areas. */
+  --button-icon-surface-micro: var(--button-height-mini);
   --button-padding-inline: var(--spacing-md);
   --button-padding-block: var(--spacing-xs);
   --button-padding-inline-compact: calc(var(--spacing-sm) + var(--spacing-xs));

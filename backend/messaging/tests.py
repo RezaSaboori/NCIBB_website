@@ -76,6 +76,7 @@ class MessagingWorkflowTests(APITestCase):
         self.assertEqual(self.client.patch(path, status, format="json").status_code, 403)
 
         self.client.force_authenticate(self.support)
+        self.assertEqual(self.client.get(self.assignees, {"search": "first"}).data, [])
         destination = self.client.get(self.assignees, {"search": "second"}).data
         self.assertEqual(destination, [{"id": self.second_support.id, "name": self.second_support.username}])
         self.assertEqual(self.client.patch(path, {"assignee_id": self.support.id}, format="json").status_code, 400)

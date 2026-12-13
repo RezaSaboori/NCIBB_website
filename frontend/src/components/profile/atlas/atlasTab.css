@@ -1,0 +1,9 @@
+.page-content.atlas-workspace {
+  --atlas-page-inset: var(--spacing-sm);
+  --computer-simulator-height: max(
+    12rem,
+    var(--profile-viewport-height, 100dvh) - var(--layout-scroll-padding)
+    - var(--profile-island-clearance, 0px) - 2 * var(--atlas-page-inset)
+  );
+  padding-block: var(--atlas-page-inset);
+}

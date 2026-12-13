@@ -49,7 +49,7 @@ export function ConversationList({
   const searchLabel = "جستجو در موضوع گفتگو"
   return (
     <div className="account-messages__list-pane" ref={listRef}>
-      <GlassCard variant="container_compact_3xl" className="account-messages__list"
+      <GlassCard variant="container_compact_6xl" className="account-messages__list"
         heading={<div className="account-workspace__toolbar"><h2 tabIndex={-1}>لیست پیام ها</h2>{newConversation}</div>}
         footer={<PageControls data={data} page={page} onPage={onPage} />}>
         <form onSubmit={(event) => {
@@ -76,7 +76,7 @@ export function ConversationList({
               onChange={(owner) => onChange({ ...filters, owner: owner as ConversationFilters["owner"] })} />
           </label>
         </div>}
-        <div className="container-scroll-frame container_compact_lg account-messages__scroll-frame">
+        <div className="container-scroll-frame container_compact_2xl account-messages__scroll-frame">
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Give keyboard users direct access to the scrolling list. */}
           <div ref={scrollRef} className="account-messages__list-scroll container-scroll-viewport custom-scrollbar" role="region" aria-label="گفتگوها" tabIndex={0}>
             <div className="container-scroll-stack account-messages__scroll-stack">
@@ -86,7 +86,7 @@ export function ConversationList({
               )}
               {data?.results.map((item) => (
                 <button type="button" key={item.id} data-thread-id={item.id} aria-pressed={activeId === item.id}
-                  className="glass container container_standard_sm account-messages__thread ui-scroll-text-trigger"
+                  className="glass container container_standard_2xl account-messages__thread ui-scroll-text-trigger"
                   onClick={() => onSelect(item)}>
                   <span className="account-messages__panel-heading">
                     <bdi className="account-messages__counterpart" title={item.counterpart}>{item.counterpart}</bdi>
@@ -99,7 +99,7 @@ export function ConversationList({
                   </span>
                   {item.preview && (
                     <span className={`account-messages__preview-row${item.preview_sender === userId ? " account-messages__preview-row--mine" : ""}`}>
-                      <span className={`container container_compact_md account-messages__preview ${item.preview_sender === userId ? "green-glass" : "glass"}`} dir="auto">{item.preview}</span>
+                      <span className={`container container_compact_xl account-messages__preview ${item.preview_sender === userId ? "green-glass" : "glass"}`} dir="auto">{item.preview}</span>
                       <time dateTime={item.preview_created_at ?? item.updated_at}>
                         {formatAccountDate(item.preview_created_at ?? item.updated_at)}
                       </time>

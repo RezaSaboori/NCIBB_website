@@ -5,7 +5,7 @@ import {
   ModalHeader,
   ModalBody,
 } from "@heroui/react"
-import { CloseButton } from "@/components/ui/iconButtons"
+import { ModalCloseButton } from "@/components/ui/iconButtons"
 import { useGlassTabIndicator } from "@/components/ui/observeGlassTabIndicator"
 import LoginForm from "../LoginForm"
 import RegisterForm from "../RegisterForm"
@@ -65,11 +65,9 @@ export const AuthModal = ({ isOpen, onOpenChange }: AuthModalProps) => {
       <ModalContent>
         {(onClose) => (
           <>
-            <ModalHeader className="container__header auth-modal-header">
-              <span className="auth-modal-title">ورود یا ثبت نام</span>
-              <CloseButton
-                size="var(--control-height)"
-                inset
+            <ModalHeader className="container__header modal-heading">
+              <span className="modal-heading__title">ورود یا ثبت نام</span>
+              <ModalCloseButton
                 aria-label="بستن"
                 onClick={onClose}
               />

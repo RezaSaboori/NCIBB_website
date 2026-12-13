@@ -32,13 +32,6 @@
   max-block-size: calc(var(--visual-viewport-height, 100dvh) - 2 * var(--spacing-sm));
 }
 
-/* Header */
-.confirm-dialog__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .confirm-dialog__title {
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);

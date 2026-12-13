@@ -55,7 +55,7 @@ export const CriteriaDescriptionHelp: React.FC<CriteriaDescriptionHelpProps> = (
         <QuestionButton
           size="var(--s2-criteria-action-target)"
           className="s2-criteria-icon"
-          inset
+          density="micro"
           disabled={disabled}
           aria-label={`Show ${renderPreview ? "rules" : "description"} for ${label}`}
         />

@@ -17,40 +17,14 @@ html:has(.profile-modal) { scrollbar-gutter: auto !important; }
   line-height: var(--line-height-relaxed);
 }
 
-.profile-modal.glass { background-color: var(--color-gray1); }
-
-.profile-modal .profile-modal__title { padding: 0; min-inline-size: 0; }
 .profile-modal .profile-modal__footer { flex-wrap: wrap; }
-
-.profile-modal .profile-modal__header {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-}
 
 .profile-modal :where(h2, h3) {
   font-family: var(--font-family-control);
   font-weight: var(--font-weight-control-emphasis);
 }
 
-.profile-modal__header h2 {
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-normal);
-  overflow-wrap: anywhere;
-}
-
-
-.profile-modal--with-navigation .profile-modal__header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-areas: "title navigation close";
-}
-
-.profile-modal--with-navigation .profile-modal__title { grid-area: title; }
-.profile-modal--with-navigation .profile-modal__close { grid-area: close; justify-self: end; }
-.profile-modal__navigation { grid-area: navigation; justify-self: center; min-inline-size: 0; max-inline-size: 100%; }
+.profile-modal__navigation { align-self: center; min-inline-size: 0; max-inline-size: 100%; }
 .profile-modal__navigation .ui-glass-tabs { margin: 0; }
 .profile-modal--with-navigation .ui-glass-tabs__panel { padding-block-start: 0; }
 
@@ -62,7 +36,7 @@ html:has(.profile-modal) { scrollbar-gutter: auto !important; }
 .profile-modal__content { display: flow-root; }
 .profile-modal__body[aria-busy="true"] .profile-modal__content { display: grid; place-items: center; }
 
-.profile-modal :focus-visible:not(:where(.ui-input-shell, .ui-input-field, .ui-dropdown__list)) {
+.profile-modal :focus-visible:not(:where(.ui-input-shell, .ui-input-field, .ui-dropdown__list, .ui-modal-close-button)) {
   outline: var(--border-width-thin) solid var(--color-blue);
   outline-offset: 2px;
 }
@@ -99,15 +73,10 @@ html:has(.profile-modal) { scrollbar-gutter: auto !important; }
     --container-radius: calc(var(--border-radius-4xl) + var(--container-padding) + var(--container-scroll-content-inset));
   }
 
-  .profile-modal .profile-modal__header { gap: var(--spacing-sm); }
-  .profile-modal :focus-visible:not(:where(.ui-input-shell, .ui-input-field, .ui-dropdown__list)) {
+  .profile-modal :focus-visible:not(:where(.ui-input-shell, .ui-input-field, .ui-dropdown__list, .ui-modal-close-button)) {
     outline-width: var(--border-width-normal);
   }
 
-  .profile-modal--with-navigation .profile-modal__header {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "title close" "navigation navigation";
-  }
   .profile-modal[data-estimated-size="true"] .profile-modal__navigation:empty {
     min-block-size: calc(var(--control-touch-target) + 2 * var(--spacing-xs));
   }

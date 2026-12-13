@@ -29,7 +29,7 @@
 .ncibb-layout__footer {
   margin-block-start: auto;
   padding-inline-start: var(--layout-sidebar-offset);
-  padding-block-end: calc(2 * var(--spacing-md));
+  padding-block: calc(2 * var(--spacing-md));
 }
 
 :root:has(.ncibb-layout) {
@@ -39,7 +39,7 @@
 
 @media (max-width: 960px) {
   .ncibb-layout__footer--home {
-    padding-block-end: calc(max(var(--spacing-lg), env(safe-area-inset-bottom, 0px)) + var(--spacing-sm));
+    padding-block: calc(max(var(--spacing-lg), env(safe-area-inset-bottom, 0px)) + var(--spacing-sm));
   }
 
   .ncibb-layout--with-sidebar {

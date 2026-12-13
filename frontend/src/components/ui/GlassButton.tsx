@@ -9,7 +9,7 @@ export type GlassButtonProps = Pick<ButtonProps,
   "aria-disabled" | "aria-busy" | "aria-pressed" | "aria-haspopup"
 > & {
   color?: ButtonProps["color"] | "pending" | "success"
-  density?: "standard" | "compact" | "micro"
+  density?: "standard" | "compact" | "mini" | "micro"
   inset?: boolean
   emphasis?: "primary"
 }

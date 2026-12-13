@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type Dispatch, type ReactNode, type SetStateAction } from "react"
-import { Outlet, useLocation } from "react-router-dom"
+import { Outlet, useLocation, useMatch } from "react-router-dom"
 import { Header } from "../components/header"
 import { Footer } from "../components/global/Footer"
 import { useNavigationFade } from "@/components/ui/motion/useNavigationFade"
@@ -15,6 +15,7 @@ export default function DefaultLayout() {
   const [sidebarWidth, setSidebarWidth] = useState(260)
   const { pathname } = useLocation()
   const isHomePage = pathname === "/"
+  const isProfilePage = Boolean(useMatch("/profile"))
   const routeRef = useNavigationFade(pathname, !isHomePage)
   const style = { "--layout-sidebar-width": sidebar ? `${sidebarWidth}px` : "0px" } as CSSProperties
 
@@ -27,9 +28,11 @@ export default function DefaultLayout() {
           <Outlet context={{ setSidebar, setSidebarWidth } satisfies LayoutContext} />
         </main>
       </div>
-      <div className={`ncibb-layout__footer${isHomePage ? " ncibb-layout__footer--home" : ""}`}>
-        <div className="page-container"><Footer /></div>
-      </div>
+      {!isProfilePage && (
+        <div className={`ncibb-layout__footer${isHomePage ? " ncibb-layout__footer--home" : ""}`}>
+          <div className="page-container"><Footer /></div>
+        </div>
+      )}
     </div>
   )
 }

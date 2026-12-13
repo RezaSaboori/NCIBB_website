@@ -1,6 +1,6 @@
 import React, { useId } from "react";
 import { createPortal } from "react-dom";
-import { CloseButton } from "@/components/ui/iconButtons";
+import { ModalCloseButton } from "@/components/ui/iconButtons";
 import "@/components/ui/GlassButton.css";
 import "@/components/ui/ConfirmDialog.css";
 import type { UserProject } from "../../../types/profile.types";
@@ -22,20 +22,18 @@ export const ProjectDeleteConfirmModal: React.FC<ProjectDeleteConfirmModalProps>
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- This overlay handles pointer dismissal.
     <div className="confirm-dialog-overlay" onClick={(event) => { if (event.target === event.currentTarget) onCancel(); }}>
       <div
-        className="glass modal_container container_compact_6xl confirm-dialog"
+        className="glass-transparent modal_container container_compact_6xl confirm-dialog"
         dir="rtl"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
       >
         {/* Header */}
-        <div className="container__header confirm-dialog__header">
-          <span id={titleId} className="confirm-dialog__title">
+        <div className="container__header modal-heading">
+          <span id={titleId} className="modal-heading__title confirm-dialog__title">
             تأیید حذف
           </span>
-          <CloseButton
-            size="var(--control-height)"
-            inset
+          <ModalCloseButton
             aria-label="بستن"
             onClick={onCancel}
           />

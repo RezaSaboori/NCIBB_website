@@ -101,14 +101,14 @@ export const CriteriaWindowMini: React.FC<CriteriaWindowMiniProps> = ({
           <MinimizeButton
             size="var(--s2-criteria-action-target)"
             className="s2-criteria-icon"
-            inset
+            density="micro"
             aria-label="Minimize"
             onClick={onClose}
           />
           <DeleteButton
             size="var(--s2-criteria-action-target)"
             className="s2-criteria-icon"
-            inset
+            density="micro"
             aria-label="Delete"
             onClick={onDelete}
           />

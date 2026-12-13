@@ -1,4 +1,5 @@
 export { CloseButton } from "./CloseButton"
+export { ModalCloseButton } from "./ModalCloseButton"
 export { DeleteButton } from "./DeleteButton"
 export { MinimizeButton } from "./MinimizeButton"
 export { QuestionButton } from "./QuestionButton"

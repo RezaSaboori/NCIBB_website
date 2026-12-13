@@ -54,7 +54,7 @@ export function ComposeDialog({ isOpen, source, selected, userId, onClose, onSen
   }
 
   return (
-    <ProfileModal isOpen={isOpen} size="lg" surface="glass" title={source ? "ارسال به دیگری" : "گفتگوی جدید"}
+    <ProfileModal isOpen={isOpen} size="lg" title={source ? "ارسال به دیگری" : "گفتگوی جدید"}
       onOpenChange={(open) => { if (!open && !pending.current) onClose() }}
       footer={(
         <>

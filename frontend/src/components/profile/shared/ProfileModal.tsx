@@ -1,7 +1,7 @@
 import { Modal, ModalContent, ModalFooter, ModalHeader, type ModalProps } from "@heroui/react"
 import type { CSSProperties, Key, ReactNode, Ref } from "react"
 import type { ContainerVariant } from "@/components/ui/containerVariant"
-import { CloseButton } from "@/components/ui/iconButtons"
+import { ModalCloseButton } from "@/components/ui/iconButtons"
 import { dialogResizeDuration } from "@/components/ui/motion/motionPresets"
 import { useMotionVariants } from "@/components/ui/motion/useMotionVariants"
 import { ProfileModalBody } from "./ProfileModalBody"
@@ -12,7 +12,6 @@ type ProfileModalProps = Pick<ModalProps, "isOpen" | "onOpenChange" | "onClose" 
   children: ReactNode
   lang?: "fa" | "en"
   footer?: ReactNode
-  surface?: "glass" | "glass-transparent"
   variant?: ContainerVariant
   animateSize?: boolean
   bodyKey?: Key
@@ -30,7 +29,6 @@ export function ProfileModal({
   children,
   footer,
   lang = "fa",
-  surface = "glass-transparent",
   variant = "container_compact_6xl",
   animateSize = false,
   bodyKey,
@@ -47,8 +45,8 @@ export function ProfileModal({
       classNames={{
         wrapper: "profile-modal__viewport",
         backdrop: "profile-modal__backdrop",
-        base: `${surface} modal_container ${variant} profile-modal`,
-        header: "profile-modal__title",
+        base: `glass-transparent modal_container ${variant} profile-modal`,
+        header: "modal-heading__title",
         body: "container__body container-scroll-viewport profile-modal__body custom-scrollbar scrollbar-inline-start",
         footer: "container__footer profile-modal__footer ui-button-row",
       }}>
@@ -56,12 +54,11 @@ export function ProfileModal({
         style={dialogTimingStyle} className={`ui-surface-enter${headerNavigationRef ? " profile-modal--with-navigation" : ""}`}>
         {(onClose) => (
           <>
-            <div className="container__header profile-modal__header">
+            <div className="container__header modal-heading">
               <ModalHeader><h2>{title}</h2></ModalHeader>
-              <CloseButton size="var(--control-height)" inset className="profile-modal__close"
-                aria-label={lang === "fa" ? "بستن" : "Close"} onClick={onClose} />
-              {headerNavigationRef && <div className="profile-modal__navigation" ref={headerNavigationRef} />}
+              <ModalCloseButton aria-label={lang === "fa" ? "بستن" : "Close"} onClick={onClose} />
             </div>
+            {headerNavigationRef && <div className="profile-modal__navigation" ref={headerNavigationRef} />}
             <ProfileModalBody resize={animateSize} pending={contentPending} contentKey={bodyKey} estimatedBodySize={estimatedBodySize}>
               {children}
             </ProfileModalBody>

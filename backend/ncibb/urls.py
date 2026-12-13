@@ -17,6 +17,7 @@ urlpatterns = [
     path('api/core/', include('core.urls')),
     path('api/datasaz/', include('datasaz.urls')),
     path('api/datayab/', include('datayab.urls')),
+    path('api/atlas/', include('atlas.urls')),
 ]
 
 # In production, serve the React SPA for any non-API route

@@ -18,7 +18,11 @@
 .grid_container { display: grid; }
 .card_container { inline-size: 100%; }
 
-.modal_container { isolation: isolate; }
+.modal_container {
+  isolation: isolate;
+  padding-block: min(var(--container-padding), var(--spacing-md));
+  gap: min(var(--container-padding), var(--spacing-sm));
+}
 
 /* Put a hard clip on the part whose contents must follow the curve. */
 .container__clip {
@@ -99,11 +103,44 @@
   flex-shrink: 0;
 }
 
+.modal_container > .modal-heading {
+  display: grid;
+  grid-template-columns: var(--button-height-mini) minmax(0, 1fr) var(--button-height-mini);
+  gap: var(--spacing-xs);
+}
+
+.modal-heading > .modal-heading__title {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  min-inline-size: 0;
+  padding: 0;
+  text-align: center;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-control-emphasis);
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.modal-heading > .ui-modal-close-button {
+  position: relative;
+  z-index: 1;
+  grid-column: 3;
+  grid-row: 1;
+  place-self: center;
+  /* The painted circle sizes the header. The larger target extends into its clearance. */
+  margin: calc((var(--button-height-mini) - var(--control-height)) / 2);
+}
+
+.modal-heading--close-start > .ui-modal-close-button { grid-column: 1; }
+
+.modal_container > .container__body:empty { display: flex; }
+
 .modal_container > .container__body {
   flex: 0 1 auto;
-  min-block-size: 0;
-  overflow: auto;
   --container-scroll-clearance: var(--spacing-xs);
+  min-block-size: calc(3lh + 2 * var(--container-scroll-clearance));
+  overflow: auto;
   padding-block: var(--container-scroll-clearance);
   margin-block: calc(-1 * var(--container-scroll-clearance));
 }

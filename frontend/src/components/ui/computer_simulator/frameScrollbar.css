@@ -1,0 +1,21 @@
+@supports (-moz-appearance: none) {
+  :where(*) {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(118 118 118) rgb(127 127 127 / 0.16);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background-color: rgb(127 127 127 / 0.16);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgb(118 118 118);
+}

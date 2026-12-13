@@ -1,0 +1,181 @@
+.computer-simulator-host {
+  display: block;
+  position: relative;
+  inset: auto;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
+}
+
+.card_container.computer-simulator {
+  --container-padding: var(--container-radius);
+  block-size: var(--computer-simulator-height, min(48rem, 80dvh));
+  overscroll-behavior: contain;
+}
+
+.computer-simulator > .container__body,
+.computer-simulator__display {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.computer-simulator__display {
+  position: relative;
+}
+
+[data-fixed-ratio="true"] > .computer-simulator {
+  block-size: auto;
+}
+
+[data-fixed-ratio="true"] > .computer-simulator .computer-simulator__display {
+  flex: none;
+  aspect-ratio: var(--simulator-display-ratio);
+}
+
+.computer-simulator__screen {
+  --scrollbar-size: var(--spacing-sm);
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--color-gray1);
+}
+
+.computer-simulator__frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.computer-simulator__screen[data-desktop-frame="true"] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-desktop-frame="true"] > .computer-simulator__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  inline-size: var(--simulator-frame-width);
+  block-size: calc(var(--simulator-frame-width) / var(--simulator-display-ratio));
+  transform: scale(var(--simulator-frame-scale, 1));
+  transform-origin: top left;
+}
+
+.computer-simulator__control-track {
+  position: absolute;
+  inset-inline: var(--container-padding);
+  inset-block-start: var(--container-padding);
+  z-index: 2;
+}
+
+.computer-simulator__fullscreen {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--control-touch-target);
+  block-size: var(--control-touch-target);
+  translate: -50% -50%;
+  border-radius: var(--border-radius-circle);
+  color: var(--color-gray12);
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.computer-simulator__fullscreen:active { cursor: grabbing; }
+
+.computer-simulator__fullscreen:focus-visible {
+  outline: var(--border-width-normal) solid var(--color-blue);
+  outline-offset: var(--spacing-xs);
+}
+
+.computer-simulator__fullscreen svg {
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
+  pointer-events: none;
+}
+
+.computer-simulator__prompt-layer {
+  position: absolute;
+  inset: var(--spacing-md);
+  inset-block-start: calc(var(--container-padding) + var(--control-touch-target) / 2);
+  z-index: 1;
+  display: grid;
+  align-items: safe center;
+  justify-items: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.computer-simulator__screen[inert] {
+  filter: brightness(0.82);
+}
+
+.computer-simulator__prompt {
+  gap: var(--spacing-sm);
+  inline-size: min(100%, 20rem);
+  color: var(--color-gray12);
+  font-family: var(--font-family-control);
+  font-size: var(--font-size-control-sm);
+  line-height: var(--line-height-normal);
+}
+
+.computer-simulator-host:modal {
+  position: fixed;
+  inset: 0;
+  block-size: 100dvh;
+}
+
+.computer-simulator-host:modal::backdrop {
+  background: var(--color-gray1);
+}
+
+:root:has(.computer-simulator-host:modal) {
+  overflow: hidden;
+}
+
+:is(.computer-simulator-presentation:fullscreen, .computer-simulator-host:modal > .computer-simulator-presentation) {
+  --simulator-fullscreen-top: env(safe-area-inset-top, 0px);
+  --simulator-fullscreen-bottom: env(safe-area-inset-bottom, 0px);
+  --simulator-fullscreen-height: calc(100dvh - var(--simulator-fullscreen-top) - var(--simulator-fullscreen-bottom));
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100dvh;
+  padding: var(--simulator-fullscreen-top) env(safe-area-inset-right, 0px)
+    var(--simulator-fullscreen-bottom) env(safe-area-inset-left, 0px);
+  background-color: var(--color-gray1);
+}
+
+:is(.computer-simulator-presentation:fullscreen, .computer-simulator-host:modal > .computer-simulator-presentation) > .computer-simulator {
+  --container-padding: 0px;
+  block-size: var(--simulator-fullscreen-height);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:is(.computer-simulator-presentation:fullscreen, .computer-simulator-host:modal > .computer-simulator-presentation) > .computer-simulator::before {
+  display: none;
+}
+
+:is(.computer-simulator-presentation:fullscreen, .computer-simulator-host:modal > .computer-simulator-presentation) .computer-simulator__control-track {
+  --simulator-control-inset: calc(var(--control-touch-target) / 2 + var(--spacing-sm));
+  inset-inline: var(--simulator-control-inset);
+  inset-block-start: var(--simulator-control-inset);
+}
+
+:is(.computer-simulator-presentation:fullscreen, .computer-simulator-host:modal > .computer-simulator-presentation)[data-fixed-ratio="true"] > .computer-simulator {
+  inline-size: min(100%, calc(var(--simulator-fullscreen-height) * var(--simulator-display-ratio)));
+  block-size: auto;
+}

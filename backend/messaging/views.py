@@ -110,7 +110,7 @@ def ticket_assignees_view(request):
     if not is_support(request.user):
         raise PermissionDenied()
     search = " ".join(request.query_params.get("search", "")[:120].split())
-    return Response(ticket_assignees(search))
+    return Response(ticket_assignees(request.user, search))
 
 
 @api_view(["PATCH"])

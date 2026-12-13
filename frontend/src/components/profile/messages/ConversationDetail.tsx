@@ -133,7 +133,7 @@ export function ConversationDetail({
     </div>
   )
   return (
-    <GlassCard variant="container_compact_3xl" className={`account-messages__detail ui-fade-in${expanded ? " account-messages__detail--expanded" : ""}`}
+    <GlassCard variant="container_compact_6xl" className={`account-messages__detail ui-fade-in${expanded ? " account-messages__detail--expanded" : ""}`}
       heading={displayHeader}
       footer={thread.data?.can_reply && (
         <ReplyComposer inputRef={input} draft={draft} expanded={expanded} onExpand={setExpanded}

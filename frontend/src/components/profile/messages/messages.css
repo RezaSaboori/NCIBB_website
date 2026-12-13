@@ -60,7 +60,7 @@
 
 .account-messages__panel-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(max-content, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
   gap: var(--spacing-xs);
   width: 100%;
@@ -73,6 +73,7 @@
   font-size: var(--font-size-control-sm);
   font-weight: var(--font-weight-control-label);
   line-height: var(--line-height-normal);
+
 }
 .account-messages__detail-heading :is(.account-messages__counterpart, .account-messages__subject) {
   font-size: var(--font-size-control);
@@ -87,6 +88,9 @@
   color: var(--color-gray10);
 }
 .account-messages__subject { text-align: center; }
+.account-messages__subject .ui-scroll-text:not([data-scroll-overflow="true"]) .ui-scroll-text__label {
+  text-align: center;
+}
 .account-messages__subject-label { display: none; }
 .account-messages__heading-actions {
   display: flex;

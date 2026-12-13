@@ -7,15 +7,6 @@
   z-index: 1000000;
 }
 
-.auth-modal-header { justify-content: space-between; }
-
-.auth-modal-title {
-  flex: 1;
-  text-align: right;
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-}
-
 /* ── Custom pill tab bar ── */
 
 .auth-modal-tablist {

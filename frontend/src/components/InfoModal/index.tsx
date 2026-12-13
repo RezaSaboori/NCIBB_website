@@ -9,7 +9,7 @@ import {
 } from "@heroui/react"
 import { DatabaseInfo, DataType } from "../../types/database"
 import { Icon } from "@iconify/react"
-import { CloseButton } from "@/components/ui/iconButtons"
+import { ModalCloseButton } from "@/components/ui/iconButtons"
 import "./InfoModal.css"
 
 interface InfoModalProps {
@@ -154,16 +154,16 @@ export const InfoModal: React.FC<InfoModalProps> = ({
       hideCloseButton
       classNames={{
         backdrop: "bg-gray6/70 backdrop-opacity-95",
-        base: "glass-transparent modal_container container_standard_6xl info-modal w-full max-w-5xl",
+        base: "glass-transparent modal_container container_compact_6xl info-modal w-full max-w-5xl",
         header: "container__header",
         body: "container__body container-scroll-viewport custom-scrollbar",
         footer: "container__footer",
       }}
     >
       <ModalContent>
-        <ModalHeader className="info-modal__header force-ltr">
-          <span>{database.name}</span>
-          <CloseButton size="var(--spacing-3xl)" aria-label="بستن" onClick={onClose} />
+        <ModalHeader className="container__header modal-heading" dir="ltr">
+          <span className="modal-heading__title">{database.name}</span>
+          <ModalCloseButton aria-label="بستن" onClick={onClose} />
         </ModalHeader>
         <ModalBody>
           <div className="container-scroll-inset info-modal__grid">

@@ -128,7 +128,7 @@ Every endpoint below uses an authenticated JWT and the `/api/messaging/` prefix.
 | `POST threads/{id}/messages/` | Accepts `content` and an optional `reply_to_id`. Returns the new message with HTTP 201. |
 | `POST threads/{id}/read/` | Accepts `through` as a message ID from the same thread. Writes receipts for incoming messages at or below that ID and returns HTTP 204. |
 | `POST threads/{id}/forward/` | Accepts compose fields and one to ten `message_ids` from the source thread. `content` is an optional note. Returns a new thread with HTTP 201. |
-| `GET ticket-assignees/` | Support-only. Optional `search`. Returns up to 25 eligible agents as `{id, name}`. |
+| `GET ticket-assignees/` | Support-only. Optional `search`. Returns up to 25 eligible agents other than the signed-in user as `{id, name}`. |
 | `PATCH threads/{id}/ticket/` | Support-only. Accepts `status` or ownership fields, or both. An ownership change sends both `assignee_id` and `expected_assignee_id`, each a positive integer or null. Returns the updated thread. |
 | `GET stats/` | Returns the current user's message and notification counts, including `unread_count`. The profile dashboard uses this count. |
 

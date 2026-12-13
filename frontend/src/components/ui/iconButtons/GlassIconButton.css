@@ -25,6 +25,16 @@
   --glass-icon-button-surface-size: calc(var(--glass-icon-button-diameter) - 2 * var(--spacing-xs));
 }
 
+.ui-glass-icon-button[data-icon-density="mini"] {
+  --glass-icon-button-surface-size: var(--button-height-mini);
+  --glass-icon-button-glyph-size: var(--spacing-md);
+}
+
+.ui-glass-icon-button[data-icon-density="micro"] {
+  --glass-icon-button-surface-size: var(--button-icon-surface-micro);
+  --glass-icon-button-glyph-size: calc(var(--button-icon-surface-micro) * 0.6);
+}
+
 .ui-glass-icon-button__inset {
   display: grid;
   place-items: center;
@@ -49,6 +59,13 @@
 .ui-glass-icon-button:focus-visible {
   outline: var(--border-width-normal) solid var(--color-blue);
   outline-offset: var(--border-width-normal);
+}
+
+.ui-glass-icon-button[data-icon-density="mini"]:focus-visible { outline: none; }
+
+.ui-glass-icon-button[data-icon-density="mini"]:focus-visible > .ui-glass-icon-button__inset {
+  outline: var(--border-width-normal) solid var(--color-blue);
+  outline-offset: var(--border-width-thin);
 }
 
 .ui-glass-icon-button:not(:disabled):active { scale: 0.96; }

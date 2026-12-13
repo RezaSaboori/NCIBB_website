@@ -25,10 +25,11 @@ def support_agents():
     ).distinct()
 
 
-def ticket_assignees(search):
+def ticket_assignees(actor, search):
+    other_agents = support_agents().exclude(pk=actor.pk)
     return [
         {"id": user.pk, "name": recipient_label(user)}
-        for user in search_recipients(support_agents(), search).order_by("first_name", "last_name", "pk")[:25]
+        for user in search_recipients(other_agents, search).order_by("first_name", "last_name", "pk")[:25]
     ]
 
 

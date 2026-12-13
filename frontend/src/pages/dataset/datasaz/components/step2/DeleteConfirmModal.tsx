@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
-import { CloseButton } from "@/components/ui/iconButtons";
+import { ModalCloseButton } from "@/components/ui/iconButtons";
 import "@/components/ui/GlassButton.css";
 import "@/components/ui/ConfirmDialog.css";
 
@@ -43,15 +43,13 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
       onClick={(event) => { if (event.target === event.currentTarget) onCancel(); }}
       onCancel={(event) => { event.preventDefault(); onCancel(); }}
     >
-      <div className="glass modal_container container_compact_6xl confirm-dialog" dir="ltr" lang="en">
+      <div className="glass-transparent modal_container container_compact_6xl confirm-dialog" dir="ltr" lang="en">
         {/* Header */}
-        <div className="container__header confirm-dialog__header">
-          <h2 id={titleId} className="confirm-dialog__title">
+        <div className="container__header modal-heading">
+          <h2 id={titleId} className="modal-heading__title confirm-dialog__title">
             Confirm Delete
           </h2>
-          <CloseButton
-            size="var(--control-height)"
-            inset
+          <ModalCloseButton
             aria-label="Close"
             onClick={onCancel}
           />

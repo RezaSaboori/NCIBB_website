@@ -262,7 +262,6 @@ export const DropdownInput = forwardRef<HTMLButtonElement, SingleDropdownProps |
                   <div key={option.value} id={`${listId}-${index}`} role="option" aria-selected={selected} aria-disabled={option.disabled} data-active={index === activeIndex || undefined}
                     className={`ui-dropdown__item${style}`} onMouseEnter={() => !option.disabled && setActiveValue(option.value)}
                     onMouseDown={(event) => event.preventDefault()} onClick={() => select(option)}>
-                    <span className="ui-dropdown__check" aria-hidden="true">{selected ? "✓" : ""}</span>
                     {option.label}
                   </div>
                 )

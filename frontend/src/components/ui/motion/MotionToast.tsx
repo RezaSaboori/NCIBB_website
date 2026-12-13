@@ -36,11 +36,11 @@ export const MotionToast = forwardRef<HTMLLIElement, MotionToastProps>(
         <div className="glass container container_compact_xl ui-toast__surface" data-tone={tone}>
           <svg className="ui-toast__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="11" />
             <path d={tone === "success" ? "m8 12 2.5 2.5L16 9" : "M12 8v4m0 4h.01"} />
           </svg>
           <p dir="auto">{message}</p>
-          <CloseButton size="var(--spacing-xl)" className="ui-glass-icon-button--touch" disabled={!isPresent}
+          <CloseButton density="mini" className="ui-toast__close" disabled={!isPresent}
             aria-label="بستن اعلان" onClick={() => onDismiss(id)} />
         </div>
       </motion.li>
