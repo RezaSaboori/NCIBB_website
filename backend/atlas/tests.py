@@ -1,14 +1,20 @@
+import base64
 import gzip
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import httpx
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import AccessToken
 
+from apps.user_management.models import PlatformRoleAssignment, Role
+
 from .session import COOKIE_NAME
 from .ui_assets import ATLAS_BUNDLE_PATH
+from .upstream import _create_client
 
 
 class AtlasGatewayTests(TestCase):
@@ -16,6 +22,7 @@ class AtlasGatewayTests(TestCase):
         self.user = get_user_model().objects.create_user(
             username="atlas-check", email="atlas-check@example.test", password="test-password",
         )
+        PlatformRoleAssignment.objects.create(user=self.user, role=Role.objects.get(scope="platform", code="user"))
         self.client = APIClient()
 
     def open_session(self):
@@ -71,6 +78,36 @@ class AtlasGatewayTests(TestCase):
         response = self.open_session()
         self.assertEqual(response.status_code, 503)
         self.assertNotIn(COOKIE_NAME, response.cookies)
+
+    def test_upstream_authenticates_readiness_and_proxy_requests(self):
+        requests = []
+        expected_auth = "Basic " + base64.b64encode(b"rhi:test-atlas-password").decode("ascii")
+
+        def service(request):
+            requests.append(request.url.path)
+            self.assertEqual(request.headers["Authorization"], expected_auth)
+            self.assertNotIn("Cookie", request.headers)
+            return httpx.Response(200, json={"sourceKey": "RHI"})
+
+        with TemporaryDirectory() as directory:
+            password_file = Path(directory) / "atlas-password"
+            password_file.write_text("test-atlas-password\n", encoding="utf-8")
+            with override_settings(
+                ATLAS_SERVICE_ORIGIN="http://atlas.test",
+                ATLAS_SERVICE_USERNAME="rhi",
+                ATLAS_SERVICE_PASSWORD_FILE=password_file,
+            ), _create_client(transport=httpx.MockTransport(service)) as client, patch(
+                "atlas.upstream._client", client,
+            ):
+                self.assertEqual(self.open_session().status_code, 200)
+                response = self.client.get(
+                    "/api/atlas/WebAPI/source/RHI",
+                    HTTP_AUTHORIZATION="Bearer private",
+                )
+                self.assertEqual(response.json(), {"sourceKey": "RHI"})
+                self.assertNotIn("Authorization", response.headers)
+
+        self.assertEqual(requests, ["/atlas/", "/WebAPI/info", "/WebAPI/source/RHI"])
 
     def test_ui_uses_the_precompressed_bundle_with_private_caching(self):
         compressed = gzip.compress(b"atlas javascript")

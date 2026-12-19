@@ -24,9 +24,9 @@
 .ui-toast[aria-hidden="true"] { pointer-events: none; }
 
 .ui-toast__surface.glass {
-  --toast-control-inset: calc((var(--control-height) - var(--button-height-mini)) / 2);
+  --toast-control-inset: calc((var(--control-height) - var(--button-height-micro)) / 2);
   display: grid;
-  grid-template-columns: var(--button-height-mini) minmax(0, 1fr) var(--button-height-mini);
+  grid-template-columns: var(--button-height-micro) minmax(0, 1fr) var(--button-height-micro);
   gap: var(--toast-control-inset);
   padding: calc(var(--spacing-sm) + var(--spacing-xs));
   align-items: center;
@@ -38,7 +38,7 @@
 
 .ui-toast:not([aria-hidden="true"]) .ui-toast__surface { pointer-events: auto; }
 .ui-toast__surface p { min-inline-size: 0; overflow-wrap: anywhere; text-align: start; }
-.ui-toast__icon { inline-size: var(--button-height-mini); block-size: var(--button-height-mini); color: var(--color-green); }
+.ui-toast__icon { inline-size: var(--button-height-micro); block-size: var(--button-height-micro); color: var(--color-green); }
 .ui-toast__close { margin: calc(-1 * var(--toast-control-inset)); place-self: center; }
 .ui-toast__surface[data-tone="error"] .ui-toast__icon { color: var(--color-red); }
 

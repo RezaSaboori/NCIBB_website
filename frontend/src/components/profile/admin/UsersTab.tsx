@@ -1,3 +1,4 @@
+import { TablePanelHeading } from "@/components/ui/tables/TablePanelHeading"
 import { SearchInput, SelectInput } from "@/components/ui/inputs"
 import { GlassButton } from "@/components/ui/GlassButton"
 import { useCallback, useId, useState } from "react"
@@ -10,8 +11,8 @@ import { PageControls } from "../shared/PageControls"
 import { useAccountQuery } from "../shared/useAccountQuery"
 import { UserDetailDialog } from "./UserDetailDialog"
 
-export function UsersTab({ viewerId, initialStatus = "", onAccessChanged }: {
-  viewerId: number; initialStatus?: string; onAccessChanged: () => void
+export function UsersTab({ viewerId, canEditAccess, initialStatus = "", onAccessChanged }: {
+  viewerId: number; canEditAccess: boolean; initialStatus?: string; onAccessChanged: () => void
 }) {
   const filterId = useId()
   const [search, setSearch] = useState("")
@@ -23,22 +24,25 @@ export function UsersTab({ viewerId, initialStatus = "", onAccessChanged }: {
   const roles = useAccountQuery(accountApi.allRoles)
   const columns: GlassTableColumn<DirectoryUser>[] = [
     { key: "identity", label: "نام و ایمیل", render: (user) => <><strong>{accountName(user)}</strong><br /><bdi>{user.email}</bdi></> },
-    { key: "roles", label: "نقش‌ها", render: (user) => user.roles.map((item) => item.label).join("، ") },
-    { key: "groups", label: "گروه‌ها", render: (user) => user.groups.map((item) => item.name).join("، ") || "—" },
-    { key: "status", label: "وضعیت", render: (user) => user.is_active ? "فعال" : "غیرفعال" },
-    { key: "credit", label: "Beat Coin", render: (user) => formatCoins(user.balance) },
-    { key: "action", label: "جزئیات", render: (user) => (
-      <GlassButton size="sm" aria-label={`جزئیات ${accountName(user)}`}
+    { key: "roles", label: "نقش‌ها", width: "22%", render: (user) => user.roles.map((item) => item.label).join("، ") },
+    { key: "groups", label: "گروه‌ها", width: "19%", render: (user) => user.groups.map((item) => item.name).join("، ") || "—" },
+    { key: "status", label: "وضعیت", width: "11%", render: (user) => user.is_active ? "فعال" : "غیرفعال" },
+    { key: "credit", label: "Beat Coin", width: "11%", render: (user) => formatCoins(user.balance) },
+    { key: "action", label: "جزئیات", width: "13%", align: "center", action: true, render: (user) => (
+      <GlassButton density="mini" aria-label={`جزئیات ${accountName(user)}`}
         onPress={() => setDetail((current) => ({ id: user.id, title: accountName(user), isOpen: true, visit: (current?.visit ?? 0) + 1 }))}>مشاهده</GlassButton>
     ) },
   ]
   return (
     <div className="account-workspace__stack">
-      <h1>کاربران</h1>
-      <GlassTable label="کاربران" rows={users.data?.results ?? []} columns={columns} rowKey={(user) => user.id}
+      <GlassTable label="کاربران" minTableWidth="43rem" variant="container_standard_6xl" rows={users.data?.results ?? []} columns={columns} rowKey={(user) => user.id}
         controls={<>
+          <TablePanelHeading>
+            <h1>کاربران</h1>
+            <SearchInput className="ui-input-shell--persian" inputProps={{ id: `${filterId}-search`, type: "search", "aria-label": "جستجوی کاربران" }}
+              value={search} onChange={(value) => { setSearch(value); setPage(1) }} placeholder="نام، ایمیل یا نام کاربری" />
+          </TablePanelHeading>
           <div className="account-workspace__form account-workspace__fields">
-            <label htmlFor={`${filterId}-search`}>جستجو<SearchInput className="ui-input-shell--persian" inputProps={{ id: `${filterId}-search`, type: "search" }} value={search} onChange={(value) => { setSearch(value); setPage(1) }} placeholder="نام، ایمیل یا نام کاربری" /></label>
             <label htmlFor={`${filterId}-role`}>نقش<SelectInput id={`${filterId}-role`} value={role} onChange={(value) => { setRole(value); setPage(1) }} options={[
               { value: "", label: "همه نقش‌ها" },
               ...(roles.data ?? []).filter((item) => item.scope === "platform").map((item) => ({ value: item.code, label: item.label })),
@@ -52,7 +56,7 @@ export function UsersTab({ viewerId, initialStatus = "", onAccessChanged }: {
         footer={<PageControls data={users.data} page={page} onPage={setPage} />}
         empty={users.data && <p>کاربری یافت نشد.</p>}
       />
-      {detail && <UserDetailDialog key={detail.visit} id={detail.id} initialTitle={detail.title} roles={roles} viewerId={viewerId} isOpen={detail.isOpen}
+      {detail && <UserDetailDialog key={detail.visit} id={detail.id} initialTitle={detail.title} roles={roles} canEditAccess={canEditAccess} viewerId={viewerId} isOpen={detail.isOpen}
         onClose={() => setDetail((current) => current && { ...current, isOpen: false })}
         onUpdated={() => {
           void users.refresh()

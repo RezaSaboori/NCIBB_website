@@ -16,11 +16,12 @@ import { ProfileModal } from "../shared/ProfileModal"
 import { UserAccountSection } from "./UserAccountSection"
 import { UserAuditSection, UserLedgerSection, UserMessagesSection, UserProjectsSection } from "./UserDetailSections"
 
-export function UserDetailDialog({ id, initialTitle, roles, viewerId, isOpen, onClose, onUpdated }: {
+export function UserDetailDialog({ id, initialTitle, roles, viewerId, canEditAccess, isOpen, onClose, onUpdated }: {
   id: number
   initialTitle: string
   roles: Pick<ReturnType<typeof useAccountQuery<Role[]>>, "data" | "loading" | "error" | "refresh">
   viewerId: number
+  canEditAccess: boolean
   isOpen: boolean
   onClose: () => void
   onUpdated: () => void
@@ -51,6 +52,7 @@ export function UserDetailDialog({ id, initialTitle, roles, viewerId, isOpen, on
 
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (!canEditAccess || saving) return
     setSaving(true)
     setError("")
     setStatus("")
@@ -74,7 +76,7 @@ export function UserDetailDialog({ id, initialTitle, roles, viewerId, isOpen, on
         <GlassTabs aria-label="جزئیات کاربر" railTarget={tabRail} animatePanel
           selectedKey={selectedTab} onSelectionChange={(key) => setSelectedTab(String(key))}>
           <Tab key="account" title="حساب">
-            <UserAccountSection user={user} roles={roles.data?.filter((role) => role.scope === "platform" && role.code !== "user")}
+            <UserAccountSection user={user} canEditAccess={canEditAccess} roles={roles.data?.filter((role) => role.scope === "platform")}
               active={active} selectedRoles={roleIds} saving={saving} onActiveChange={setActive}
               onRolesChange={setRoleIds} onSave={save}
               accessFeedback={<AccountStatus loading={roles.loading} error={roles.error} retry={roles.refresh} />}
@@ -88,14 +90,14 @@ export function UserDetailDialog({ id, initialTitle, roles, viewerId, isOpen, on
           <Tab key="wallet" title="اعتبار">
             <div className="account-workspace__stack">
               <WalletBalanceCards wallet={user.wallet} />
-              <GlassCard variant="container_compact_3xl" heading={<h3>تنظیم موجودی حساب</h3>}>
+              {canEditAccess && <GlassCard variant="container_compact_3xl" heading={<h3>تنظیم موجودی حساب</h3>}>
                 <AdjustmentForm save={(data) => accountApi.adjustUser(id, data)} onSaved={() => {
                   setLedgerRevision((value) => value + 1)
                   void detail.refresh()
                   onUpdated()
                   if (viewerId === id) void dispatch(fetchWallet())
                 }} />
-              </GlassCard>
+              </GlassCard>}
               <UserLedgerSection id={id} revision={ledgerRevision} />
             </div>
           </Tab>

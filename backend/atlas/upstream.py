@@ -1,8 +1,10 @@
 from http.cookiejar import CookieJar, DefaultCookiePolicy
+from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 import httpx
 from django.conf import settings
+from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpResponse, JsonResponse
 from django.urls import reverse
 from django.utils.cache import patch_vary_headers
@@ -14,14 +16,30 @@ SERVICE_PATHS = {"ui": "/atlas/", "webapi": "/WebAPI/"}
 REQUEST_HEADERS = ("Accept", "Content-Type", "Range")
 RESPONSE_HEADERS = ("Content-Type", "Content-Disposition", "Content-Range", "Accept-Ranges")
 
-# The browser loads hundreds of small Atlas assets. Reuse loopback connections
-# across requests while keeping the upstream client free of session cookies.
-_client = httpx.Client(
-    base_url=settings.ATLAS_SERVICE_ORIGIN,
-    timeout=100,
-    trust_env=False,
-    cookies=CookieJar(policy=DefaultCookiePolicy(allowed_domains=())),
-)
+def _create_client(transport=None):
+    username = settings.ATLAS_SERVICE_USERNAME
+    password_file = settings.ATLAS_SERVICE_PASSWORD_FILE
+    auth = None
+    if username or password_file:
+        if not username or not password_file:
+            raise ImproperlyConfigured("Set both ATLAS_SERVICE_USERNAME and ATLAS_SERVICE_PASSWORD_FILE.")
+        password = Path(password_file).read_text(encoding="utf-8").rstrip("\r\n")
+        if not password:
+            raise ImproperlyConfigured("ATLAS_SERVICE_PASSWORD_FILE must contain a password.")
+        auth = httpx.BasicAuth(username, password)
+
+    return httpx.Client(
+        base_url=settings.ATLAS_SERVICE_ORIGIN,
+        auth=auth,
+        timeout=100,
+        trust_env=False,
+        cookies=CookieJar(policy=DefaultCookiePolicy(allowed_domains=())),
+        transport=transport,
+    )
+
+
+# Reuse connections across Atlas asset requests without retaining upstream cookies.
+_client = _create_client()
 
 
 def atlas_is_ready():

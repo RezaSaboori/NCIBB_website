@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
-from .access import GROUP_CAPABILITIES, PUBLIC_CAPABILITIES, group_summary, role_summary
+from .access import group_summary, role_summary
+from .permission_catalog import PERMISSIONS
 from .models import AuditEvent, GroupMembership, Role, UserGroup
 
 
@@ -17,12 +18,12 @@ class RoleSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         scope = attrs.get("scope", getattr(self.instance, "scope", None))
-        codes = attrs.get("capabilities", getattr(self.instance, "capabilities", []))
-        allowed = PUBLIC_CAPABILITIES if scope == Role.Scope.PLATFORM else GROUP_CAPABILITIES
-        if set(codes) - allowed.keys():
-            raise serializers.ValidationError({"capabilities": "Unknown or reserved permission."})
-        if self.instance and (scope != self.instance.scope or attrs.get("code", self.instance.code) != self.instance.code):
+        code = attrs.get("code", getattr(self.instance, "code", None))
+        if self.instance and (scope != self.instance.scope or code != self.instance.code):
             raise serializers.ValidationError({"code": "Role code and scope are permanent."})
+        if "capabilities" in attrs and scope:
+            if set(attrs["capabilities"]) - PERMISSIONS[scope].keys():
+                raise serializers.ValidationError({"capabilities": "Permission does not belong to this role scope."})
         return attrs
 
 
@@ -56,8 +57,7 @@ class UserDirectorySerializer(serializers.Serializer):
     balance = serializers.SerializerMethodField()
 
     def get_roles(self, user):
-        roles = [role_summary(assignment.role) for assignment in user.platform_roles.all()]
-        roles.insert(0, {"id": None, "code": "user", "label": "کاربر"})
+        roles = [role_summary(item.role) for item in user.platform_roles.all() if item.role.scope == Role.Scope.PLATFORM]
         if user.is_superuser and not any(role["code"] == "admin" for role in roles):
             roles.append({"id": None, "code": "admin", "label": "مدیر سامانه"})
         return roles
@@ -76,7 +76,7 @@ class UserDirectorySerializer(serializers.Serializer):
 
 class AccountAccessSerializer(serializers.Serializer):
     roles = serializers.PrimaryKeyRelatedField(
-        many=True, queryset=Role.objects.filter(scope=Role.Scope.PLATFORM).exclude(code="user"),
+        many=True, queryset=Role.objects.filter(scope=Role.Scope.PLATFORM),
         required=False,
     )
     is_active = serializers.BooleanField(required=False)

@@ -8,6 +8,9 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
+from apps.user_management.access import has_capability
+from apps.user_management.permission_catalog import ATLAS
+
 from .session import has_atlas_session, set_atlas_session
 from .ui_assets import ATLAS_BUNDLE_PATH
 from .upstream import atlas_is_ready, forward_atlas_request, valid_path
@@ -18,6 +21,8 @@ from .upstream import atlas_is_ready, forward_atlas_request, valid_path
 @authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
 def session(request):
+    if not has_capability(request.user, ATLAS):
+        return Response({"detail": "دسترسی به اطلس مجاز نیست."}, status=403)
     if not atlas_is_ready():
         return Response({"detail": "اطلس موقتاً در دسترس نیست."}, status=503)
     response = Response({"url": reverse("atlas:ui", kwargs={"path": ""})})

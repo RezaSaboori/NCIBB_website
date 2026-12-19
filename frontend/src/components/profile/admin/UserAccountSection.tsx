@@ -10,6 +10,7 @@ import "./UserAccountSection.css"
 
 interface UserAccountSectionProps {
   user: UserDetail
+  canEditAccess: boolean
   roles?: Role[]
   accessFeedback: ReactNode
   active: boolean
@@ -22,7 +23,7 @@ interface UserAccountSectionProps {
 }
 
 export function UserAccountSection({
-  user, roles, accessFeedback, active, selectedRoles, saving, onActiveChange, onRolesChange, onSave, saveFeedback,
+  user, canEditAccess, roles, accessFeedback, active, selectedRoles, saving, onActiveChange, onRolesChange, onSave, saveFeedback,
 }: UserAccountSectionProps) {
   return (
     <div className="profile-user-account">
@@ -35,10 +36,11 @@ export function UserAccountSection({
           ...(user.profile.job_title ? [{ label: "عنوان شغلی", value: user.profile.job_title }] : []),
           ...(user.profile.company ? [{ label: "سازمان", value: user.profile.company }] : []),
           ...(user.profile.department ? [{ label: "واحد", value: user.profile.department }] : []),
+          ...(!canEditAccess ? [{ label: "نقش‌ها", value: user.roles.map((role) => role.label).join("، ") }] : []),
           { label: "گروه‌ها", value: user.groups.map((group) => group.name).join("، ") || "—" },
         ]} />
       </GlassCard>
-      <form className="profile-user-account__form" onSubmit={onSave}>
+      {canEditAccess && <form className="profile-user-account__form" onSubmit={onSave}>
         <GlassCard variant="container_compact_3xl" heading={<h3>دسترسی حساب</h3>} footer={(
           <div className="profile-user-account__actions">
             <GlassSwitch label="حساب فعال" checked={active} onChange={(event) => onActiveChange(event.target.checked)} />
@@ -49,7 +51,7 @@ export function UserAccountSection({
           {roles && <RoleChoices className="profile-user-account__roles" label="نقش‌های سامانه" selected={selectedRoles} onChange={onRolesChange} roles={roles} />}
           {saveFeedback}
         </GlassCard>
-      </form>
+      </form>}
     </div>
   )
 }

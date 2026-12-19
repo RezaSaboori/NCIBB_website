@@ -67,7 +67,7 @@ export function CriteriaRuleSettings({ checked, onChange, onDelete }: {
           <div className="s2-rule-settings__body">
             <CriteriaRequiredControl checked={checked} onChange={onChange} />
             <GlassButton
-              density="compact"
+              density="mini"
               className="s2-rule-settings__delete"
               color="danger"
               isDisabled={!onDelete}

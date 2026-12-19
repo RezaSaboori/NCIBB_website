@@ -47,7 +47,7 @@ export const CriteriaButton: React.FC<CriteriaButtonProps> = ({
           action={isExpanded ? "minimize" : "expand"}
           size="var(--s2-criteria-action-target)"
           className="s2-criteria-icon"
-          density="micro"
+          density="nano"
           aria-label={`${isExpanded ? "Minimize" : "Expand"} ${label}`}
           aria-expanded={isExpanded}
           aria-controls={isExpanded ? `${id}-window` : undefined}
@@ -57,7 +57,7 @@ export const CriteriaButton: React.FC<CriteriaButtonProps> = ({
         <DeleteButton
           size="var(--s2-criteria-action-target)"
           className="s2-criteria-icon"
-          density="micro"
+          density="nano"
           aria-label={`Delete ${label}`}
           onClick={onDelete}
           disabled={!isSelected}

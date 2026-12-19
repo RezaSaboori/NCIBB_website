@@ -6,19 +6,12 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
-from apps.user_management.access import is_admin, is_support, mentor_contacts
-from apps.user_management.models import PlatformRoleAssignment
+from apps.user_management.access import active_platform_administrators, is_admin, is_support, mentor_contacts
 from .models import MessageThread, ThreadMessage, ThreadReadReceipt
 from .recipient_search import matches_recipient, recipient_label, search_recipients
 from .tickets import reopen_on_requester_reply, support_agents
 
 Route = MessageThread.Route
-
-
-def queue_users(code):
-    return PlatformRoleAssignment.objects.filter(
-        role__scope="platform", role__code=code, user__is_active=True
-    ).values("user_id")
 
 
 def readable_threads(user):
@@ -75,7 +68,7 @@ def available_destinations(user, search=""):
     peers = get_user_model().objects.filter(is_active=True).exclude(pk=user.pk)
     if admin or support:
         if support and not admin:
-            peers = peers.exclude(Q(is_superuser=True) | Q(pk__in=queue_users("admin")) | Q(pk__in=queue_users("support")))
+            peers = peers.exclude(Q(pk__in=active_platform_administrators().values("pk")) | Q(pk__in=support_agents().values("pk")))
         kind = "admin_direct" if admin else "support_direct"
         result.extend(
             {"kind": kind, "recipient": peer.pk, "label": recipient_label(peer)}

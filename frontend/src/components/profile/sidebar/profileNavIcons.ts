@@ -29,6 +29,9 @@ export const profileNavIcons = {
   atlas: outline(
     '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   ),
+  databaseReports: outline(
+    '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  ),
   support: outline(`
     <path d="M5 14v-3a7 7 0 0 1 14 0v5c0 2.5-1.5 4-4 4h-3"/>
     <rect x="3" y="11" width="5" height="6" rx="2"/>

@@ -321,12 +321,12 @@ export const DataCard: React.FC<DataCardProps> = ({ database }) => {
             href={reference}
             target="_blank"
             rel="noopener noreferrer"
-            data-control-size="compact"
+            data-control-size="mini"
             className="ui-glass-button ui-glass-button--inset"
           >
             <span className="ui-glass-button__inset blue-glass">درخواست داده</span>
           </a>
-          <GlassButton density="compact" onPress={() => setIsModalOpen(true)}>
+          <GlassButton density="mini" onPress={() => setIsModalOpen(true)}>
             اطلاعات بیشتر
           </GlassButton>
         </CardFooter>

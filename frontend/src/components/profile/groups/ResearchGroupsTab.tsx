@@ -9,8 +9,8 @@ type ResearchGroup = Awaited<ReturnType<typeof accountApi.researchGroups>>[numbe
 const columns: GlassTableColumn<ResearchGroup>[] = [
   { key: "group", label: "نام گروه", render: (group) => <strong>{group.name}</strong> },
   { key: "roles", label: "نقش‌ها", render: (group) => group.roles.map((role) => role.label).join("، ") || "—" },
-  { key: "contacts", label: "افراد مرتبط", render: (group) => group.contacts.length
-    ? <Link className="ui-glass-button ui-glass-button--inset" data-control-size="compact" to="/profile?tab=messages">
+  { key: "contacts", label: "افراد مرتبط", align: "center", action: true, render: (group) => group.contacts.length
+    ? <Link className="ui-glass-button ui-glass-button--inset" data-control-size="mini" to="/profile?tab=messages">
         <span className="ui-glass-button__inset glass">{group.contacts.map((contact) => contact.name).join("، ")}</span>
       </Link>
     : "—" },

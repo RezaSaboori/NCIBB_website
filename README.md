@@ -204,6 +204,8 @@ The `/api/projects/` collection supports GET and POST. Use GET, PATCH, and DELET
 
 ## Production configuration and rollout
 
+See the [RHI ATLAS integration guide](docs/atlas-rhi-integration.md) for private access and website rollout.
+
 Set `NCIBB_ENV=production`, a private `SECRET_KEY`, comma-separated `ALLOWED_HOSTS`, `PUBLIC_SITE_URL`, and `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, and `DB_PORT` in the service environment. Use a dedicated PostgreSQL database and database user. The Compose database uses PostgreSQL 16 for new development databases. For an existing older PostgreSQL volume, restore a backup into the upgraded instance. Set `TRUST_HTTPS_PROXY=1` only behind a proxy that strips and sets `X-Forwarded-Proto`. Serve the Vite build and media through that proxy, and route `/api/` and `/admin/` to Django. Configure SMTP using `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, and `DEFAULT_FROM_EMAIL`. Set `CACHE_URL` to a shared Redis instance in multi-worker deployments so rate limits have shared state.
 
 | Server setting | Example value |

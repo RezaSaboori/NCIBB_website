@@ -4,6 +4,10 @@ from django.core import signing
 from django.urls import reverse
 
 
+from apps.user_management.access import has_capability
+from apps.user_management.permission_catalog import ATLAS
+
+
 COOKIE_NAME = "ncibb_atlas_session"
 SESSION_SECONDS = 300
 
@@ -36,4 +40,5 @@ def has_atlas_session(request):
         user_id = signing.loads(cookie, salt=COOKIE_NAME, max_age=SESSION_SECONDS)
     except signing.BadSignature:
         return False
-    return get_user_model().objects.filter(pk=user_id, is_active=True).exists()
+    user = get_user_model().objects.filter(pk=user_id, is_active=True).first()
+    return user is not None and has_capability(user, ATLAS)

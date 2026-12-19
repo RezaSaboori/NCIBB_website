@@ -40,7 +40,7 @@ export const MotionToast = forwardRef<HTMLLIElement, MotionToastProps>(
             <path d={tone === "success" ? "m8 12 2.5 2.5L16 9" : "M12 8v4m0 4h.01"} />
           </svg>
           <p dir="auto">{message}</p>
-          <CloseButton density="mini" className="ui-toast__close" disabled={!isPresent}
+          <CloseButton density="micro" className="ui-toast__close" disabled={!isPresent}
             aria-label="بستن اعلان" onClick={() => onDismiss(id)} />
         </div>
       </motion.li>

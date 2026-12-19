@@ -10,9 +10,9 @@
 }
 
 :is(.s2-criteria-panel, .s2-criteria-description) {
-  --s2-criteria-action-size: var(--button-height-compact);
+  --s2-criteria-action-size: var(--button-height-mini);
   --s2-criteria-action-target: var(--s2-criteria-action-size);
-  --s2-criteria-icon-size: var(--button-icon-surface-micro);
+  --s2-criteria-icon-size: var(--button-icon-surface-nano);
   /* Adjacent hit areas divide the space between the painted circles. */
   --s2-criteria-group-action-gap: var(--spacing-xs);
   --s2-criteria-group-action-width: calc(var(--s2-criteria-icon-size) + var(--s2-criteria-group-action-gap));

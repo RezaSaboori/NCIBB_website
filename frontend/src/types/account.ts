@@ -13,6 +13,13 @@ export interface Role {
   capabilities: string[]
   builtin: boolean
 }
+export interface RolePermission {
+  code: string
+  label: string
+  description: string
+  scope: Role["scope"]
+}
+
 export type RoleSummary = Pick<Role, "code" | "label"> & { id: number | null }
 
 export interface AccountGroup {

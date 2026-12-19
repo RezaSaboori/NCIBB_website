@@ -120,7 +120,7 @@ export const CriteriaWindowRow: React.FC<CriteriaWindowRowProps> = ({
         <CriteriaRequiredControl checked={row.isRequired} onChange={changeRequired} />
         {canDelete && (
           <DeleteButton
-            density="micro"
+            density="nano"
             aria-label="Delete rule"
             className="s2-criteria-icon"
             size="var(--s2-criteria-action-target)"

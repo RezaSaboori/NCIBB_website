@@ -1,0 +1,43 @@
+.role-management__identity {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-xs);
+  overflow-wrap: anywhere;
+}
+
+.role-management__identity :is(bdi, span) {
+  color: var(--color-gray10);
+  font-size: var(--font-size-control-sm);
+}
+
+.role-management__permissions,
+.role-management__options {
+  display: grid;
+  gap: var(--spacing-md);
+  min-inline-size: 0;
+}
+
+.role-management__permissions legend {
+  margin-block-end: var(--spacing-sm);
+  font-weight: var(--font-weight-control-label);
+}
+
+.role-management__option {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-xs);
+  padding-block: var(--spacing-sm);
+  border-block-end: var(--ui-stroke);
+}
+
+.role-management__option .ui-glass-choice {
+  min-block-size: var(--control-touch-target);
+  padding-inline: var(--spacing-sm);
+}
+
+.role-management__selection {
+  color: var(--color-gray11);
+  font-size: var(--font-size-control-sm);
+  margin-inline-end: auto;
+}
+

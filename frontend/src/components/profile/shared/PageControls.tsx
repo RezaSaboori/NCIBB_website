@@ -5,9 +5,9 @@ export function PageControls({ data, page, onPage }: { data?: Page<unknown>; pag
   if (!data?.next && !data?.previous) return null
   return (
     <nav className="account-workspace__actions" aria-label="صفحه‌بندی">
-      <GlassButton size="sm" variant="flat" isDisabled={!data.previous} onPress={() => onPage(page - 1)}>قبلی</GlassButton>
+      <GlassButton density="mini" variant="flat" isDisabled={!data.previous} onPress={() => onPage(page - 1)}>قبلی</GlassButton>
       <span className="account-workspace__page-number">{new Intl.NumberFormat("fa-IR").format(page)}</span>
-      <GlassButton size="sm" variant="flat" isDisabled={!data.next} onPress={() => onPage(page + 1)}>بعدی</GlassButton>
+      <GlassButton density="mini" variant="flat" isDisabled={!data.next} onPress={() => onPage(page + 1)}>بعدی</GlassButton>
     </nav>
   )
 }

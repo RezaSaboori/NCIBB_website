@@ -51,7 +51,7 @@
 }
 
 .footer-newsletter-field .footer-newsletter-submit {
-  --glass-button-padding-inline: var(--button-padding-inline-compact);
+  --glass-button-padding-inline: var(--button-padding-inline-mini);
   flex: none;
   min-inline-size: 0;
 }

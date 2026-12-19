@@ -88,21 +88,21 @@
 
   --control-touch-target: 44px;
   --control-height: 40px;
-  --button-height-compact: 32px;
-  --button-height-mini: calc(var(--spacing-md) + var(--spacing-sm));
-  --button-height-micro: 20px;
+  --button-height-mini: 32px;
+  --button-height-micro: calc(var(--spacing-md) + var(--spacing-sm));
+  --button-height-nano: 20px;
   --button-height-inset: calc(var(--control-height) - 2 * var(--spacing-xs));
   --button-icon-size: 20px;
   /* Dense icon controls share the circle size and use narrower hit areas. */
-  --button-icon-surface-micro: var(--button-height-mini);
+  --button-icon-surface-nano: var(--button-height-micro);
   --button-padding-inline: var(--spacing-md);
   --button-padding-block: var(--spacing-xs);
-  --button-padding-inline-compact: calc(var(--spacing-sm) + var(--spacing-xs));
-  --button-padding-block-compact: var(--spacing-xs);
-  --button-padding-inline-micro: var(--spacing-sm);
-  --button-padding-block-micro: calc(var(--spacing-xs) / 2);
+  --button-padding-inline-mini: calc(var(--spacing-sm) + var(--spacing-xs));
+  --button-padding-block-mini: var(--spacing-xs);
+  --button-padding-inline-nano: var(--spacing-sm);
+  --button-padding-block-nano: calc(var(--spacing-xs) / 2);
   --switch-track-height: calc(1.25rem + 2 * var(--spacing-xs));
-  --control-height-compact: var(--button-height-compact);
+  --control-height-mini: var(--button-height-mini);
 
   /* * ========================================
     * Border Radius
@@ -224,7 +224,7 @@
 @media (max-width: 960px), (pointer: coarse) {
   :root {
     --control-height: var(--control-touch-target);
-    --control-height-compact: var(--control-touch-target);
+    --control-height-mini: var(--control-touch-target);
   }
 }
 

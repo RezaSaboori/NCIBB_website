@@ -13,7 +13,7 @@ export const ModalCloseButton = forwardRef<
       {...props}
       ref={ref}
       className={`ui-modal-close-button ${className}`}
-      density="mini"
+      density="micro"
     />
   );
 });

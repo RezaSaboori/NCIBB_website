@@ -273,7 +273,7 @@ export const DropdownInput = forwardRef<HTMLButtonElement, SingleDropdownProps |
               <div className="ui-dropdown__status">
                 <p role="alert" className="ui-dropdown__item ui-dropdown__item--empty">{remoteSearch.error}</p>
                 {remoteSearch.retry && (
-                  <button ref={retryRef} type="button" className="ui-glass-button ui-glass-button--inset" data-control-size="compact"
+                  <button ref={retryRef} type="button" className="ui-glass-button ui-glass-button--inset" data-control-size="mini"
                     onKeyDown={handlePanelKey} onClick={() => {
                       searchRef.current?.focus({ preventScroll: true })
                       remoteSearch.retry?.()

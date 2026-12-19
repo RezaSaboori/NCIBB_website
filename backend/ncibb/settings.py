@@ -11,7 +11,6 @@ from decouple import Config, RepositoryEmpty, RepositoryEnv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-ATLAS_SERVICE_ORIGIN = os.getenv("ATLAS_SERVICE_ORIGIN", "http://127.0.0.1:8180")
 
 # SECURITY WARNING: keep the secret key used in production secret!
 PRODUCTION = os.getenv("NCIBB_ENV") == "production"
@@ -20,6 +19,9 @@ debug_config_path = BASE_DIR / ".env.debug-domain.local"
 debug_config = Config(
     RepositoryEnv(debug_config_path) if DEBUG and debug_config_path.is_file() else RepositoryEmpty()
 )
+ATLAS_SERVICE_ORIGIN = debug_config("ATLAS_SERVICE_ORIGIN", "http://127.0.0.1:8180")
+ATLAS_SERVICE_USERNAME = debug_config("ATLAS_SERVICE_USERNAME", "")
+ATLAS_SERVICE_PASSWORD_FILE = debug_config("ATLAS_SERVICE_PASSWORD_FILE", "")
 SECRET_KEY = os.environ["SECRET_KEY"] if PRODUCTION else debug_config(
     "SECRET_KEY", "django-insecure-ncibb-local-development-only"
 )

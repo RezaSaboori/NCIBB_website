@@ -1,10 +1,13 @@
 from django.contrib.auth import get_user_model
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Func, IntegerField, Q
 from django.shortcuts import get_object_or_404
 from django.utils.cache import add_never_cache_headers
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, status
 from rest_framework.exceptions import PermissionDenied, ValidationError
+from rest_framework.filters import OrderingFilter, SearchFilter
+from rest_framework.permissions import SAFE_METHODS
 from rest_framework.response import Response
 
 from credits.models import CreditTransaction
@@ -16,11 +19,22 @@ from messaging.models import MessageThread, ThreadMessage
 from messaging.serializers import MessageThreadSerializer, ThreadMessageSerializer
 from projects.models import Project
 
-from .access import GROUP_CAPABILITIES, PUBLIC_CAPABILITIES, IsPlatformAdmin, audit, is_admin
+from .access import (
+    CanManageUsers, IsPlatformAdmin, active_platform_administrators, audit, has_capability,
+    is_admin, lock_platform_access_changes, platform_role_ids_with,
+)
+from .permission_catalog import ADMIN, PERMISSIONS, USERS
 from .models import AuditEvent, PlatformRoleAssignment, Role
 from .serializers import AccountAccessSerializer, AuditSerializer, RoleSerializer, UserDirectorySerializer
 
 User = get_user_model()
+
+
+class LastAdministratorRequired(ValidationError):
+    default_detail = {
+        "code": "last_platform_administrator",
+        "detail": "At least one active platform administrator is required.",
+    }
 
 
 def directory():
@@ -29,8 +43,8 @@ def directory():
     ).order_by("-created_at", "-pk")
 
 
-class AdminView(generics.GenericAPIView):
-    permission_classes = [IsPlatformAdmin]
+class UserManagementView(generics.GenericAPIView):
+    permission_classes = [CanManageUsers]
 
     def paginate(self, items, serializer_class, **context):
         page = self.paginate_queryset(items)
@@ -39,7 +53,7 @@ class AdminView(generics.GenericAPIView):
 
 
 class UsersView(generics.ListAPIView):
-    permission_classes = [IsPlatformAdmin]
+    permission_classes = [CanManageUsers]
     serializer_class = UserDirectorySerializer
     search_fields = ("username", "email", "first_name", "last_name")
     filterset_fields = ("is_active", "is_email_verified")
@@ -48,7 +62,7 @@ class UsersView(generics.ListAPIView):
     def get_queryset(self):
         queryset = directory()
         role = self.request.query_params.get("role")
-        if role and role != "user":
+        if role:
             assigned = Q(platform_roles__role__scope=Role.Scope.PLATFORM, platform_roles__role__code=role)
             if role == "admin":
                 assigned |= Q(is_superuser=True)
@@ -56,7 +70,7 @@ class UsersView(generics.ListAPIView):
         return queryset
 
 
-class UserDetailView(AdminView):
+class UserDetailView(UserManagementView):
     def get(self, request, pk):
         user = get_object_or_404(directory(), pk=pk)
         data = UserDirectorySerializer(user).data
@@ -73,15 +87,17 @@ class UserDetailView(AdminView):
         return response
 
 
-class UserAccessView(AdminView):
+class UserAccessView(UserManagementView):
+    permission_classes = [CanManageUsers, IsPlatformAdmin]
+
     @transaction.atomic
     def patch(self, request, pk):
         serializer = AccountAccessSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         values = serializer.validated_data
-        admin_role = Role.objects.select_for_update().get(scope=Role.Scope.PLATFORM, code="admin")
+        lock_platform_access_changes()
         actor = User.objects.get(pk=request.user.pk)
-        if not is_admin(actor):
+        if not (is_admin(actor) and has_capability(actor, USERS)):
             raise PermissionDenied()
         user = get_object_or_404(User.objects.select_for_update(), pk=pk)
         assignments = PlatformRoleAssignment.objects.filter(user=user)
@@ -90,12 +106,9 @@ class UserAccessView(AdminView):
         active = values.get("is_active", user.is_active)
         if user.is_superuser and not actor.is_superuser:
             raise PermissionDenied()
-        if is_admin(user) and (not active or not (user.is_superuser or admin_role.pk in new_roles)):
-            another_admin = User.objects.filter(is_active=True).exclude(pk=user.pk).filter(
-                Q(is_superuser=True) | Q(platform_roles__role=admin_role)
-            ).exists()
-            if not another_admin:
-                raise ValidationError({"detail": "At least one active platform administrator is required."})
+        retains_admin = active and (user.is_superuser or new_roles.intersection(platform_role_ids_with(ADMIN)))
+        if is_admin(user) and not retains_admin and not active_platform_administrators().exclude(pk=user.pk).exists():
+            raise LastAdministratorRequired()
         if new_roles != old_roles:
             assignments.exclude(role_id__in=new_roles).delete()
             PlatformRoleAssignment.objects.bulk_create([
@@ -109,7 +122,7 @@ class UserAccessView(AdminView):
         return Response(UserDirectorySerializer(directory().get(pk=pk)).data)
 
 
-class UserProjectsView(AdminView):
+class UserProjectsView(UserManagementView):
     def get(self, request, pk):
         user = get_object_or_404(User, pk=pk)
         from django.db.models import CharField, F, Value
@@ -124,7 +137,7 @@ class UserProjectsView(AdminView):
         return self.get_paginated_response(page)
 
 
-class UserConversationsView(AdminView):
+class UserConversationsView(UserManagementView):
     @staticmethod
     def related(user):
         return MessageThread.objects.filter(
@@ -147,12 +160,14 @@ class UserConversationMessagesView(UserConversationsView):
         )
 
 
-class UserCreditHistoryView(AdminView):
+class UserCreditHistoryView(UserManagementView):
     def get(self, request, pk):
         user = get_object_or_404(User, pk=pk)
         return self.paginate(CreditTransaction.objects.filter(user=user), CreditTransactionSerializer)
 
     def post(self, request, pk):
+        if not is_admin(request.user):
+            raise PermissionDenied()
         user = get_object_or_404(User, pk=pk)
         serializer = AdjustmentSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -163,23 +178,47 @@ class UserCreditHistoryView(AdminView):
         return Response(CreditTransactionSerializer(entry).data, status=status.HTTP_201_CREATED)
 
 
-class UserAuditView(AdminView):
+class UserAuditView(UserManagementView):
     def get(self, request, pk):
         user = get_object_or_404(User, pk=pk)
         return self.paginate(AuditEvent.objects.filter(subject=user).select_related("actor"), AuditSerializer)
 
 
+class RolePermissionCount(Func):
+    function = "JSONB_ARRAY_LENGTH"
+    output_field = IntegerField()
+
+    def as_sqlite(self, compiler, connection, **extra_context):
+        return self.as_sql(compiler, connection, function="JSON_ARRAY_LENGTH", **extra_context)
+
+
+class RoleOrderingFilter(OrderingFilter):
+    def get_ordering(self, request, queryset, view):
+        ordering = super().get_ordering(request, queryset, view)
+        return (*ordering, "pk") if ordering else None
+
+
 class RoleListView(generics.ListCreateAPIView):
-    permission_classes = [IsPlatformAdmin]
     serializer_class = RoleSerializer
-    queryset = Role.objects.all()
+    queryset = Role.objects.annotate(permission_count=RolePermissionCount("capabilities"))
+    filter_backends = (DjangoFilterBackend, SearchFilter, RoleOrderingFilter)
     filterset_fields = ["scope"]
     search_fields = ["label", "code"]
+    ordering_fields = ["label", "code", "scope", "permission_count"]
+    ordering = ("scope", "code")
+
+    def get_permissions(self):
+        if self.request.method in SAFE_METHODS:
+            return [(IsPlatformAdmin | CanManageUsers)()]
+        return [IsPlatformAdmin()]
 
     @transaction.atomic
     def perform_create(self, serializer):
+        lock_platform_access_changes()
+        if not is_admin(User.objects.get(pk=self.request.user.pk)):
+            raise PermissionDenied()
         role = serializer.save()
-        audit(self.request.user, "role_created", role=role.code, scope=role.scope)
+        audit(self.request.user, "role_created", role=role.code, scope=role.scope, capabilities=role.capabilities)
 
 
 class RoleDetailView(generics.RetrieveUpdateAPIView):
@@ -189,13 +228,34 @@ class RoleDetailView(generics.RetrieveUpdateAPIView):
     http_method_names = ["get", "patch", "head", "options"]
 
     @transaction.atomic
+    def patch(self, request, *args, **kwargs):
+        lock_platform_access_changes()
+        if not is_admin(User.objects.get(pk=request.user.pk)):
+            raise PermissionDenied()
+        self.queryset = Role.objects.select_for_update()
+        return super().patch(request, *args, **kwargs)
+
     def perform_update(self, serializer):
-        if serializer.instance.builtin:
-            raise PermissionDenied("Built-in roles are protected.")
+        before = {"label": serializer.instance.label, "capabilities": serializer.instance.capabilities}
         role = serializer.save()
-        audit(self.request.user, "role_updated", role=role.code, scope=role.scope, capabilities=role.capabilities)
+        if ADMIN in before["capabilities"] and ADMIN not in role.capabilities and not active_platform_administrators().exists():
+            raise LastAdministratorRequired()
+        after = {"label": role.label, "capabilities": role.capabilities}
+        if before != after:
+            audit(self.request.user, "role_updated", role=role.code, scope=role.scope, before=before, after=after)
 
 
-class PermissionCatalogView(AdminView):
+class PermissionCatalogView(generics.GenericAPIView):
+    permission_classes = [IsPlatformAdmin]
+
     def get(self, request):
-        return Response({"platform": PUBLIC_CAPABILITIES, "group": GROUP_CAPABILITIES})
+        return Response([
+            {
+                "code": code,
+                "label": label,
+                "description": description,
+                "scope": scope,
+            }
+            for scope, permissions in PERMISSIONS.items()
+            for code, (label, description) in permissions.items()
+        ])

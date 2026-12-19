@@ -39,30 +39,30 @@
   font-weight: var(--font-weight-control-emphasis);
 }
 
-:is(.ui-control-button, .ui-glass-button)[data-control-size="compact"] {
-  --glass-button-size: var(--control-height-compact);
-  --glass-button-paint-height: var(--button-height-compact);
-  --glass-button-padding-inline: var(--button-padding-inline-compact);
-  --glass-button-padding-block: var(--button-padding-block-compact);
-  --glass-button-gap: var(--spacing-xs);
-  font-size: var(--font-size-control-sm);
-}
-
 :is(.ui-control-button, .ui-glass-button)[data-control-size="mini"] {
+  --glass-button-size: var(--control-height-mini);
   --glass-button-paint-height: var(--button-height-mini);
-  --glass-button-padding-block: var(--button-padding-block-micro);
-  --glass-button-padding-inline: var(--button-padding-inline-compact);
+  --glass-button-padding-inline: var(--button-padding-inline-mini);
+  --glass-button-padding-block: var(--button-padding-block-mini);
   --glass-button-gap: var(--spacing-xs);
   font-size: var(--font-size-control-sm);
 }
 
 :is(.ui-control-button, .ui-glass-button)[data-control-size="micro"] {
-  --glass-button-size: var(--control-height-compact);
   --glass-button-paint-height: var(--button-height-micro);
-  --glass-button-padding-block: var(--button-padding-block-micro);
-  --glass-button-padding-inline: var(--button-padding-inline-micro);
+  --glass-button-padding-block: var(--button-padding-block-nano);
+  --glass-button-padding-inline: var(--button-padding-inline-mini);
   --glass-button-gap: var(--spacing-xs);
-  min-inline-size: var(--control-height-compact);
+  font-size: var(--font-size-control-sm);
+}
+
+:is(.ui-control-button, .ui-glass-button)[data-control-size="nano"] {
+  --glass-button-size: var(--control-height-mini);
+  --glass-button-paint-height: var(--button-height-nano);
+  --glass-button-padding-block: var(--button-padding-block-nano);
+  --glass-button-padding-inline: var(--button-padding-inline-nano);
+  --glass-button-gap: var(--spacing-xs);
+  min-inline-size: var(--control-height-mini);
   font-size: var(--font-size-control-xs);
 }
 
@@ -140,7 +140,7 @@
 
 @media (max-width: 960px) {
   .ui-button-full-touch { inline-size: 100%; }
-  .ui-button-row > :is(.ui-control-button, .ui-glass-button):not([data-control-size="compact"], [data-control-size="mini"], [data-control-size="micro"], .ui-glass-button--icon, .ui-glass-button--inset) {
+  .ui-button-row > :is(.ui-control-button, .ui-glass-button):not([data-control-size="mini"], [data-control-size="micro"], [data-control-size="nano"], .ui-glass-button--icon, .ui-glass-button--inset) {
     flex: 1 1 max-content;
   }
 }

@@ -7,7 +7,7 @@
 
 .account-messages {
   --messages-panel-limit: max(21rem, min(44rem, calc(100dvh - 7rem)));
-  --messages-header-control-size: var(--control-height-compact);
+  --messages-header-control-size: var(--control-height-mini);
   display: grid;
   grid-template-columns: minmax(0, 32rem);
   align-items: start;

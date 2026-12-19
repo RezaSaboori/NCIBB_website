@@ -10,7 +10,8 @@ from credits.serializers import AdjustmentSerializer, CreditTransactionSerialize
 from credits.services import CreditError, adjust_balance
 from credits.views import credit_error
 
-from .access import IsPlatformAdmin, audit, group_manager, is_admin
+from .access import IsPlatformAdmin, audit, group_manager, has_capability, is_admin
+from .permission_catalog import GROUP_WALLET_CHANGE
 from .models import GroupMembership, Mentorship, Role, UserGroup
 from .serializers import (
     GroupMembershipSerializer, MembershipWriteSerializer, MentorshipSerializer,
@@ -23,7 +24,7 @@ class GroupsView(generics.ListCreateAPIView):
     search_fields = ("name",)
 
     def get_queryset(self):
-        if is_admin(self.request.user):
+        if is_admin(self.request.user) or has_capability(self.request.user, GROUP_WALLET_CHANGE):
             return UserGroup.objects.all()
         return UserGroup.objects.filter(memberships__user=self.request.user, memberships__active=True)
 
@@ -53,10 +54,12 @@ class GroupDetailView(generics.RetrieveUpdateAPIView):
         audit(self.request.user, "group_updated", group=group.pk, parent=group.parent_id)
 
 
-def group_access(request, pk):
+def group_access(request, pk, *, wallet=False):
     group = get_object_or_404(UserGroup, pk=pk)
+    if is_admin(request.user) or (wallet and has_capability(request.user, GROUP_WALLET_CHANGE)):
+        return group
     member = GroupMembership.objects.filter(group=group, user=request.user, active=True).prefetch_related("roles").first()
-    if is_admin(request.user) or (member and group_manager(member)):
+    if member and group_manager(member):
         return group
     raise PermissionDenied()
 
@@ -111,7 +114,7 @@ class GroupWalletView(generics.ListAPIView):
     serializer_class = CreditTransactionSerializer
 
     def get_queryset(self):
-        group = group_access(self.request, self.kwargs["pk"])
+        group = group_access(self.request, self.kwargs["pk"], wallet=True)
         return CreditTransaction.objects.filter(group=group)
 
     def list(self, request, *args, **kwargs):
@@ -121,7 +124,7 @@ class GroupWalletView(generics.ListAPIView):
         return response
 
     def post(self, request, pk):
-        if not is_admin(request.user):
+        if not has_capability(request.user, GROUP_WALLET_CHANGE):
             raise PermissionDenied()
         group = get_object_or_404(UserGroup, pk=pk)
         serializer = AdjustmentSerializer(data=request.data)

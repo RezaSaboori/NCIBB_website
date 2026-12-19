@@ -105,7 +105,7 @@
 
 .modal_container > .modal-heading {
   display: grid;
-  grid-template-columns: var(--button-height-mini) minmax(0, 1fr) var(--button-height-mini);
+  grid-template-columns: var(--button-height-micro) minmax(0, 1fr) var(--button-height-micro);
   gap: var(--spacing-xs);
 }
 
@@ -129,7 +129,7 @@
   grid-row: 1;
   place-self: center;
   /* The painted circle sizes the header. The larger target extends into its clearance. */
-  margin: calc((var(--button-height-mini) - var(--control-height)) / 2);
+  margin: calc((var(--button-height-micro) - var(--control-height)) / 2);
 }
 
 .modal-heading--close-start > .ui-modal-close-button { grid-column: 1; }

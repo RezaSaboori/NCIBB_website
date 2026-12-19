@@ -17,7 +17,7 @@ STATE = FRONTEND / ".publish"
 DIST = FRONTEND / "dist"
 SOURCE_DIRS = ("src", "data", "public", "scripts")
 BUILD_FILES = (
-    ".gitignore", ".npmrc", "index.html", "package.json", "package-lock.json",
+    ".gitignore", ".npmrc", "databaseReportsProxy.ts", "index.html", "package.json", "package-lock.json",
     "tailwind.config.js", "tsconfig.json", "tsconfig.node.json", "vite.config.ts",
 )
 

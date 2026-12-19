@@ -230,14 +230,14 @@ export const CriteriaWindowAdvanced: React.FC<CriteriaWindowAdvancedProps> = ({
           <MinimizeButton
             size="var(--s2-criteria-action-target)"
             className="s2-criteria-icon"
-            density="micro"
+            density="nano"
             aria-label="Minimize"
             onClick={onMinimize}
           />
           <DeleteButton
             size="var(--s2-criteria-action-target)"
             className="s2-criteria-icon"
-            density="micro"
+            density="nano"
             aria-label="Delete group"
             onClick={onDelete}
           />

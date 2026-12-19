@@ -15,6 +15,7 @@ import { RolesTab } from "./admin/RolesTab"
 import { UsersTab } from "./admin/UsersTab"
 import { AtlasTab } from "./atlas/AtlasTab"
 import DashboardTab from "./dashboard/DashboardTab"
+import { DatabaseReportsTab } from "./databaseReports/DatabaseReportsTab"
 import { GroupsTab } from "./groups/GroupsTab"
 import { ResearchGroupsTab } from "./groups/ResearchGroupsTab"
 import LearningTab from "./learning/LearningTab"
@@ -100,10 +101,11 @@ export default function ProfileManager() {
       case "support": return <MessagesTab key="support" userId={profile.id} queue />
       case "projects": return <UserProjectsList />
       case "atlas": return <AtlasTab />
+      case "database-reports": return <DatabaseReportsTab />
       case "learning": return <LearningTab />
-      case "users": return <UsersTab viewerId={profile.id} initialStatus={params.get("status") ?? ""} onAccessChanged={() => void refresh()} />
-      case "roles": return <RolesTab />
-      case "groups": return <GroupsTab admin={admin} memberships={profile.groups} />
+      case "users": return <UsersTab canEditAccess={admin} viewerId={profile.id} initialStatus={params.get("status") ?? ""} onAccessChanged={() => void refresh()} />
+      case "roles": return <RolesTab onAccessChanged={() => void refresh()} />
+      case "groups": return <GroupsTab admin={admin} canAdjustWallet={profile.capabilities.includes("groups.adjust_wallet")} memberships={profile.groups} />
       case "research": return <ResearchGroupsTab />
       default: return null
     }

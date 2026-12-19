@@ -4,7 +4,7 @@ import "./GlassIconButton.css"
 export type IconButtonProps = Omit<ComponentPropsWithoutRef<"button">, "children" | "aria-label"> & {
   /** A pixel count or CSS length used for both sides of the button. */
   size?: number | string
-  density?: "mini" | "micro"
+  density?: "micro" | "nano"
   inset?: boolean
   "aria-label": string
 }
@@ -26,7 +26,7 @@ export const GlassIconButton = forwardRef<HTMLButtonElement, GlassIconButtonProp
   function GlassIconButton({ action, size, density, inset, className = "", style, type = "button", ...props }, ref) {
     const { surface, path } = actions[action]
     const isInset = inset || Boolean(density)
-    const targetSize = size ?? (density === "micro" ? "var(--control-height-compact)" : "var(--control-height)")
+    const targetSize = size ?? (density === "nano" ? "var(--control-height-mini)" : "var(--control-height)")
     const buttonStyle = {
       ...style,
       "--glass-icon-button-size": typeof targetSize === "number" ? `${targetSize}px` : targetSize,

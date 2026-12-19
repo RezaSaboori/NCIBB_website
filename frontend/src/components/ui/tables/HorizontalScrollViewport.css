@@ -1,0 +1,31 @@
+.horizontal-scroll-viewport {
+  --horizontal-scroll-edge-inset: var(--spacing-sm);
+  overflow: auto;
+  scroll-padding-inline: calc(var(--horizontal-scroll-edge-inset) + var(--spacing-md));
+}
+
+/* glass-layout-clip: Give partial text a gutter and reserve block-axis space for shadows. */
+.horizontal-scroll-viewport [data-scroll-edge-clipped] {
+  clip-path: inset(
+    calc(-1 * var(--spacing-md))
+    var(--scroll-edge-right)
+    calc(-1 * var(--spacing-md))
+    var(--scroll-edge-left)
+  );
+}
+
+.horizontal-scroll-viewport [data-scroll-edge-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* glass-layout-clip: Reserve an empty band above a native overlay scrollbar. */
+.horizontal-scroll-viewport [data-scroll-tail-clipped] {
+  clip-path: inset(
+    calc(-1 * var(--spacing-md))
+    calc(-1 * var(--spacing-md))
+    var(--scroll-tail-cut)
+    calc(-1 * var(--spacing-md))
+  );
+}

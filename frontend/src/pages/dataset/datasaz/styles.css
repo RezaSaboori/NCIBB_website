@@ -45,8 +45,8 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: var(--dz-icon-btn-size, var(--control-height-compact));
-  height: var(--dz-icon-btn-size, var(--control-height-compact));
+  width: var(--dz-icon-btn-size, var(--control-height-mini));
+  height: var(--dz-icon-btn-size, var(--control-height-mini));
   border: none;
   border-radius: var(--border-radius-pill);
   background-color: transparent;

@@ -2,7 +2,7 @@ import axios from "axios"
 import api from "./api"
 import type {
   AccountGroup, AccountProfile, Adjustment, AdminProject, AuditEvent, ComposeMessage, Destination, DirectoryUser,
-  Group, GroupMember, LedgerEntry, Mentorship, Page, Role, Thread, ThreadMessage, TicketAssignee,
+  Group, GroupMember, LedgerEntry, Mentorship, Page, Role, RolePermission, Thread, ThreadMessage, TicketAssignee,
   TicketOwnerFilter, TicketStatus, TicketUpdate, UserDetail, Wallet,
 } from "@/types/account"
 
@@ -18,7 +18,6 @@ const users = `${auth}users/`
 const roles = `${auth}roles/`
 const groups = `${auth}groups/`
 const threads = "/messaging/threads/"
-export type ScopedCatalog = Record<Role["scope"], Record<string, string>>
 export type GroupLedger = Page<LedgerEntry> & { balance: string }
 
 export const accountApi = {
@@ -42,7 +41,7 @@ export const accountApi = {
   userCreditHistory: (id: number, page: number) => get<Page<LedgerEntry>>(`${users}${id}/credits/`, { page }),
   adjustUser: (id: number, data: Adjustment) => post<LedgerEntry>(`${users}${id}/credits/`, data),
   userAudit: (id: number, page: number) => get<Page<AuditEvent>>(`${users}${id}/audit/`, { page }),
-  roles: (page = 1) => get<Page<Role>>(roles, { page }),
+  roles: (page = 1, search = "", ordering?: string) => get<Page<Role>>(roles, { page, search, ordering }),
   allRoles: async () => {
     const first = await get<Page<Role>>(roles)
     const remaining = await Promise.all(Array.from(
@@ -51,7 +50,7 @@ export const accountApi = {
     ))
     return [...first.results, ...remaining.flatMap((page) => page.results)]
   },
-  roleCatalog: () => get<ScopedCatalog>(`${auth}role-capabilities/`),
+  roleCatalog: () => get<RolePermission[]>(`${auth}role-capabilities/`),
   createRole: (data: Omit<Role, "id" | "builtin">) => post<Role>(roles, data),
   editRole: (id: number, data: Pick<Role, "label" | "capabilities">) => patch<Role>(`${roles}${id}/`, data),
   groups: (page = 1, search = "") => get<Page<Group>>(groups, { page, search }),
@@ -91,6 +90,7 @@ export function accountError(error: unknown) {
   if (response?.status === 429) return "تعداد درخواست‌ها زیاد است. کمی بعد دوباره تلاش کنید."
   if (response?.data?.code === "insufficient_credits") return "موجودی Beat Coin کافی نیست."
   if (response?.status === 409) return "درخواست با وضعیت فعلی کیف پول سازگار نیست."
+  if (response?.data?.code === "last_platform_administrator") return "حداقل یک مدیر سامانه فعال باید باقی بماند."
   if (response?.status === 400) return "اطلاعات وارد شده را بررسی کنید."
   return "ارتباط با سامانه برقرار نشد. دوباره تلاش کنید."
 }

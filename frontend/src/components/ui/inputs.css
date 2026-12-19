@@ -266,7 +266,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
-  min-block-size: var(--control-height-compact);
+  min-block-size: var(--control-height-mini);
   cursor: pointer;
   font-size: var(--font-size-control-sm);
   font-family: var(--font-family-control);

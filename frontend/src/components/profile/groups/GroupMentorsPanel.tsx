@@ -51,8 +51,8 @@ export function GroupMentorsPanel({ group, names }: { group: number; names: Reco
   const columns: GlassTableColumn<Mentorship>[] = [
     { key: "professor", label: "استاد", render: (link) => link.professor_name || names[link.professor] || link.professor },
     { key: "student", label: "دانشجو", render: (link) => link.student_name || names[link.student] || link.student },
-    { key: "actions", label: "مدیریت", render: (link) => (
-      <GlassButton size="sm" color="danger" isDisabled={saving}
+    { key: "actions", label: "مدیریت", align: "center", action: true, render: (link) => (
+      <GlassButton density="mini" color="danger" isDisabled={saving}
         onPress={() => void change(() => accountApi.unlinkMentor(group, link.id))}>حذف ارتباط</GlassButton>
     ) },
   ]

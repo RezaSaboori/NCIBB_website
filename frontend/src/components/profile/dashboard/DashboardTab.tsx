@@ -12,10 +12,12 @@ import { DashboardMetric } from "./DashboardMetric"
 
 export default function DashboardTab({ profile }: { profile: AccountProfile }) {
   const isAdmin = profile.capabilities.includes("platform.admin")
+  const canSeeProjects = profile.capabilities.includes("profile.projects")
+  const canManageUsers = profile.capabilities.includes("users.manage")
   const isSupport = profile.capabilities.includes("messaging.support_queue")
   const { wallet } = useSelector((state: RootState) => state.wallet)
   const messages = useAccountQuery(accountApi.messageCounts)
-  const projects = useAccountQuery(fetchAllUserProjects)
+  const projects = useAccountQuery(useCallback(() => canSeeProjects ? fetchAllUserProjects() : null, [canSeeProjects]))
   const platform = useAccountQuery(useCallback(() => isAdmin ? accountApi.platformCounts() : null, [isAdmin]))
   const queue = useAccountQuery(useCallback(() => isSupport ? accountApi.threads(1, "support_queue") : null, [isSupport]))
 
@@ -30,8 +32,8 @@ export default function DashboardTab({ profile }: { profile: AccountProfile }) {
           action={{ to: "/profile?tab=wallet", label: "کیف پول", primary: true }} />
         <DashboardMetric label="پیام‌های خوانده‌نشده" icon="tabler:message-circle" value={messages.data?.unread_count}
           action={{ to: "/profile?tab=messages", label: "پیام‌ها" }} />
-        <DashboardMetric label="پروژه‌های من" icon="tabler:folder" value={projects.data?.length}
-          action={{ to: "/profile?tab=projects", label: "مشاهده پروژه‌ها" }} />
+        {canSeeProjects && <DashboardMetric label="پروژه‌های من" icon="tabler:folder" value={projects.data?.length}
+          action={{ to: "/profile?tab=projects", label: "مشاهده پروژه‌ها" }} />}
         {isSupport && <DashboardMetric label="تیکت‌های پشتیبانی" icon="tabler:headset" value={queue.data?.count}
           action={{ to: "/profile?tab=support", label: "صف پشتیبانی" }} />}
       </div>
@@ -42,9 +44,9 @@ export default function DashboardTab({ profile }: { profile: AccountProfile }) {
           <AccountStatus loading={platform.loading} error={platform.error} retry={platform.refresh} />
           {platform.data && <div className="account-workspace__metrics">
             <DashboardMetric label="کاربران" icon="tabler:users" value={platform.data.total_users}
-              action={{ to: "/profile?tab=users", label: "مشاهده کاربران" }} />
+              action={canManageUsers ? { to: "/profile?tab=users", label: "مشاهده کاربران" } : undefined} />
             <DashboardMetric label="کاربران فعال" icon="tabler:user-check" value={platform.data.active_users}
-              action={{ to: "/profile?tab=users&status=true", label: "مشاهده حساب‌های فعال" }} />
+              action={canManageUsers ? { to: "/profile?tab=users&status=true", label: "مشاهده حساب‌های فعال" } : undefined} />
             <DashboardMetric label="پروژه‌های سامانه" icon="tabler:folders" value={platform.data.total_projects} />
           </div>}
         </section>

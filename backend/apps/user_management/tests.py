@@ -1,9 +1,13 @@
+from unittest.mock import patch
+from uuid import uuid4
+
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
 from django.test import override_settings
 from django.utils import timezone
 from rest_framework.test import APITestCase
+from rest_framework_simplejwt.tokens import AccessToken
 
 from credits.models import CreditTransaction
 from datasaz.models import DatasazProject
@@ -182,3 +186,125 @@ class AccountWorkflowTests(APITestCase):
         self.assertEqual(self.client.post(
             "/api/auth/email-verification/confirm/", {"token": secret}, format="json",
         ).status_code, 400)
+
+
+class RoleCapabilityTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        self.admin = User.objects.create_user(username="role-admin", email="role-admin@example.test")
+        self.operator = User.objects.create_user(username="operator", email="operator@example.test")
+        self.admin_role = Role.objects.get(scope="platform", code="admin")
+        PlatformRoleAssignment.objects.create(user=self.admin, role=self.admin_role)
+
+    def test_builtin_edits_validate_scope_and_guard_last_admin(self):
+        self.client.force_authenticate(self.admin)
+        catalog = self.client.get("/api/auth/role-capabilities/").data
+        self.assertTrue(all(item["label"] and item["description"] for item in catalog))
+        self.assertIn("platform.admin", {item["code"] for item in catalog})
+
+        admin_path = f"/api/auth/roles/{self.admin_role.pk}/"
+        denied = self.client.patch(admin_path, {"capabilities": []}, format="json")
+        self.assertEqual(denied.status_code, 400)
+        self.assertEqual(denied.data["code"], "last_platform_administrator")
+        self.assertEqual(self.client.patch(admin_path, {"capabilities": ["platform.admin"]}, format="json").status_code, 200)
+        self.assertTrue(AuditEvent.objects.filter(actor=self.admin, action="role_updated", details__role="admin").exists())
+        self.assertEqual(self.client.get("/api/auth/role-capabilities/").status_code, 200)
+        self.assertEqual(self.client.get("/api/auth/users/").status_code, 403)
+
+        default = Role.objects.get(scope="platform", code="user")
+        default_path = f"/api/auth/roles/{default.pk}/"
+        self.assertEqual(self.client.patch(default_path, {"capabilities": ["users.manage"]}, format="json").status_code, 200)
+        self.assertEqual(self.client.patch(default_path, {"capabilities": ["group.mentor"]}, format="json").status_code, 400)
+        self.assertEqual(self.client.patch(default_path, {"capabilities": ["profile.learning"]}, format="json").status_code, 200)
+        self.client.force_authenticate(self.operator)
+        self.assertEqual(self.client.get("/api/auth/profile/me/").data["capabilities"], [])
+        PlatformRoleAssignment.objects.create(user=self.operator, role=default)
+        self.assertEqual(self.client.get("/api/auth/profile/me/").data["capabilities"], ["profile.learning"])
+
+    def test_support_role_can_receive_and_manage_admin_permissions(self):
+        support = Role.objects.get(scope="platform", code="support")
+        PlatformRoleAssignment.objects.create(user=self.operator, role=support)
+        support_path = f"/api/auth/roles/{support.pk}/"
+        self.client.force_authenticate(self.operator)
+        self.assertEqual(self.client.patch(support_path, {"capabilities": ["platform.admin"]}, format="json").status_code, 403)
+
+        self.client.force_authenticate(self.admin)
+        permissions = ["platform.admin", "users.manage", "messaging.support_queue"]
+        response = self.client.patch(support_path, {"capabilities": permissions}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertCountEqual(response.data["capabilities"], permissions)
+
+        self.client.force_authenticate(self.operator)
+        admin_path = f"/api/auth/roles/{self.admin_role.pk}/"
+        self.assertEqual(self.client.patch(admin_path, {"capabilities": []}, format="json").status_code, 200)
+        self.assertEqual(self.client.get("/api/auth/users/").status_code, 200)
+        denied = self.client.patch(support_path, {"capabilities": ["messaging.support_queue"]}, format="json")
+        self.assertEqual(denied.data["code"], "last_platform_administrator")
+        denied = self.client.patch(f"/api/auth/users/{self.operator.pk}/access/", {"roles": []}, format="json")
+        self.assertEqual(denied.data["code"], "last_platform_administrator")
+
+    def test_delegated_users_and_group_wallet_permissions_allow_only_their_operations(self):
+        self.client.force_authenticate(self.admin)
+        group_id = self.client.post("/api/auth/groups/", {"name": "Research"}, format="json").data["id"]
+        result = self.client.post("/api/auth/roles/", {
+            "code": "operations", "label": "Operations", "scope": "platform",
+            "capabilities": ["users.manage", "groups.adjust_wallet"],
+        }, format="json")
+        self.assertEqual(result.status_code, 201)
+        role_id = result.data["id"]
+        PlatformRoleAssignment.objects.create(user=self.operator, role_id=role_id)
+
+        self.client.force_authenticate(self.operator)
+        self.assertEqual(self.client.get("/api/auth/users/").status_code, 200)
+        self.assertEqual(self.client.get(f"/api/auth/users/{self.admin.pk}/").status_code, 200)
+        self.assertEqual(self.client.patch(f"/api/auth/users/{self.admin.pk}/access/", {"is_active": False}, format="json").status_code, 403)
+        self.assertEqual(self.client.patch(f"/api/auth/roles/{role_id}/", {"capabilities": []}, format="json").status_code, 403)
+        self.assertEqual(self.client.get(f"/api/auth/groups/{group_id}/members/").status_code, 403)
+        wallet_path = f"/api/auth/groups/{group_id}/wallet/"
+        adjustment = {"amount": "5.00", "reason": "Wallet grant", "request_id": str(uuid4())}
+        self.assertEqual(self.client.post(wallet_path, adjustment, format="json").status_code, 201)
+        self.assertEqual(self.client.get(wallet_path).data["balance"], "5.00")
+
+        self.client.force_authenticate(self.admin)
+        self.client.patch(f"/api/auth/roles/{role_id}/", {"capabilities": []}, format="json")
+        self.client.force_authenticate(self.operator)
+        self.assertEqual(self.client.get(wallet_path).status_code, 403)
+        self.assertEqual(self.client.post(wallet_path, adjustment, format="json").status_code, 403)
+        self.assertEqual(self.client.get("/api/auth/users/").status_code, 403)
+
+    def test_existing_atlas_cookie_is_rechecked_after_permission_revocation(self):
+        role = Role.objects.get(scope="platform", code="user")
+        self.client.force_authenticate(self.admin)
+        access_path = f"/api/auth/users/{self.operator.pk}/access/"
+        response = self.client.patch(access_path, {"roles": [role.pk]}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([item["id"] for item in response.data["roles"]], [role.pk])
+        self.client.force_authenticate(None)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {AccessToken.for_user(self.operator)}")
+        with patch("atlas.views.atlas_is_ready", return_value=True):
+            self.assertEqual(self.client.post("/api/atlas/session/").status_code, 200)
+
+        self.client.force_authenticate(self.admin)
+        default = Role.objects.get(scope="platform", code="user")
+        self.assertEqual(self.client.patch(
+            f"/api/auth/roles/{default.pk}/", {"capabilities": ["profile.learning"]}, format="json",
+        ).status_code, 200)
+        self.client.force_authenticate(None)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {AccessToken.for_user(self.operator)}")
+        self.assertEqual(self.client.post("/api/atlas/session/").status_code, 403)
+        self.assertEqual(self.client.get("/api/atlas/ui/").status_code, 403)
+        self.assertEqual(self.client.get("/api/atlas/WebAPI/info").status_code, 403)
+
+    def test_role_permissions_sort_before_pagination(self):
+        self.client.force_authenticate(self.admin)
+        Role.objects.bulk_create([
+            Role(scope="platform", code=f"ordering-{index:02}", label=f"Ordering {index:02}",
+                 capabilities=["profile.projects"] if index < 21 else ["profile.projects", "profile.atlas"])
+            for index in range(22)
+        ])
+        path = "/api/auth/roles/?search=ordering"
+        descending = self.client.get(f"{path}&ordering=-permission_count")
+        self.assertEqual(descending.data["count"], 22)
+        self.assertEqual(descending.data["results"][0]["code"], "ordering-21")
+        ascending = self.client.get(f"{path}&ordering=permission_count&page=2")
+        self.assertEqual([role["code"] for role in ascending.data["results"]], ["ordering-20", "ordering-21"])

@@ -9,6 +9,7 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.models import update_last_login
 from django.db import transaction
 from atlas.session import clear_atlas_session
+from database_reports.session import clear_report_session
 from authentication.models import User, UserProfile
 from ..serializers import (
     UserRegistrationSerializer, 
@@ -111,6 +112,7 @@ def logout_view(request):
         raise ValidationError({"refresh": "Invalid session token."}) from error
     response = Response(status=status.HTTP_204_NO_CONTENT)
     clear_atlas_session(response)
+    clear_report_session(response)
     return response
 
 

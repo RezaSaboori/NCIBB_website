@@ -1,14 +1,9 @@
+from django.contrib.auth import get_user_model
+from django.db.models import Q
 from rest_framework.permissions import BasePermission
 
 from .models import AuditEvent, GroupMembership, Mentorship, Role
-
-
-ADMIN = "platform.admin"
-SUPPORT = "messaging.support_queue"
-GROUP_WALLET = "group.manage_wallet"
-PUBLIC_CAPABILITIES = {"profile.research_groups": "گروه‌های پژوهشی"}
-BASE_CAPABILITIES = frozenset({"profile.atlas", "profile.learning", "profile.projects"})
-GROUP_CAPABILITIES = {"group.mentor": "ارتباط با دانشجویان", "group.student": "ارتباط با استاد"}
+from .permission_catalog import ADMIN, ADMIN_PERMISSIONS, GROUP_WALLET, SUPPORT, USERS
 
 
 def platform_roles(user):
@@ -18,16 +13,34 @@ def platform_roles(user):
     )
 
 
+def platform_role_ids_with(permission):
+    roles = Role.objects.filter(scope=Role.Scope.PLATFORM).values_list("pk", "capabilities")
+    return [role_id for role_id, permissions in roles if permission in permissions]
+
+
+def active_platform_administrators():
+    return get_user_model().objects.filter(is_active=True).filter(
+        Q(is_superuser=True) | Q(platform_roles__role_id__in=platform_role_ids_with(ADMIN))
+    ).distinct()
+
+
+def lock_platform_access_changes():
+    # Keep permission edits and role assignments serialized even when the seeded role loses admin access.
+    return Role.objects.select_for_update().get(scope=Role.Scope.PLATFORM, code="admin")
+
+
 def capabilities(user, roles=None):
     if not user.is_authenticated or not user.is_active:
         return set()
     roles = platform_roles(user) if roles is None else roles
-    result = set(BASE_CAPABILITIES)
-    for role in roles:
-        result.update(role.capabilities)
+    result = {permission for role in roles for permission in role.capabilities}
     if user.is_superuser:
-        result.add(ADMIN)
+        result.update(ADMIN_PERMISSIONS)
     return result
+
+
+def has_capability(user, permission):
+    return permission in capabilities(user)
 
 
 def is_admin(user):
@@ -58,8 +71,6 @@ def group_summary(membership):
 def current_access(user):
     roles = platform_roles(user)
     role_data = [role_summary(role) for role in roles]
-    if not any(role.code == "user" for role in roles):
-        role_data.insert(0, {"id": None, "code": "user", "label": "کاربر"})
     if user.is_superuser and not any(role.code == "admin" for role in roles):
         role_data.append({"id": None, "code": "admin", "label": "مدیر سامانه"})
     groups = GroupMembership.objects.filter(user=user, active=True)
@@ -77,6 +88,11 @@ def audit(actor, action, *, subject=None, **details):
 class IsPlatformAdmin(BasePermission):
     def has_permission(self, request, view):
         return is_admin(request.user)
+
+
+class CanManageUsers(BasePermission):
+    def has_permission(self, request, view):
+        return has_capability(request.user, USERS)
 
 
 def group_manager(membership):
