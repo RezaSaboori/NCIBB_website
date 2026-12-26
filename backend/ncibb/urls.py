@@ -21,6 +21,9 @@ urlpatterns = [
     path('api/database-reports/', include('database_reports.urls')),
 ]
 
+if settings.ATLAS_OIDC_CLIENT_ID:
+    urlpatterns += [path("api/atlas/identity/", include("atlas.identity_urls"))]
+
 # In production, serve the React SPA for any non-API route
 if not settings.DEBUG:
     urlpatterns += [

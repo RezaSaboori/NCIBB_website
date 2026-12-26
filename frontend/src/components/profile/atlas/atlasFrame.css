@@ -1,0 +1,14 @@
+/* Keep the ATLAS workspace inside its viewport when the browser warning is shown. */
+body.app {
+  display: flex;
+  flex-direction: column;
+}
+
+.app > #b-alarm {
+  flex-shrink: 0;
+}
+
+.app > .app__container {
+  flex: 1;
+  min-height: 0;
+}

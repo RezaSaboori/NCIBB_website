@@ -1,7 +1,7 @@
 import api from "@/dataset_services/api";
 
 export async function openDatabaseReportsSession() {
-  const { data } = await api.post<{ achilles: string; dqd: string }>(
+  const { data } = await api.post<{ ares?: string; dqd?: string; achilles?: string }>(
     "/database-reports/session/",
   );
 

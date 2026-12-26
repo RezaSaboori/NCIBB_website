@@ -98,3 +98,33 @@ class EmailVerification(models.Model):
     expires_at = models.DateTimeField()
     sent_at = models.DateTimeField(auto_now_add=True)
     used_at = models.DateTimeField(null=True, blank=True)
+
+
+class AtlasAuthorBinding(models.Model):
+    """Reviewed link between an existing WebAPI author and an NCIBB account."""
+
+    service_origin = models.URLField()
+    atlas_user_id = models.PositiveBigIntegerField()
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["service_origin", "atlas_user_id"], name="unique_atlas_author"),
+            models.UniqueConstraint(fields=["service_origin", "user"], name="unique_atlas_account_binding"),
+        ]
+
+
+class AtlasProjectOwner(models.Model):
+    """Ownership for designs created through the gateway with shared service credentials."""
+
+    service_origin = models.URLField()
+    collection = models.CharField(max_length=32)
+    project_id = models.PositiveBigIntegerField()
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["service_origin", "collection", "project_id"], name="unique_atlas_project_owner",
+            ),
+        ]

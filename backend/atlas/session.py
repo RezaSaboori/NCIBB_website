@@ -32,13 +32,13 @@ def clear_atlas_session(response):
     response.delete_cookie(COOKIE_NAME, path=_cookie_path(), samesite="Strict")
 
 
-def has_atlas_session(request):
+def get_atlas_user(request):
     cookie = request.COOKIES.get(COOKIE_NAME)
     if not cookie:
-        return False
+        return None
     try:
         user_id = signing.loads(cookie, salt=COOKIE_NAME, max_age=SESSION_SECONDS)
     except signing.BadSignature:
-        return False
+        return None
     user = get_user_model().objects.filter(pk=user_id, is_active=True).first()
-    return user is not None and has_capability(user, ATLAS)
+    return user if user is not None and has_capability(user, ATLAS) else None

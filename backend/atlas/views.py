@@ -11,7 +11,9 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from apps.user_management.access import has_capability
 from apps.user_management.permission_catalog import ATLAS
 
-from .session import has_atlas_session, set_atlas_session
+from .project_access import forward_project_request
+from .session import get_atlas_user, set_atlas_session
+from .test_access import get_atlas_test_user
 from .ui_assets import ATLAS_BUNDLE_PATH
 from .upstream import atlas_is_ready, forward_atlas_request, valid_path
 
@@ -31,8 +33,8 @@ def session(request):
 
 
 @csrf_exempt
-def proxy(request, path, service):
-    response = _proxy(request, path, service)
+def proxy(request, path, service, test=False):
+    response = _proxy(request, path, service, test=test)
     if service == "ui" and path == ATLAS_BUNDLE_PATH and response.status_code == 200:
         patch_cache_control(response, private=True, max_age=300)
     else:
@@ -40,8 +42,10 @@ def proxy(request, path, service):
     return response
 
 
-def _proxy(request, path, service):
-    if not valid_path(path) or not has_atlas_session(request):
+def _proxy(request, path, service, *, test):
+    get_user = get_atlas_test_user if test else get_atlas_user
+    user = get_user(request) if valid_path(path) else None
+    if user is None:
         return JsonResponse({"detail": "ATLAS access denied."}, status=403)
 
     read_methods = ("GET", "HEAD")
@@ -57,7 +61,12 @@ def _proxy(request, path, service):
         if request.headers.get("Origin") != origin:
             return JsonResponse({"detail": "ATLAS access denied."}, status=403)
 
-    response = forward_atlas_request(request, service, path)
+    if service == "webapi":
+        if ";" in path or "//" in path or path.startswith("/") or any(ord(char) < 32 for char in path):
+            return JsonResponse({"detail": "Invalid Atlas request path."}, status=400)
+        response = forward_project_request(request, path, user, test=test)
+    else:
+        response = forward_atlas_request(request, service, path, test=test)
     if service == "ui":
         response.headers["X-Frame-Options"] = "SAMEORIGIN"
         response.headers["Content-Security-Policy"] = "frame-ancestors 'self'"

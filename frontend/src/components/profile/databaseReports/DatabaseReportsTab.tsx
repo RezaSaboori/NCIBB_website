@@ -27,9 +27,10 @@ export function DatabaseReportsTab() {
   return (
     <div className="account-workspace__stack database-reports-tab">
       {[
-        { title: "Achilles", src: data.achilles },
         { title: "DQD", src: data.dqd },
-      ].map(({ title, src }) => (
+        { title: "Achilles", src: data.achilles },
+        { title: "Ares", src: data.ares && `${data.ares}#/network/overview` },
+      ].map(({ title, src }) => src && (
         <section
           key={title}
           aria-label={title}

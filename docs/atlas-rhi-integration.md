@@ -25,6 +25,8 @@ Open [RHI ATLAS](http://127.0.0.1:8181/atlas/) and confirm **RHI 2021–2025 Sta
 
 The website's ATLAS profile tab calls `POST /api/atlas/session/` with the user's JWT. Django returns `{"url": "/api/atlas/ui/"}` and issues a five-minute signed cookie. The session endpoint returns 401 without a valid JWT and 503 when the upstream is unavailable. The UI and WebAPI routes require the signed cookie and an active account, and return 403 if gateway access is denied. WebAPI writes also require the NCIBB origin. Nginx routes all of these paths through Django.
 
+`/atlas-test` opens the standalone fullscreen ATLAS workspace. Set `ATLAS_TEST_USER_ID` to an active NCIBB account with the `profile.atlas` capability and set `ATLAS_TEST_PASSKEY_HASH` to a Django password hash in deployment settings. The passkey grants access to the same RHI WebAPI as the Atlas profile tab through an Atlas-only session. `GET /api/atlas/test/session/` returns the iframe URL when the test cookie is valid, or `{"url": null}`. `POST /api/atlas/test/session/` accepts `{"passkey": "..."}` and returns the iframe URL with an eight-hour cookie. Incorrect passkeys return 403, rate-limited attempts return 429, and missing configuration or upstream unavailability returns 503. Changing the hash or revoking the account's Atlas capability invalidates existing test sessions.
+
 Set the following in the Django service environment. The host's current Django configuration can also read these settings from the ignored `backend/.env.debug-domain.local` file.
 
 ```dotenv

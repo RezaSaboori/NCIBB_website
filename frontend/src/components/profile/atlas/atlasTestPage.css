@@ -1,0 +1,25 @@
+.atlas-test-page {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+}
+
+.atlas-test-page > .card_container {
+  inline-size: min(100%, 24rem);
+}
+
+.atlas-test-form {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.atlas-test-form .ui-glass-button {
+  margin-block-start: var(--spacing-sm);
+}
+
+.atlas-test-frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 100dvh;
+  border: 0;
+}

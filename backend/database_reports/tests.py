@@ -4,6 +4,7 @@ from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import AccessToken
 
 from apps.user_management.models import PlatformRoleAssignment, Role
+from apps.user_management.permission_catalog import DATABASE_REPORTS
 
 from .session import COOKIE_NAME
 
@@ -28,6 +29,7 @@ class DatabaseReportsAccessTests(TestCase):
         client = APIClient()
         self.assertEqual(client.post(f"{ROOT}session/").status_code, 401)
         self.assertEqual(client.get(f"{ROOT}authorize/").status_code, 403)
+        self.assertEqual(client.get(f"{ROOT}ares/data/index.json").status_code, 403)
         user, _ = self.account("user")
         self.assertEqual(self.open_session(client, user).status_code, 403)
 
@@ -37,7 +39,10 @@ class DatabaseReportsAccessTests(TestCase):
                 user, _ = self.account(role)
                 response = self.open_session(client, user)
                 self.assertEqual(response.status_code, 200)
-                self.assertEqual(response.json(), {"achilles": f"{ROOT}achilles/", "dqd": f"{ROOT}dqd/"})
+                self.assertEqual(
+                    response.json(),
+                    {name: f"{ROOT}{name}/" for name in ("ares", "dqd", "achilles")},
+                )
                 cookie = response.cookies[COOKIE_NAME]
                 self.assertTrue(cookie["httponly"])
                 self.assertEqual(cookie["samesite"], "Strict")
@@ -53,3 +58,28 @@ class DatabaseReportsAccessTests(TestCase):
         self.assertEqual(self.open_session(client, user).status_code, 200)
         assignment.delete()
         self.assertEqual(client.get(f"{ROOT}authorize/").status_code, 403)
+        self.assertEqual(client.get(f"{ROOT}ares/data/index.json").status_code, 403)
+
+    def test_dashboard_permissions_are_independent(self):
+        user, assignment = self.account("user")
+        role = assignment.role
+        client = APIClient()
+
+        for allowed, permission in DATABASE_REPORTS.items():
+            with self.subTest(allowed=allowed):
+                role.capabilities = [permission]
+                role.save(update_fields=["capabilities"])
+                response = self.open_session(client, user)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json(), {allowed: f"{ROOT}{allowed}/"})
+                for report in DATABASE_REPORTS:
+                    self.assertEqual(
+                        client.get(f"{ROOT}authorize/{report}/").status_code,
+                        204 if report == allowed else 403,
+                    )
+                self.assertEqual(client.get(f"{ROOT}authorize/").status_code, 403)
+                if allowed != "ares":
+                    self.assertEqual(client.get(f"{ROOT}ares/data/index.json").status_code, 403)
+                role.capabilities = []
+                role.save(update_fields=["capabilities"])
+                self.assertEqual(client.get(f"{ROOT}authorize/{allowed}/").status_code, 403)

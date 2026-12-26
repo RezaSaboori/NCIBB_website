@@ -22,6 +22,8 @@ debug_config = Config(
 ATLAS_SERVICE_ORIGIN = debug_config("ATLAS_SERVICE_ORIGIN", "http://127.0.0.1:8180")
 ATLAS_SERVICE_USERNAME = debug_config("ATLAS_SERVICE_USERNAME", "")
 ATLAS_SERVICE_PASSWORD_FILE = debug_config("ATLAS_SERVICE_PASSWORD_FILE", "")
+ATLAS_TEST_USER_ID = debug_config("ATLAS_TEST_USER_ID", 0, cast=int)
+ATLAS_TEST_PASSKEY_HASH = debug_config("ATLAS_TEST_PASSKEY_HASH", "")
 SECRET_KEY = os.environ["SECRET_KEY"] if PRODUCTION else debug_config(
     "SECRET_KEY", "django-insecure-ncibb-local-development-only"
 )
@@ -73,6 +75,21 @@ LOCAL_APPS = [
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
+
+ATLAS_OIDC_CLIENT_ID = debug_config("ATLAS_OIDC_CLIENT_ID", "")
+if ATLAS_OIDC_CLIENT_ID:
+    INSTALLED_APPS += ["oauth2_provider"]
+    OAUTH2_PROVIDER = {
+        "OIDC_ENABLED": True,
+        "OIDC_ISS_ENDPOINT": debug_config("ATLAS_OIDC_ISSUER"),
+        "OIDC_RSA_PRIVATE_KEY": Path(debug_config("ATLAS_OIDC_KEY_FILE")).read_text(),
+        "OAUTH2_VALIDATOR_CLASS": "atlas.identity.AtlasIdentityValidator",
+        "ACCESS_TOKEN_EXPIRE_SECONDS": 300,
+        "ID_TOKEN_EXPIRE_SECONDS": 300,
+        "AUTHORIZATION_CODE_EXPIRE_SECONDS": 60,
+        "SCOPES": {"openid": "NCIBB account identifier", "profile": "NCIBB display name"},
+        "DEFAULT_SCOPES": ["openid"],
+    }
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',

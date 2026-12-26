@@ -26,6 +26,7 @@ const PortalPage = lazy(() =>
 
 const LoginPage = lazy(() => import("./pages/auth/LoginPage"))
 const SignupPage = lazy(() => import("./pages/auth/SignupPage"))
+const AtlasTestPage = lazy(() => import("./components/profile/atlas/AtlasTestPage"))
 
 function App() {
   return (
@@ -41,6 +42,7 @@ function App() {
         <Route path="/profile" element={<ProfileManager />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
       </Route>
+      <Route path="/atlas-test" element={<AtlasTestPage />} />
       <Route element={<AuthLayout />}>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />

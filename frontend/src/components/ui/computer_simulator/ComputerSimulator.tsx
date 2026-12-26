@@ -21,13 +21,19 @@ type ComputerSimulatorProps = {
   | { children: ReactNode; frame?: never }
   | {
       children?: never;
-      frame: { src: string; sandbox?: string; viewportWidth?: number };
+      frame: {
+        src: string;
+        sandbox?: string;
+        viewportWidth?: number;
+        stylesheet?: string;
+      };
     }
 );
 
-function containFrameScroll({
-  currentTarget,
-}: SyntheticEvent<HTMLIFrameElement>) {
+function prepareFrame(
+  { currentTarget }: SyntheticEvent<HTMLIFrameElement>,
+  stylesheet?: string,
+) {
   // The iframe's own document controls scroll chaining for same-origin embeds.
   const document = currentTarget.contentDocument;
 
@@ -38,7 +44,9 @@ function containFrameScroll({
       const scrollbarStyle = document.createElement("style");
 
       scrollbarStyle.id = "computer-simulator-scrollbars";
-      scrollbarStyle.textContent = frameScrollbarStyles;
+      scrollbarStyle.textContent = stylesheet
+        ? `${frameScrollbarStyles}\n${stylesheet}`
+        : frameScrollbarStyles;
       document.head.append(scrollbarStyle);
     }
     document.addEventListener("wheel", containFrameWheel, {
@@ -128,7 +136,7 @@ export function ComputerSimulator({
                   sandbox={frame.sandbox}
                   src={frame.src}
                   title={title}
-                  onLoad={containFrameScroll}
+                  onLoad={(event) => prepareFrame(event, frame.stylesheet)}
                 />
               ) : (
                 children

@@ -18,7 +18,7 @@ export function databaseReportsProxy(
           "sec-fetch-site": request.headers["sec-fetch-site"] ?? "none",
         };
         const authorization = await fetch(
-          new URL(`${root}authorize/`, apiOrigin),
+          new URL(`${root}authorize/${name}/`, apiOrigin),
           {
             headers,
             redirect: "error",

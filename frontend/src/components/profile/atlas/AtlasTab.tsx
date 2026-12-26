@@ -1,6 +1,7 @@
 import { AccountStatus } from "../shared/AccountStatus";
 
 import { useAtlasSession } from "./useAtlasSession";
+import atlasFrameStyles from "./atlasFrame.css?inline";
 
 import { GlassCard } from "@/components/ui/GlassCard";
 import { ComputerSimulator } from "@/components/ui/computer_simulator/ComputerSimulator";
@@ -17,8 +18,9 @@ export function AtlasTab() {
         frame={{
           src: url,
           viewportWidth: 1280,
+          stylesheet: atlasFrameStyles,
           sandbox:
-            "allow-same-origin allow-scripts allow-forms allow-downloads",
+            "allow-same-origin allow-scripts allow-forms allow-downloads allow-modals",
         }}
         title="OHDSI ATLAS"
       />

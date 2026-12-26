@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 from django.core import signing
 from django.urls import reverse
 
-from apps.user_management.access import has_capability
+from apps.user_management.access import capabilities
 from apps.user_management.permission_catalog import DATABASE_REPORTS
 
 
@@ -31,7 +31,7 @@ def clear_report_session(response):
     response.delete_cookie(COOKIE_NAME, path=reports_path(), samesite="Strict")
 
 
-def has_report_session(request):
+def has_report_session(request, report=None):
     cookie = request.COOKIES.get(COOKIE_NAME)
     if not cookie or request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
         return False
@@ -40,4 +40,10 @@ def has_report_session(request):
     except signing.BadSignature:
         return False
     user = get_user_model().objects.filter(pk=user_id, is_active=True).first()
-    return user is not None and has_capability(user, DATABASE_REPORTS)
+    if user is None:
+        return False
+    permissions = capabilities(user)
+    if report is None:
+        # The older Nginx configuration shares this check between both dashboards.
+        return {DATABASE_REPORTS["dqd"], DATABASE_REPORTS["achilles"]} <= permissions
+    return DATABASE_REPORTS.get(report) in permissions
